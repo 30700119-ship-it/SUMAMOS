@@ -1909,4 +1909,121 @@ $$("main > .part").forEach(prep);
 setTimeout(follow,200);
 })();
 </script>
+<!-- ===== SUMAMOS ACOGIDA · LÍNEA COMÚN (capa, 30-11-2026) =====
+     Banda de título como el resto de guías (SUMAMOS = PROTOCOLO PARA DOCENTES), ilustración en el inicio,
+     paneles de las tres partes cerrados (se entra al pulsar) e índice lateral mejorado.
+     No se toca el contenido, el asistente, el semáforo, los formularios ni el almacenamiento. -->
+<style id="lc-css">
+@media screen{
+body.lc #bhero{display:none!important}
+body.lc #inicio>.pans,body.lc #inicio>.pp-row{display:none!important}
+@media (min-width:601px){body.lc #sr-fab{display:none!important}}
+}
+/* banda de título */
+.lc-hd{flex:none;background:linear-gradient(135deg,#FFF4CC 0%,#F3FAFA 70%);border-bottom:1px solid rgba(0,0,0,.06)}
+.lc-hd-in{max-width:1480px;margin:0 auto;padding:clamp(4px,.9vh,9px) 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.lc-tt{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.lc-s{font:900 clamp(1.3rem,3.6vh,2rem)/1 "Nunito",system-ui,sans-serif;color:#0B2545}
+.lc-eq{font:900 1.4rem/1 "Nunito",sans-serif;color:#F4BE1A}
+.lc-t5{display:flex;flex-direction:column;gap:2px;line-height:1.05;min-width:0}
+.lc-k{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;color:#fff;border-radius:999px;padding:2px 12px 2px 8px;font:900 clamp(.72rem,1.6vh,.88rem)/1.2 "Nunito",sans-serif;letter-spacing:.08em;background:#2A8B8D}
+.lc-k svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lc-t5 b{font:900 clamp(1.1rem,3.1vh,1.7rem)/1.05 "Nunito",sans-serif;color:#7A5800}
+.lc-t5 small{font:800 clamp(.74rem,1.6vh,.92rem)/1.2 "Nunito",sans-serif;color:#1E6466;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-hand{font:700 clamp(1.05rem,2.5vh,1.45rem) "Caveat",cursive;color:#7A5800;transform:rotate(-1.5deg);white-space:nowrap}
+.lc-acts{display:flex;gap:8px;flex-wrap:wrap}
+.lc-btn{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;border:2px solid #2A8B8D;background:#fff;color:#296272;border-radius:999px;padding:6px 14px;font:800 .86rem "Nunito",sans-serif;white-space:nowrap}
+.lc-btn:hover,.lc-btn:focus-visible{background:#E3F4F4}
+.lc-btn:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+.lc-btn.y{background:#F4BE1A;border-color:#F4BE1A;color:#2B2410}
+.lc-btn.y:hover{background:#FFD24A}
+/* inicio */
+.lc-home{display:flex;flex-direction:column;gap:clamp(6px,1.2vh,12px)}
+.lc-row{flex:none;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.lc-row h2{margin:0;font:900 clamp(1.05rem,2.7vh,1.45rem) "Nunito",sans-serif;color:#0B2545}
+.lc-row .bt{display:flex;gap:8px;flex-wrap:wrap}
+.lc-grid{display:grid;gap:clamp(8px,1.2vw,14px);grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr))}
+.lc-art{margin:0;display:flex;justify-content:center;flex-direction:column;background:#FFF7E0;border:3px solid #F4BE1A;border-radius:18px;overflow:hidden;min-height:0}
+.lc-art .lc-ill{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.lc-art svg{width:100%;height:100%;display:block}
+.lc-art figcaption{flex:none;text-align:center;padding:4px 10px 8px;font:700 clamp(1.1rem,2.7vh,1.5rem) "Caveat",cursive;color:#B23A5A}
+.lc-card{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;background:#fff;border:3px solid var(--k);border-radius:18px;overflow:hidden;min-height:0;box-shadow:0 4px 14px rgba(11,37,69,.07);transition:transform .15s,box-shadow .15s}
+.lc-card:hover,.lc-card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(11,37,69,.15)}
+.lc-card:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+.lc-ch{flex:none;display:flex;align-items:center;gap:10px;background:var(--kd);color:#fff;padding:clamp(8px,1.4vh,13px) 14px}
+.lc-n{flex:none;width:clamp(32px,4.8vh,42px);aspect-ratio:1;border-radius:50%;background:#fff;color:var(--kd);display:grid;place-items:center;font:900 clamp(1rem,2.4vh,1.3rem) "Nunito",sans-serif}
+.lc-ch small{display:block;font:900 .7rem "Nunito",sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.92}
+.lc-ch b{display:block;font:900 clamp(.95rem,2.3vh,1.18rem)/1.15 "Nunito",sans-serif}
+.lc-ic{flex:1;min-height:0;display:grid;place-items:center;background:var(--kl);color:var(--kd)}
+.lc-ic svg{width:clamp(44px,10vh,96px);height:auto}
+.lc-ic svg *{vector-effect:non-scaling-stroke}
+.lc-s2{flex:none;margin:0;padding:clamp(6px,1.1vh,11px) 14px 0;font:700 clamp(.8rem,1.75vh,.95rem)/1.3 "Nunito Sans","Nunito",sans-serif;color:#2B3A47}
+.lc-go{flex:none;margin:clamp(6px,1.1vh,11px) 14px clamp(8px,1.3vh,13px);align-self:stretch;text-align:center;background:var(--kd);color:#fff;border-radius:12px;padding:clamp(6px,1.1vh,10px) 10px;font:900 .9rem "Nunito",sans-serif}
+/* índice lateral */
+body.lc #idx .idx-h{background:linear-gradient(135deg,#FFF4CC,#FFFBEA)}
+body.lc #idx .idx-h b{color:#7A5800;font-size:1.2rem}
+body.lc #idx .idx-h span{color:#5C4A1E}
+body.lc #idx .ixl{padding:8px 8px 10px}
+body.lc #idx .ixh{border-top:0;margin-top:8px;padding:6px 8px 3px;color:#7A5800;font-size:.68rem;display:flex;align-items:center;gap:6px}
+body.lc #idx .ixh::after{content:"";flex:1;height:2px;border-radius:2px;background:#F3E3B0}
+body.lc #idx .ix{font-size:.86rem;padding:6px 8px;border-radius:12px;gap:9px}
+body.lc #idx .ix:hover{background:#FFF8E1}
+body.lc #idx .ix[aria-current="true"]{background:#FFF4CC;color:#4A3600;box-shadow:inset 4px 0 0 #C98A00}
+body.lc #idx .nb{width:26px;height:26px;border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.12)}
+body.lc #idx .ixt{width:26px;height:26px;opacity:.65}
+body.lc #idx .ixt:hover{opacity:1;background:#FFF8E1}
+body.lc #idx .ixl .sub{margin-left:30px;border-left:2px dotted #E2C873}
+body.lc #idx .ixl .sub a{font-size:.8rem;padding:4px 10px}
+body.lc #idx .ixl .sub a[aria-current="true"]{background:#FFF4CC;color:#4A3600}
+@media (min-width:901px){
+ body.lc #ppApp>.lc-hd{flex:none}
+ body.pp.lc #inicio>.lc-home{flex:0 1 auto;min-height:0}
+ body.pp.lc #inicio .lc-grid{flex:1;min-height:0;height:min(470px,52vh);grid-auto-rows:minmax(0,1fr)}
+ body.pp.lc #inicio>.toolbar{padding:8px 16px!important}
+ body.pp.lc #inicio>.toolbar b{font-size:1rem}
+}
+@media (max-height:760px) and (min-width:901px){.lc-t5 small{display:none}.lc-s2{display:none}.lc-art figcaption{font-size:1rem;padding:0 8px 4px}}
+@media (max-width:1100px){.lc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lc-art{grid-column:1/-1;flex-direction:row;align-items:center;max-height:190px}.lc-art .lc-ill{height:180px}.lc-art figcaption{flex:0 0 34%}}
+@media (max-width:900px){.lc-hd-in{padding:8px 12px}.lc-hand{display:none}.lc-t5 small{white-space:normal}.lc-ic{min-height:90px}}
+@media (max-width:640px){.lc-grid{grid-template-columns:1fr}.lc-art{flex-direction:column;max-height:none}.lc-art .lc-ill{height:auto}.lc-tt{flex-wrap:wrap}.lc-eq{display:none}}
+@media print{.lc-hd,.lc-home{display:none!important}body.lc #inicio>.pans{display:grid!important}}
+</style>
+<script id="lc-js">
+(function(){
+"use strict";
+if(window.__LC)return;window.__LC=1;
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const txt=el=>el?(el.textContent||"").replace(/\s+/g," ").trim():"";
+const top=$("header.top");if(!top)return;
+document.body.classList.add("lc");
+/* 1 · banda de título */
+const back=($("#bhero a.back")||{}).getAttribute?$("#bhero a.back").getAttribute("href"):"../index.html";
+const hd=document.createElement("div");hd.className="lc-hd";hd.setAttribute("role","banner");
+hd.innerHTML='<div class="lc-hd-in"><div class="lc-tt"><span class="lc-s">SUMAMOS</span><span class="lc-eq">=</span><span class="lc-t5"><span class="lc-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>PROTOCOLO PARA DOCENTES</span><b>INCORPORACIÓN DURANTE EL CURSO</b><small>Acogemos al alumnado que llega con el curso ya iniciado</small></span></div><span class="lc-hand">¡te estábamos esperando!</span><div class="lc-acts"><button type="button" class="lc-btn y" data-lc="ruta">➜ Ruta rápida del tutor</button><a class="lc-btn" href="'+(back||"../index.html")+'">‹ Volver al panel de materiales</a></div></div>';
+top.after(hd);
+$("[data-lc=ruta]",hd).addEventListener("click",()=>{const f=$("#sr-fab");if(f)f.click()});
+/* 2 · inicio: ilustración y paneles cerrados */
+const ini=$("#inicio");if(!ini)return;
+const pans=$$(".pans .pan",ini);
+const art=$("#bhero .hero-art svg");
+const home=document.createElement("div");home.className="lc-home";
+const cards=pans.map(p=>{
+  const a=$(".pan-top",p),st=p.getAttribute("style")||"";
+  return '<a class="lc-card" href="'+(a?a.getAttribute("href"):"#inicio")+'" style="'+st+'">'
+   +'<span class="lc-ch"><span class="lc-n">'+txt($(".pan-n",p))+'</span><span><small>'+txt($(".pan-k",p))+'</small><b>'+txt($(".pan-h2",p))+'</b></span></span>'
+   +'<span class="lc-ic" aria-hidden="true">'+($(".pan-i",p)?$(".pan-i",p).innerHTML:"")+'</span>'
+   +'<span class="lc-s2">'+txt($(".pan-s",p))+'</span>'
+   +'<span class="lc-go">'+txt($(".pan-b",p))+' ›</span></a>';
+}).join("");
+home.innerHTML='<div class="lc-row"><h2>¿Qué encontrarás en este protocolo?</h2><div class="bt"><button type="button" class="lc-btn y" data-lc="qes">¿Qué es SUMAMOS ACOGIDA?</button></div></div>'
+ +'<div class="lc-grid"><figure class="lc-art"><div class="lc-ill"></div><figcaption>¡te estábamos esperando!</figcaption></figure>'+cards+'</div>';
+if(art){const c=art.cloneNode(true);c.setAttribute("preserveAspectRatio","xMidYMid meet");$(".lc-ill",home).appendChild(c)}
+const pansEl=$(".pans",ini);ini.insertBefore(home,pansEl||ini.firstChild);
+$("[data-lc=qes]",home).addEventListener("click",()=>{const b=$("[data-ppqes]",ini);if(b)b.click();else location.hash="ps"});
+/* 3 · índice: abrir los apartados de la pantalla en la que se está */
+function syncIdx(){const v=(window.VIEW||"").toString();$$("#idx .ixg").forEach(g=>{const on=g.dataset.v===v;if(on){g.classList.add("op");const t=$(".ixt",g);if(t)t.setAttribute("aria-expanded","true")}})}
+window.addEventListener("hashchange",()=>setTimeout(syncIdx,80));
+setTimeout(syncIdx,300);
+})();
+</script>
 </body></html>
