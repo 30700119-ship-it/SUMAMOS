@@ -2149,6 +2149,140 @@ body.pe-home #vtop .pe-keep>:not(.sec-h){margin-top:0!important}
 /* número de fase: la regla genérica de la capa vacía el ::before; aquí se recupera */
 :root:not([data-theme="dark"]) #content[data-vis] .timeline .fase::before{content:attr(data-numero)!important;bottom:auto!important;top:10px!important;left:-42px!important;width:48px!important;height:48px!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center}
 
+
+/* ===== v3 (03-12-2026 tarde): ventana ampliable, ruta rápida en tarjetas, contenido con dos colores ===== */
+
+/* --- botones de la ventana --- */
+.vis-wbtns{display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.vis-wb{display:inline-flex;align-items:center;gap:6px;font:800 .86rem/1 var(--f-display,"Nunito",sans-serif);padding:8px 13px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.18);color:var(--vt,#fff);border:2px solid rgba(255,255,255,.75);transition:background .15s}
+.vis-wb:hover,.vis-wb:focus-visible{background:rgba(255,255,255,.34)}
+.vis-wb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pe-win[data-vis] .pe-wh .pe-x{margin-left:0}
+.pe-sh[data-stop="p1"]~* .vis-wb,.pe-win[data-stop="p1"] .vis-wb{color:#3B2A00;border-color:rgba(59,42,0,.45);background:rgba(255,255,255,.45)}
+@media (max-width:700px){.vis-wb .t{display:none}.vis-wb{padding:8px 10px}}
+/* ventana a pantalla completa */
+.pe-ov.vis-max{padding:0!important}
+.pe-ov.vis-max .pe-win{width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;border-radius:0!important}
+.pe-ov.vis-max #content{max-width:1300px;margin-left:auto!important;margin-right:auto!important}
+.pe-ov.vis-max .pe-wb{padding:18px 3vw}
+.pe-ov:not(.vis-max) .pe-win{transition:width .2s,height .2s}
+
+/* --- contenido: color de la parada + color de contraste --- */
+:root:not([data-theme="dark"]) #content[data-vis] section{text-align:left}
+:root:not([data-theme="dark"]) #content[data-vis] section p{text-align:left!important}
+:root:not([data-theme="dark"]) #content[data-vis] section>h2{background:linear-gradient(110deg,var(--vb),color-mix(in srgb,var(--vb) 70%,#fff));color:var(--vt);
+  padding:14px 18px!important;border-radius:18px;margin:0 0 22px;box-shadow:0 6px 16px color-mix(in srgb,var(--vb) 25%,transparent);gap:14px}
+:root:not([data-theme="dark"]) #content[data-vis] section>h2 .numero{background:#fff!important;color:var(--vd)!important;box-shadow:none!important;border-radius:50%!important;width:46px!important;height:46px!important;flex:none}
+:root:not([data-theme="dark"]) #content[data-vis] section h3{margin-top:34px;padding:9px 16px!important;border-left:8px solid var(--va)!important;background:var(--val)!important;color:var(--vad)!important;border-radius:0 14px 14px 0}
+:root:not([data-theme="dark"]) #content[data-vis] section h4{color:var(--vad);border-bottom:2px dotted var(--va);padding-bottom:4px;display:inline-block}
+:root:not([data-theme="dark"]) #content[data-vis] ul.lista-viñetas li::before{background:var(--va)!important}
+:root:not([data-theme="dark"]) #content[data-vis] ol.lista-numerada li::before{background:var(--va)!important;color:#fff!important}
+:root:not([data-theme="dark"]) #content[data-vis] strong{color:#0B2545}
+/* cajas con colores fijos, distintos del color de la parada */
+:root:not([data-theme="dark"]) #content[data-vis] .caja-contexto{background:#F4F1FB!important;border:2px dashed #7563B0!important;border-left:10px solid #7563B0!important}
+:root:not([data-theme="dark"]) #content[data-vis] .caja-contexto .etiqueta-caja{color:#51428A!important}
+:root:not([data-theme="dark"]) #content[data-vis] .caja-contexto .icono{background:#7563B0!important;color:#fff!important}
+:root:not([data-theme="dark"]) #content[data-vis] .caja-recuerda{background:var(--val)!important;border:2px solid var(--va)!important;border-left:10px solid var(--va)!important}
+:root:not([data-theme="dark"]) #content[data-vis] .caja-recuerda .etiqueta-caja{color:var(--vad)!important}
+:root:not([data-theme="dark"]) #content[data-vis] .caja-recuerda .icono{background:var(--va)!important;color:#fff!important}
+:root:not([data-theme="dark"]) #content[data-vis] .caja-guion{background:#F1F4F6!important;border:2px solid #9AAAB4!important;border-left:10px solid #4A6572!important;border-radius:6px 18px 18px 6px}
+:root:not([data-theme="dark"]) #content[data-vis] .caja-guion .etiqueta-caja{color:#2F4652!important}
+:root:not([data-theme="dark"]) #content[data-vis] .caja-guion .icono{background:#4A6572!important;color:#fff!important}
+:root:not([data-theme="dark"]) #content[data-vis] .caja-clave{border-left-width:12px!important}
+:root:not([data-theme="dark"]) #content[data-vis] .caja{margin:22px 0}
+:root:not([data-theme="dark"]) #content[data-vis] .tabla-contenedor{margin:22px 0}
+:root:not([data-theme="dark"]) #content[data-vis] table td:first-child{font-weight:700;color:#22313A}
+
+/* --- ruta rápida en tarjetas de documento --- */
+.vis-rr-head{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:6px 0 18px;padding:14px 18px;border-radius:18px;background:#fff;border:3px solid var(--vb);box-shadow:0 4px 14px rgba(11,37,69,.06)}
+.vis-rr-head .ico{width:54px;height:54px;border-radius:16px;background:var(--vb);color:#fff;display:grid;place-items:center}
+.vis-rr-head .ico svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vis-rr-head b{display:block;font:900 1.15rem var(--f-display,"Nunito",sans-serif);color:var(--vd)}
+.vis-rr-head span{font-size:.95rem;color:#3D4A55}
+.vis-rr-leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vis-rr-leg i{font:800 .72rem var(--f-display,"Nunito",sans-serif);font-style:normal;padding:3px 10px;border-radius:999px;color:#fff}
+.vis-rr-grp{margin:22px 0 10px;display:flex;align-items:center;gap:10px;font:900 .82rem var(--f-display,"Nunito",sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--gd)}
+.vis-rr-grp::before{content:attr(data-n);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#fff;font-size:.95rem;letter-spacing:0}
+.vis-rr-grp::after{content:"";flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--g),transparent)}
+.vis-rr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:14px}
+.vis-rr-card{display:grid;grid-template-columns:118px 1fr;min-height:118px;border-radius:18px;overflow:hidden;background:#fff;border:2px solid color-mix(in srgb,var(--g) 40%,#fff);border-left:8px solid var(--g);
+  box-shadow:0 4px 12px rgba(11,37,69,.06);transition:transform .15s,box-shadow .15s}
+.vis-rr-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px color-mix(in srgb,var(--g) 28%,transparent)}
+.vis-rr-card .im{background:var(--gl) center/cover no-repeat;border-right:2px solid color-mix(in srgb,var(--g) 40%,#fff)}
+.vis-rr-card .bd{padding:10px 14px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.vis-rr-card small{font:900 .66rem var(--f-display,"Nunito",sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--gd)}
+.vis-rr-card p{margin:0!important;font:700 1rem/1.3 var(--f-body,"Nunito Sans",sans-serif);color:#0B2545}
+.vis-rr-card .lk{display:flex;flex-wrap:wrap;gap:6px}
+.vis-rr-card a.doc{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--g);color:#fff!important;text-decoration:none!important;font:800 .82rem var(--f-display,"Nunito",sans-serif)}
+.vis-rr-card a.doc:hover{filter:brightness(1.08)}
+.vis-rr-card a.doc svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vis-rr-card a.doc .ab{opacity:.85;font-weight:700}
+.vis-rr-card .tl{font:900 .62rem var(--f-display,"Nunito",sans-serif);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--gl);color:var(--gd);align-self:flex-start}
+.vis-rr-card .tl.tool{background:var(--gd);color:#fff}
+@media (max-width:620px){.vis-rr-card{grid-template-columns:84px 1fr}}
+.vis-rr-hidden{display:none!important}
+@media print{.vis-rr-head,.vis-rr,.vis-rr-grp,.vis-wbtns{display:none!important}.vis-rr-hidden{display:block!important}}
+
+/* nota de esfínteres (sustituye al cuadro rojo, 03-12-2026) */
+.nota-esf{margin:18px 0 22px!important;padding:14px 18px;border-radius:14px;background:var(--vx,#ECF7F6);border-left:6px solid var(--vb,#2A8B8D);font-size:1.02rem;line-height:1.55;color:#22313A}
+
+/* ===== INICIO: tarjetas de parada grandes (dic. 2026) ===== */
+@media (min-width:901px){
+ body.pe-home.pe-native .pe-main #view{display:flex!important;flex-direction:column;flex:1 1 auto!important;min-height:0}
+ body.pe-home.pe-native #vtop{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+ body.pe-home.pe-native #vtop section.hr.pe-keep{flex:1 1 auto;min-height:0;display:flex!important;flex-direction:column;gap:clamp(8px,1.4vh,14px)}
+ body.pe-home.pe-native #vtop section.hr.pe-keep>.sec-h{flex:none}
+ body.pe-home.pe-native #vtop .hr-land{flex:0 0 auto;height:clamp(215px,28vh,270px)!important;--pin:clamp(58px,8vh,74px)!important}
+ body.pe-home.pe-native #vtop .hr-cards{flex:1 1 auto;min-height:0;margin-top:0!important;grid-auto-rows:minmax(0,1fr);gap:clamp(10px,1vw,16px)}
+ body.pe-home.pe-native #vtop .hr-card{display:flex!important;flex-direction:column;min-height:0;padding:0!important;gap:0;
+   border:3px solid var(--k)!important;border-radius:22px!important;background:linear-gradient(180deg,#fff 0%,#fff 60%,color-mix(in srgb,var(--k) 10%,#fff) 100%);
+   box-shadow:0 8px 22px color-mix(in srgb,var(--k) 18%,transparent);transition:transform .15s,box-shadow .15s}
+ body.pe-home.pe-native #vtop .hr-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px color-mix(in srgb,var(--k) 30%,transparent)}
+ body.pe-home.pe-native #vtop .hr-card>*{flex:none}
+ body.pe-home.pe-native #vtop .hr-card .hr-ill{flex:1 1 0!important;height:auto!important;min-height:56px!important;overflow:hidden;display:block;
+   background:color-mix(in srgb,var(--k) 14%,#fff);border-bottom:3px solid var(--k)}
+ body.pe-home.pe-native #vtop .hr-card .hr-ill>svg,body.pe-home.pe-native #vtop .hr-card .hr-ill>img{width:100%!important;height:100%!important;display:block}
+ body.pe-home.pe-native #vtop .hr-card .hn{padding:clamp(8px,1.2vh,12px) 14px 0}
+ body.pe-home.pe-native #vtop .hr-card .hn i{width:clamp(32px,4.4vh,40px);height:clamp(32px,4.4vh,40px);font-size:1.05rem;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+ body.pe-home.pe-native #vtop .hr-card .hn span{font-size:clamp(.66rem,1.35vh,.76rem);color:color-mix(in srgb,var(--k) 55%,#22313A)}
+ body.pe-home.pe-native #vtop .hr-card h3{padding:4px 14px 0;font-size:clamp(1.02rem,2.4vh,1.35rem)!important;line-height:1.15;color:#0B2545}
+ body.pe-home.pe-native #vtop .hr-card p{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:4px 14px 0;font-size:clamp(.76rem,1.55vh,.9rem)!important;line-height:1.35}
+ body.pe-home.pe-native #vtop .hr-card .hr-go{margin:clamp(8px,1.2vh,12px) 14px clamp(10px,1.4vh,14px);padding:clamp(8px,1.3vh,12px) 10px;font-size:clamp(.9rem,1.9vh,1.05rem);border-radius:14px;text-align:center}
+}
+/* etiquetas del camino en una sola línea para que no se corten */
+@media (min-width:901px){
+ body.pe-home.pe-native #vtop .hr-land .hr-pin .hr-lab{max-width:none;white-space:nowrap;padding:3px 11px;font-size:clamp(.72rem,1.55vh,.88rem);top:calc(100% + 5px)}
+ body.pe-home.pe-native #vtop .hr-land .hr-pin b{width:clamp(26px,3.6vh,34px);height:clamp(26px,3.6vh,34px);line-height:clamp(26px,3.6vh,34px);font-size:clamp(.9rem,1.9vh,1.1rem)}
+}
+/* pantallas bajas (portátil): solo número, título y botón, para dar sitio a la ilustración */
+@media (min-width:901px) and (max-height:760px){
+ body.pe-home.pe-native #vtop .hr-card p,body.pe-home.pe-native #vtop .hr-card .hn span{display:none!important}
+ body.pe-home.pe-native #vtop .hr-card .hn{position:absolute;top:8px;left:0;padding:0 10px!important;z-index:2}
+ body.pe-home.pe-native #vtop .hr-card h3{padding-top:8px}
+}
+/* tableta horizontal y portátiles pequeños: 3 × 2, ilustración a la izquierda */
+@media (min-width:901px) and (max-width:1250px){
+ body.pe-home.pe-native #vtop .hr-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important}
+ body.pe-home.pe-native #vtop .hr-card{display:grid!important;grid-template-columns:38% 1fr;grid-template-rows:1fr auto auto 1fr;align-content:stretch}
+ body.pe-home.pe-native #vtop .hr-card .hr-ill{grid-column:1;grid-row:1/5;height:100%!important;min-height:0!important;border-bottom:0;border-right:3px solid var(--k)}
+ body.pe-home.pe-native #vtop .hr-card .hn{position:absolute;top:6px;left:0;padding:0 6px!important}
+ body.pe-home.pe-native #vtop .hr-card .hn span,body.pe-home.pe-native #vtop .hr-card p{display:none!important}
+ body.pe-home.pe-native #vtop .hr-card h3{grid-column:2;grid-row:2;padding:0 10px!important;font-size:clamp(.92rem,2.1vh,1.1rem)!important}
+ body.pe-home.pe-native #vtop .hr-card .hr-go{grid-column:2;grid-row:3;margin:6px 10px!important;padding:7px 8px!important}
+}
+@media (min-width:901px){body.pe-home.pe-native #vtop .hr-land .hr-pin{z-index:4}}
+/* pantallas muy bajas (1280 × 609 y similares) */
+@media (min-width:901px) and (max-height:640px){
+ body.pe-home.pe-native #vtop .hr-land{height:188px!important;--pin:50px!important}
+ body.pe-home.pe-native #vtop .hr-card h3{font-size:.98rem!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ body.pe-home.pe-native #vtop .hr-card .hr-go{padding:6px 8px!important;margin:6px 10px 8px!important;font-size:.88rem!important}
+}
+
+
+/* ventana: botones también en móvil sin texto; en escritorio con texto */
+@media (min-width:701px){.vis-wb .t{display:inline!important}}
+@media print{.vis-wbtns{display:none!important}}
 </style>
 </head>
 <body>
@@ -3542,11 +3676,11 @@ render();
 (function(){
 var A=window.SUMAMOS_VIS_ASSETS||{img:{},pic:{}};
 var PAL={
- salida:{b:'#1E9AA0',d:'#0F5E63',l:'#CDEDEE',x:'#EEF9F9',t:'#fff',h:'la primera impresión cuenta'},
- p1:{b:'#F4BE1A',d:'#6B4D00',l:'#FFE7A0',x:'#FFF8E0',t:'#3B2A00',h:'todo listo antes de abrir la puerta'},
- p2:{b:'#D9822B',d:'#7A3F0A',l:'#F8D6B4',x:'#FDF1E4',t:'#fff',h:'¡conoce nuestro cole!'},
- p3:{b:'#2A8B8D',d:'#155456',l:'#C5E8E5',x:'#ECF7F6',t:'#fff',h:'todas las familias, bienvenidas'},
- p4:{b:'#C9536A',d:'#7E2A3C',l:'#F4D1D8',x:'#FCEFF2',t:'#fff',h:'evaluar para mejorar'}
+ salida:{a:'#D9822B',ad:'#7A3F0A',al:'#FBEBD9',b:'#1E9AA0',d:'#0F5E63',l:'#CDEDEE',x:'#EEF9F9',t:'#fff',h:'la primera impresión cuenta'},
+ p1:{a:'#3A7FC1',ad:'#1D4E80',al:'#E0ECF8',b:'#F4BE1A',d:'#6B4D00',l:'#FFE7A0',x:'#FFF8E0',t:'#3B2A00',h:'todo listo antes de abrir la puerta'},
+ p2:{a:'#2A8B8D',ad:'#155456',al:'#DDF1EF',b:'#D9822B',d:'#7A3F0A',l:'#F8D6B4',x:'#FDF1E4',t:'#fff',h:'¡conoce nuestro cole!'},
+ p3:{a:'#C9536A',ad:'#7E2A3C',al:'#F9E3E8',b:'#2A8B8D',d:'#155456',l:'#C5E8E5',x:'#ECF7F6',t:'#fff',h:'todas las familias, bienvenidas'},
+ p4:{a:'#D9822B',ad:'#7A3F0A',al:'#FBEBD9',b:'#C9536A',d:'#7E2A3C',l:'#F4D1D8',x:'#FCEFF2',t:'#fff',h:'evaluar para mejorar'}
 };
 var STOPIMG={salida:'corazon',p1:'mesa_doc',p2:'familias_puerta',p3:'arcoiris',p4:'cal_casa'};
 /* id: [ilustración, tipo, qué encontrarás] */
@@ -3656,8 +3790,27 @@ function fit(){
   if(w<420&&!(h>=240&&h/w>0.45))g.classList.add('vis-narrow');if(h>=240&&h/w>0.45)g.classList.add('vis-v');else if(h<150)g.classList.add('vis-short');else if(h<190)g.classList.add('vis-mid');});
 }
 window.addEventListener('resize',function(){clearTimeout(fit.t);fit.t=setTimeout(fit,120)});
+/* ---------- v3: botones de la ventana ---------- */
+var MAXK='sumamos_vis_max';
+function isMax(){try{return localStorage.getItem(MAXK)==='1'}catch(e){return false}}
+function setMax(on){var ov=document.querySelector('.pe-ov');if(!ov)return;ov.classList.toggle('vis-max',on);try{localStorage.setItem(MAXK,on?'1':'0')}catch(e){}
+ var b=document.getElementById('vis-wmax');if(b){b.innerHTML=on?IC2.min+'<span class="t">Ventana pequeña</span>':IC2.max+'<span class="t">Pantalla completa</span>';b.setAttribute('aria-pressed',on?'true':'false');b.title=on?'Volver a la ventana pequeña':'Ampliar a pantalla completa'}}
+var IC2={max:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',min:'<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',doc:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>',book:'<svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>'};
+function winBtns(){
+ var w=document.querySelector('.pe-win');if(!w)return;var wh=w.querySelector('.pe-wh');if(!wh)return;var st=curStop();if(st)w.setAttribute('data-stop',st);
+ if(!wh.querySelector('.vis-wbtns')){
+  var x=wh.querySelector('.pe-x');var box=document.createElement('div');box.className='vis-wbtns';
+  box.innerHTML='<button type="button" class="vis-wb" id="vis-wback" title="Volver al panel de la parada">'+IC2.back+'<span class="t">Volver a la parada</span></button><button type="button" class="vis-wb" id="vis-wmax"></button>';
+  if(x){wh.insertBefore(box,x);box.appendChild(x)}else wh.appendChild(box);
+  box.querySelector('#vis-wback').addEventListener('click',function(){var b=document.getElementById('peBackStop');if(b)b.click()});
+  box.querySelector('#vis-wmax').addEventListener('click',function(){setMax(!document.querySelector('.pe-ov').classList.contains('vis-max'))});
+  setMax(isMax());
+ }
+ var bb=document.getElementById('peBackStop');var lab=document.querySelector('#vis-wback .t');
+ if(bb&&lab){var S={salida:'la salida',p1:'la parada 1',p2:'la parada 2',p3:'la parada 3',p4:'la parada 4',p5:'la parada 5'}[bb.getAttribute('data-stop')];lab.textContent='Volver a '+(S||'la parada')}
+}
 var busy=false;
-function run(){busy=false;try{cards();header();windowLayer();pictos();jpaPictos();credit();homeIll();fit()}catch(e){console.warn('vis',e)}}
+function run(){busy=false;try{cards();header();windowLayer();pictos();jpaPictos();credit();homeIll();winBtns();fit()}catch(e){console.warn('vis',e)}}
 function sched(){if(busy)return;busy=true;requestAnimationFrame(run)}
 new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-selected']});
 window.addEventListener('hashchange',sched);
