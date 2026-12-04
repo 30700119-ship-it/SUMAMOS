@@ -930,7 +930,7 @@ function printAll(st,lang){buildPrint(STOPS,st,lang,"Todas las guías · "+(st==
 function doPrint(el){const a=el.dataset.all;if(a)printAll(a,S.lang);else if(cur)printGuide(cur,S.st,S.lang)}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-dl],[data-print][data-all]");if(!b)return;e.preventDefault();e.stopPropagation();
  if(b.hasAttribute("data-print")){doPrint(b);return}
- const u=b.dataset.dl;let ok=false;if(u&&location.protocol!=="file:"){try{const r=await fetch(u,{method:"HEAD",cache:"no-store"});ok=r.ok&&!/text\/html/.test(r.headers.get("content-type")||"")}catch(_){}}
+ let u=b.dataset.dl,ok=false;const tryU=async x=>{try{const r=await fetch(x,{method:"HEAD",cache:"no-store"});return r.ok&&!/text\/html/.test(r.headers.get("content-type")||"")}catch(_){return false}};if(u&&location.protocol!=="file:"){ok=await tryU(u);if(!ok){const alt=u.split("/").pop();if(await tryU(alt)){u=alt;ok=true}}}
  if(ok){const a=document.createElement("a");a.href=u;a.download=u.split("/").pop();document.body.appendChild(a);a.click();a.remove()}else doPrint(b)},true);
 window.addEventListener("afterprint",()=>{document.body.classList.remove("printing","print-form");$("#printArea").innerHTML=""});
 window.printForm=function(){const f=$(".wbody .form-block");if(!f)return;const A=$("#printArea");A.innerHTML=`<div class="gx gx-std" style="--c:${cur.c};--cd:${cur.cd};--cl:${cur.cl}" dir="${S.lang==="ar"?"rtl":"ltr"}">${printHead("Justificante de falta")}${f.outerHTML}</div>`;document.body.classList.add("printing");setTimeout(()=>window.print(),150)};
