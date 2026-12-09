@@ -1784,7 +1784,7 @@ if(C.win){
   const h=head(s);$("#pgE").textContent=txt($(C.winEyebrow||"#__none"))||document.title.split("·")[0];$("#pgT").textContent=txt(h&&$(C.winTitle||"b",h))||txt(h);
   const pv=list[i-1],nx=list[i+1],pb=$("#pgP"),nb=$("#pgN");
   pb.disabled=!pv;nb.disabled=!nx;pb.textContent="‹ "+(pv?txt($(C.winTitle||"b",head(pv))):"Anterior");nb.textContent=(nx?txt($(C.winTitle||"b",head(nx))):"Siguiente")+" ›";
-  pb.onclick=()=>pv&&go(pv);nb.onclick=()=>nx&&go(nx);
+  pb.onclick=()=>pv&&go(pv);nb.onclick=()=>nx&&go(nx);if(window.__PGEDGE)window.__PGEDGE(pb,nb,!pv,!nx,close);
   ov.hidden=false;document.body.classList.add("pg-mopen");wb.scrollTop=0}
  function go(s){restore(true);busy=true;const h=head(s);if(h)h.click();busy=false;open(s)}
  function restore(closeSec){if(!CUR)return;const s=CUR.s;s.classList.remove("pg-in");if(PH&&PH.parentNode){PH.parentNode.insertBefore(s,PH);PH.remove()}PH=null;CUR=null;
@@ -2285,7 +2285,7 @@ function cfg(){
    ["guia","#6A55B4","#ECE8F7","#45358A","book",ar?"الدليل":"La guía",g[0],g[1]]]}
  else pan=[["que","#1F8A8C","#E1F4F4","#14595B","info","Para qué sirve","¿Qué es DETECTA?","Observar en el aula para detectar pronto y dar respuesta a tiempo, desde el primer día."],
   ["pred","#6A55B4","#ECE8F7","#45358A","pred","Lo que observamos","Los predictores de la lectura","Lenguaje oral, conciencia fonológica, letras y sonidos, memoria y rapidez al nombrar."],
-  ["uso","#E0812A","#FDEBD8","#8A4B10","cal","Cómo se usa","Calendario y semáforo","Cuándo se registra en cada curso de 2026-2027 y cómo leer el resultado: verde, naranja o rojo."]];
+  ["uso","#E0812A","#FDEBD8","#8A4B10","cal","Cómo se usa","Calendario y semáforo","Cuándo se registra en cada curso escolar y cómo leer el resultado: verde, naranja o rojo."]];
  const badge=FAM?[ar?"دليل العائلات":"Guía para familias","fam"]:["Guía para docentes","teach"];
  const k0=ar?"طريق":"El camino",hint=FAM?(ar?"من الانطلاق إلى الهدف: اختاروا محطة طفلكم للدخول.":"De la salida al objetivo: elegid la pista de vuestro hijo o hija para entrar."):"De la salida al objetivo: toca la pista de tu curso para entrar.";
  return {st,S,M,pan,badge,k0,hint,ar,imgs:cards.map(c=>{const i=c.querySelector(".lens img");return i?i.src:""})}}
@@ -3365,6 +3365,82 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-fg]");if(!
   sheetT([{t:t.sem,b:`<h2>${t.intro}</h2><table><tr>${t.tbl.map(x=>`<th>${x}</th>`).join("")}</tr>${rows}</table>`}],sub,col,L);return}
  if(k==="claves"){const cl=(window.FGCLAVES[L]||[]).map(([ic,tt2,dd],i)=>`<div class="ck" style="border-color:${GPAL[i%5]};background:${GPAL[i%5]}12">${img(ic)}<div><strong style="color:${GPAL[i%5]}">${esc(tt2)}</strong><span>${esc(dd)}</span></div></div>`).join("");sheetT([{t:t.claves,b:`<div class="cl">${cl}</div>`}],sub||"",col,L);return}
 },true);
+})();
+</script>
+<style id="mj-css">
+/* ===== SUMAMOS DETECTA · Mejoras de diciembre de 2026 (no cambia el diseño) ===== */
+/* Licencia de los pictogramas, más pequeña y discreta */
+html body .pp-attr,html body p.pp-attr,.pg-ov .pg-win.mv .ap-b p.pp-attr.pp-attr,.pg-ov .pg-win .ap-b p.pp-attr.pp-attr{font:500 .68rem/1.3 "Nunito",sans-serif!important;color:#8593A0!important;border:0!important;background:none!important;box-shadow:none!important;padding:2px 2px!important;margin:8px 0 0!important}
+/* Origen interno de cada ítem del registro: no se muestra */
+.rg-it>small{display:none!important}
+/* Anclaje en el currículo como listado */
+h4.mj-anc-h,.pg-ov .pg-win .ap-b.ap-b h4.mj-anc-h.mj-anc-h{display:flex;align-items:center;gap:8px;margin:20px 0 2px!important;padding:0!important;background:none!important;border:0!important;font:900 .98rem/1.2 "Nunito",sans-serif!important;letter-spacing:.04em;text-transform:uppercase;color:var(--k,#1D6668)!important}
+h4.mj-anc-h::before{content:"§";flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--k,#1D6668);color:#fff;font-size:.95rem}
+p.mj-anc-src,.pg-ov .pg-win.mv .ap-b p.mj-anc-src.mj-anc-src,.pg-ov .pg-win .ap-b.ap-b p.mj-anc-src.mj-anc-src{margin:0 0 8px 34px!important;font:700 .86rem/1.3 "Nunito",sans-serif!important;color:#5B6B77!important}
+ul.mj-anc{list-style:none!important;margin:0 0 14px!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+ul.mj-anc>li,.pg-ov .pg-win.mv .ap-b ul.mj-anc.mj-anc>li,.pg-ov .pg-win .ap-b.ap-b ul.mj-anc.mj-anc>li{display:flex!important;gap:10px;align-items:flex-start;margin:0!important;background:#fff!important;border:1.5px solid color-mix(in srgb,var(--k,#2A8B8D) 22%,#fff)!important;border-left:5px solid var(--k,#2A8B8D)!important;border-radius:12px!important;padding:9px 11px!important;font-size:.95rem!important;line-height:1.4!important;color:#24323D}
+ul.mj-anc>li::before,ul.mj-anc>li::marker,.pg-ov .pg-win .ap-b ul.mj-anc.mj-anc>li::before{content:none!important;display:none!important}
+ul.mj-anc>li>b{flex:none;font:900 .76rem/1 "Nunito",sans-serif;background:var(--k,#2A8B8D);color:#fff;border-radius:999px;padding:5px 9px;white-space:nowrap;margin-top:1px}
+ul.mj-anc>li.sb,.pg-ov .pg-win .ap-b ul.mj-anc.mj-anc>li.sb{border-color:#F3D7BC!important;border-left-color:#E0812A!important}
+ul.mj-anc>li.sb>b{background:#E0812A}
+/* Antes de concluir, descarto: cada comprobación con su color */
+.tbl.mj-desc tbody tr:nth-child(6n+1){--mc:#3A7FC1}.tbl.mj-desc tbody tr:nth-child(6n+2){--mc:#7563B0}.tbl.mj-desc tbody tr:nth-child(6n+3){--mc:#D9822B}
+.tbl.mj-desc tbody tr:nth-child(6n+4){--mc:#3F8A4E}.tbl.mj-desc tbody tr:nth-child(6n+5){--mc:#C9536A}.tbl.mj-desc tbody tr:nth-child(6n+6){--mc:#2A8B8D}
+.tbl.mj-desc tbody td:first-child{position:relative;font-weight:800!important;color:color-mix(in srgb,var(--mc) 80%,#000)!important;background:color-mix(in srgb,var(--mc) 10%,#fff)!important;border-left:5px solid var(--mc)!important;padding-left:32px!important}
+.tbl.mj-desc tbody td:first-child::before{content:"";position:absolute;left:11px;top:1.05em;width:12px;height:12px;border-radius:50%;background:var(--mc);box-shadow:0 0 0 3px color-mix(in srgb,var(--mc) 25%,#fff)}
+.tbl.mj-calma tbody td:first-child::before{content:"✓";width:16px;height:16px;left:9px;top:.95em;color:#fff;font:900 .7rem/16px "Nunito",sans-serif;text-align:center}
+/* Pestañas de apartados: todas del mismo tamaño cuando hay más de seis */
+@media (min-width:901px){
+ .dx-tl:has(>.dx-tb:nth-child(7)){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:1fr;flex-wrap:wrap!important;overflow:visible!important}
+ .dx-tl:has(>.dx-tb:nth-child(9)){grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .dx-tl:has(>.dx-tb:nth-child(7))>.dx-tb{flex:none!important;width:auto!important;min-width:0!important;max-width:none!important}
+}
+/* Botón de pista siguiente / anterior en la ventana */
+.pg-nb.mj-edge{font-weight:800}
+/* Pantallas de pista: el contenido se ajusta para verse entero sin desplazar (escritorio) */
+@media (min-width:901px){#main.mj-fit>*{zoom:var(--mjz,1)!important}}
+</style>
+<script id="mj-js">
+/* ===== SUMAMOS DETECTA · Mejoras de diciembre de 2026 =====
+   Al llegar al último bloque de una pista, «Siguiente» lleva a la pista siguiente
+   (y «Anterior», en el primer bloque, a la anterior). Si no hay a dónde ir, el botón no se muestra. */
+(function(){
+"use strict";
+const ORD=["inicio","p1","p2","p3","p4","p5","p6"];
+const FAM=/-fam-/.test(location.pathname);
+const ES={inicio:"Salida",p1:"Pista 1 · 3 años",p2:"Pista 2 · 4 años",p3:"Pista 3 · 5 años",p4:"Pista 4 · 1.º",p5:"Pista 5 · 2.º",p6:FAM?"Pista 6 · Familia y EOEP":"Pista 6 · Respuesta"};
+const AR={inicio:"الانطلاق",p1:"المحطة 1",p2:"المحطة 2",p3:"المحطة 3",p4:"المحطة 4",p5:"المحطة 5",p6:"المحطة 6"};
+const isAr=()=>document.documentElement.lang==="ar"||document.documentElement.dir==="rtl"||document.body.dir==="rtl";
+function go(v){const m=document.getElementById("main");if(!m)return;const x=document.createElement("button");x.type="button";x.dataset.go=v;x.hidden=true;m.appendChild(x);x.click();x.remove()}
+window.__PGEDGE=function(pb,nb,noPrev,noNext,close){
+ const m=document.getElementById("main"),v=m&&m.dataset.view||"",k=ORD.indexOf(v),ar=isAr(),L=ar?AR:ES;
+ [pb,nb].forEach(b=>{b.style.visibility="";b.classList.remove("mj-edge")});
+ const set=(b,dir)=>{const t=ORD[k+dir];if(k<0||!t){b.style.visibility="hidden";return}
+  b.disabled=false;b.classList.add("mj-edge");
+  b.textContent=dir>0?(ar?L[t]+" ›":"Siguiente: "+L[t]+" ›"):"‹ "+(ar?L[t]:"Anterior: "+L[t]);
+  b.onclick=()=>{close();setTimeout(()=>go(t),30)}};
+ if(noNext)set(nb,1);
+ if(noPrev)set(pb,-1);
+};
+})();
+
+/* Pantallas de pista: si no cabe, se reduce lo justo para verse entero (mín. 0,6) */
+(function(){
+const M=document.getElementById("main");if(!M)return;
+const wide=()=>matchMedia("(min-width:901px)").matches;
+let busy=false,t=0;
+function fit(){if(busy)return;busy=true;try{
+ M.style.removeProperty("--mjz");M.classList.remove("mj-fit");
+ if(!wide()||!M.querySelector(":scope>.ps-grid")||document.body.classList.contains("pg-mopen"))return;
+ if(M.scrollHeight<=M.clientHeight+1)return;
+ M.classList.add("mj-fit");
+ const ok=z=>{M.style.setProperty("--mjz",z.toFixed(3));return M.scrollHeight<=M.clientHeight};
+ let lo=.6,hi=1;if(!ok(lo)){ok(lo)}else{for(let i=0;i<8;i++){const mid=(lo+hi)/2;if(ok(mid))lo=mid;else hi=mid}ok(Math.max(.6,lo-.01))}
+ M.scrollTop=0;
+}finally{setTimeout(()=>{busy=false},0)}}
+const req=()=>{clearTimeout(t);t=setTimeout(fit,120)};
+new MutationObserver(ms=>{if(busy)return;if(ms.every(m=>m.type==="attributes"&&(m.attributeName==="style"||m.target===M)))return;req()}).observe(M,{childList:true,subtree:true,attributes:true,attributeFilter:["class","hidden"]});
+addEventListener("resize",req);addEventListener("load",req);document.fonts&&document.fonts.ready.then(req);setTimeout(fit,600);setTimeout(fit,1600);
 })();
 </script>
 </body>

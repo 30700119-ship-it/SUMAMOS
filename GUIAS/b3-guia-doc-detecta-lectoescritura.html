@@ -21534,6 +21534,21 @@ const N_D196_16=NR("Decreto 196/2022, art. 16.3 y 16.6","«3. Se establecerán p
 const N_D196_AII=NR("Decreto 196/2022, Anexo II, área 3, segundo ciclo","Criterios de evaluación: 3.1 «Hacer un uso funcional del lenguaje oral, aumentando su repertorio lingüístico y construyendo progresivamente un discurso más eficaz, organizado y coherente»; 3.3 «Evocar y expresar espontáneamente ideas a través del relato oral»; 4.1 «Mostrar interés por comunicarse a través de códigos escritos, convencionales o no, valorando su función comunicativa». Saberes básicos: C «Discriminación auditiva y conciencia fonológica»; D «Las propiedades del sistema de escritura: hipótesis cuantitativas y cualitativas» y «Aproximación al código escrito desde las escrituras indeterminadas»; E «La poesía y los juegos de palabras como elementos de aprendizaje y disfrute».");
 const N_D209_LCL=NR("Decreto 209/2022, Anexo III, Lengua Castellana y Literatura, primer ciclo","CE 4.1 «Comprender el sentido global y la información relevante de textos cercanos, escritos y multimodales, a partir de estrategias básicas de comprensión antes, durante y después de la lectura»; CE 5.1 «Producir textos escritos y multimodales sencillos y coherentes […] desde las diferentes etapas del proceso evolutivo de la escritura»; CE 7.3 «Leer con progresiva autonomía textos […] desde las diferentes etapas del proceso evolutivo de la lectura». Saberes: B.3 «Producción escrita: convenciones del código escrito y ortografía natural […] Dictados»; D «Aproximación a la lengua como sistema con distintos niveles: sonidos y letras, palabras, oraciones y textos breves».");
 const N_D209_ART=NR("Decreto 209/2022, art. 14.3, 18.4, 23.7, 23.9 y 25.1","Art. 14.3: «Durante el primer ciclo de la Educación Primaria se priorizará la comprensión lectora como herramienta básica de acceso al conocimiento y aprendizajes, garantizando que los alumnos dispongan de atención personalizada para ello al menos una vez a la semana.» Art. 18.4: el tutor «incidirá especialmente en […] la detección precoz de las dificultades de aprendizaje». Art. 23.7: los mecanismos de apoyo y refuerzo «deberán ponerse en práctica tan pronto como se detecten dificultades de aprendizaje […] siendo cada uno de ellos de carácter progresivo, estructurado y multisensorial». Art. 23.9: en el primer y segundo ciclo se dirigirán «preferentemente a la prevención de dificultades de aprendizaje relacionadas con el cálculo, la resolución de problemas y la lectura comprensiva». Art. 25.1: la identificación, valoración e intervención de las dificultades específicas de aprendizaje «se realizará de la forma más temprana posible».");
+/* Anclaje en el currículo como listado (mejoras dic. 2026) */
+const CURL=(src,items)=>`<h4 class="mj-anc-h">Anclaje en el currículo</h4><p class="mj-anc-src">${src}</p><ul class="mj-anc">${items.map(([k,t,c])=>`<li class="${c||"ce"}"><b>${k}</b><span>${t}</span></li>`).join("")}</ul>`;
+const CUR_D196=CURL("Decreto 196/2022 · Anexo II · Área 3, Comunicación y Representación de la Realidad · segundo ciclo",[
+ ["CE 3.1","«Hacer un uso funcional del lenguaje oral, aumentando su repertorio lingüístico y construyendo progresivamente un discurso más eficaz, organizado y coherente»."],
+ ["CE 3.3","«Evocar y expresar espontáneamente ideas a través del relato oral»."],
+ ["CE 4.1","«Mostrar interés por comunicarse a través de códigos escritos, convencionales o no, valorando su función comunicativa»."],
+ ["Saber C","«Discriminación auditiva y conciencia fonológica».","sb"],
+ ["Saber D","«Las propiedades del sistema de escritura: hipótesis cuantitativas y cualitativas» y «Aproximación al código escrito desde las escrituras indeterminadas».","sb"],
+ ["Saber E","«La poesía y los juegos de palabras como elementos de aprendizaje y disfrute».","sb"]]);
+const CUR_D209=CURL("Decreto 209/2022 · Anexo III · Lengua Castellana y Literatura · primer ciclo",[
+ ["CE 4.1","«Comprender el sentido global y la información relevante de textos cercanos, escritos y multimodales, a partir de estrategias básicas de comprensión antes, durante y después de la lectura»."],
+ ["CE 5.1","«Producir textos escritos y multimodales sencillos y coherentes […] desde las diferentes etapas del proceso evolutivo de la escritura»."],
+ ["CE 7.3","«Leer con progresiva autonomía textos […] desde las diferentes etapas del proceso evolutivo de la lectura»."],
+ ["Saber B.3","«Producción escrita: convenciones del código escrito y ortografía natural […] Dictados».","sb"],
+ ["Saber D","«Aproximación a la lengua como sistema con distintos niveles: sonidos y letras, palabras, oraciones y textos breves».","sb"]]);
 const N_D359=NR("Decreto 359/2009, art. 6.8 y 12","Art. 6.8: «La decisión sobre la aplicación a un alumno o alumna de las medidas recogidas en este artículo en la educación infantil y primaria se tomará conjuntamente entre el maestro tutor y el jefe de estudios, con el asesoramiento de los equipos de orientación educativa y psicopedagógica.» Art. 12.1: la respuesta «se realizará tan pronto como se detecten estas dificultades». Art. 12.3: «se priorizará el refuerzo individual en grupos ordinarios, desarrollándose el refuerzo educativo fuera del aula ordinaria sólo cuando las dificultades de aprendizaje se consideren graves y supongan desfases significativos de conocimientos instrumentales».");
 const N_RES24=NR("Resolución de 30 de mayo de 2024, Cuarto.9 y Quinto 2 a 5","Cuarto.9: «tras haber llevado a cabo sin efecto las medidas ordinarias establecidas por la normativa vigente, el profesorado podrá realizar la demanda de los servicios de orientación». Quinto.2: «el docente cumplimentará en todos sus apartados el anexo I de solicitud de intervención […], trasladándolo al profesor tutor del alumno receptor, quien lo entregará a la jefatura de estudios para su tramitación». Quinto.3: la jefatura de estudios y el orientador valoran «la idoneidad y oportunidad de la demanda». Quinto.4: si no se tramita, se comunican los motivos al tutor «ofreciendo asesoramiento en la adopción de medidas ordinarias». Quinto.5: si se tramita, el servicio de orientación orienta al profesorado y «determinará, en su caso, la necesidad o no de realizar una evaluación psicopedagógica».");
 const N_O2006=NR("Orden de 24 de noviembre de 2006, apartado decimocuarto","«El Equipo de Orientación Educativa y Psicopedagógica de sector basará su intervención en los centros educativos, fundamentalmente en la implantación de programas consensuados con los mismos. Cuatro son los programas que tendrán actuación preferente: a) programa de prevención de dificultades de aprendizaje y/o desarrollo personal […].» Sobre las demandas de evaluación: «a) Los centros educativos deberán realizar las demandas de evaluación psicopedagógica preferentemente durante el primer trimestre del curso académico. […] b) El Orientador deberá realizar una reunión previa con el equipo educativo ó en su caso, con el tutor o tutora, para concretar y analizar dicha demanda […]. d) El tutor deberá, en su caso, cumplimentar un cuestionario-resumen que será proporcionado por el Orientador del Equipo».");
@@ -21549,7 +21564,7 @@ ${TB(["Compruebo","Cómo","Si aparece"],[
 ["Incorporación tardía o cambio de centro","Revisa el historial y la entrevista inicial.","Primero, plan de acogida y nivelación (<a data-sm href='b1-proto-incorporacion-curso.html'>protocolo de incorporación durante el curso</a>)."],
 ["Otra lengua materna","Pregunta a la familia, con mediación si hace falta, cómo habla y entiende en su lengua.","Se valora en su lengua. Aprender español no es una dificultad de aprendizaje."],
 ["Edad relativa","Mira el mes de nacimiento.","Los nacidos al final del año pueden ir por detrás sin que sea un riesgo: se interpreta con cautela."]
-])}
+],"mj-desc")}
 <p data-nota="T3-nov2026">Revisa también las barreras del aula (<a data-go="p6/barr/tabla" role="link" style="cursor:pointer;text-decoration:underline;color:inherit;font-weight:700">Pista 6</a>).</p>
 <h5>Señales que se interpretan con calma</h5>
 <p>Por sí solas, estas situaciones no son indicador de riesgo lector. Se observan junto con el resto del registro.</p>
@@ -21559,7 +21574,7 @@ ${TB(["Situación","Por qué"],[
 ["Leer despacio en el primer trimestre de 1.º","La fluidez llega con la práctica; lo que se observa es si avanza."],
 ["Errores de ortografía sin regla al inicio de Primaria («girafa»)","Son esperables: se fijan leyendo y escribiendo."],
 ["Errores en sonidos que no existen en su lengua materna","Son propios del aprendizaje del español."],
-["Ser zurdo, tener lateralidad cruzada o no haber gateado","No predicen dificultades de lectura."]])}
+["Ser zurdo, tener lateralidad cruzada o no haber gateado","No predicen dificultades de lectura."]],"mj-desc mj-calma")}
 ${CL("ctx","Métodos sin respaldo científico","Las terapias visuales, las lentes o filtros de colores, el entrenamiento de la lateralidad, el gateo o los patrones motores, la integración sensorial o auditiva y los programas para «entrenar el cerebro» no mejoran la lectura. Lo que funciona es enseñar de forma explícita la relación entre sonidos y letras y practicar la lectura (Ripoll y Aguado, 2015; Palazón, 2025).")}
 ${N_RES19_S1}`;
 
@@ -21567,8 +21582,7 @@ const AP_LENGUA=`${CL("clave","Regla esencial","Un niño o una niña que está a
 ${UL(["Pregunta a la familia, con la mediadora o el mediador si hace falta, cómo habla, entiende y aprende canciones o cuentos <b>en su lengua</b>.",
 "Si en su lengua se comunica bien y su desarrollo es el esperado, el plan es de inmersión y apoyo al español, no de detección.",
 "Si también hay dificultades en su lengua materna (habla poco, no le entienden en casa, no recuerda canciones), los indicadores DETECTA sí son relevantes.",
-"En los indicadores de conciencia fonológica, valora con palabras que el alumno o alumna conozca.",
-"En CEIP La Esperanza, los materiales para familias tendrán versión en árabe."])}
+"En los indicadores de conciencia fonológica, valora con palabras que el alumno o alumna conozca."])}
 ${CL("rec","Alumnado de lengua materna árabe","En los juegos de sonidos, empieza por los sonidos que existen en las dos lenguas y pasa después a los que solo existen en español. Un error en un sonido que no existe en árabe no es, por sí solo, un indicador de riesgo. Para el vocabulario, funciona trabajar 10-12 palabras por semana con repaso (Palazón, 2025). La lengua de casa se mantiene: ayuda a aprender la del colegio.")}`;
 
 /* ---------- Ampliación de fundamentación (nov. 2026): Monfort y Juárez, Ripoll y Aguado (2015), Palazón (2025) ---------- */
@@ -21664,10 +21678,10 @@ const PARADAS=[
  {id:"esp",c:SC.esp,t:"Qué esperar a los 3 años",d:"Lo que se espera ver al final del curso y por qué importa para la lectura.",aps:[
   {id:"hitos",t:"Hitos del lenguaje y la escucha",h:`<p>Al terminar el curso de 3 años, la mayoría de los niños y niñas:</p>
   ${UL(["Hablan con frases de 3-4 palabras y se les entiende la mayor parte de lo que dicen.","Comprenden órdenes sencillas y preguntas como ¿qué?, ¿dónde?, ¿quién?.","Disfrutan con cuentos, canciones y retahílas, y repiten estribillos.","Reconocen sonidos del entorno y siguen un ritmo sencillo con palmadas.","Repiten palabras nuevas que acaban de oír.","Muestran interés por los libros: los hojean y piden que se los lean."])}
-  ${CL("rec","Cuándo","El registro de 3 años se aplica después del período de adaptación. Para esas primeras semanas: <a data-sm href='b1-guia-doc-adaptacion-3anos.html'>guía docente del período de adaptación (SUMAMOS ACOGIDA)</a>.")}${CL("ctx","Por qué importa","La lectura se apoya en el lenguaje oral. Un vocabulario pobre, un habla poco inteligible o dificultades para escuchar y repetir sonidos a esta edad son los primeros indicadores de riesgo, mucho antes de que aparezcan las letras.")}`},
+  ${CL("rec","Cuándo","El registro de 3 años se aplica después del período de adaptación. Para esas primeras semanas: <a data-sm href='b1-guia-doc-adaptacion-3anos.html'>guía docente del período de adaptación (SUMAMOS ACOGIDA)</a>.")}${CL("ctx","Por qué importa","La lectura se apoya en el lenguaje oral. Un vocabulario pobre, un habla poco inteligible o dificultades para escuchar y repetir sonidos a esta edad son los primeros indicadores de riesgo, mucho antes de que aparezcan las letras.")}${CUR_D196}<p>Los indicadores de 3 años se apoyan en el área de Comunicación y Representación de la Realidad del Decreto 196/2022 y en su énfasis en el lenguaje oral.</p>${N_D196_16}`},
   {id:"nolee",t:"Lo que no se pide a los 3 años",h:`<p>A esta edad no se valoran letras, lectura ni escritura. Tampoco se pide conocer el nombre de las letras.</p>
   ${CL("key","Regla esencial","En Educación Infantil la adquisición del código escrito no es un objetivo de la etapa. DETECTA observa precursores (lenguaje, escucha, memoria verbal, interés por los libros), nunca exigencias de lectura.")}${N_D196_58}`},
-  {id:"norma",t:"Anclaje en el currículo",h:`<p>Los indicadores de 3 años se apoyan en el área de Comunicación y Representación de la Realidad del Decreto 196/2022 y en su énfasis en el lenguaje oral.</p>${N_D196_AII}${N_D196_16}`}
+  
  ]},
  {id:"ale",c:SC.ale,t:"Señales de alerta inmediata",d:"Lo que se comunica al EOEP sin esperar a completar el registro.",aps:[
   {id:"alertas",t:"Alertas que no esperan",h:"__ALERTAS__"},
@@ -21677,7 +21691,7 @@ const PARADAS=[
  {id:"reg",c:SC.reg,t:"Registro DETECTA del tutor/a",d:"Observación en el aula con SÍ / EN PROCESO / NO y plan de acción. Se descarga en Word.",aps:[
   {id:"inst",t:"Cómo se rellena",h:"__INSTR__"},
   {id:"registro",t:"Registro de 3 años",reg:"p1"},
-  {id:"otras",t:"Otras áreas del desarrollo: qué incluye y cómo se usa",h:`<p>El registro de 3 años mantiene todas las áreas del cuestionario de indicadores de desarrollo del EOEP: atención y regulación, desarrollo socioemocional, juego y flexibilidad, motricidad gruesa y fina, autonomía, conducta en el aula, bienestar emocional y adaptación al entorno escolar.</p>
+  {id:"otras",t:"Otras áreas del desarrollo: qué incluye y cómo se usa",h:`<p>El registro de 3 años incluye también estas áreas: atención y regulación, desarrollo socioemocional, juego y flexibilidad, motricidad gruesa y fina, autonomía, conducta en el aula, bienestar emocional y adaptación al entorno escolar.</p>
   ${UL(["Se rellenan en el mismo registro, en el bloque plegable «Otras áreas del desarrollo».","No cuentan para el semáforo de lectoescritura, pero se descargan en el Word.","Un NO mantenido más de 3 semanas en el bloque de bienestar emocional se comunica al EOEP y a la familia.","Si hay señales en atención, conducta o comunicación social, se comenta con el EOEP: pueden requerir otra respuesta."])}`}
  ]},
  {id:"aula",c:SC.aula,t:"Qué hacer en el aula",d:"Medidas para todo el grupo y refuerzo dentro del aula, desde el primer día.",aps:[{id:"practica",t:"Así se hace: ejemplos para el aula",h:PRAC("p1")},
@@ -21699,8 +21713,10 @@ const PARADAS=[
  secs:[
  {id:"esp",c:SC.esp,t:"Qué esperar a los 4 años",d:"El lenguaje se ordena y empieza el juego con los sonidos.",aps:[
   {id:"hitos",t:"Hitos del lenguaje y de los sonidos",h:`${UL(["Frases de 4-5 palabras con estructura correcta y habla comprensible para personas que no le conocen.","Cuenta lo que ha hecho y hace muchas preguntas.","Separa palabras en sílabas con palmadas y reconoce rimas con ayuda.","Identifica la sílaba con la que empieza una palabra conocida.","Repite palabras inventadas cortas y nombra con rapidez colores y objetos.","Reconoce su nombre escrito y hace «escrituras» propias para comunicar algo."])}
-  ${CL("ctx","Por qué importa","La conciencia fonológica (darse cuenta de que las palabras tienen partes que suenan) y la rapidez para nombrar son dos de los predictores de la lectura con más respaldo. A los 4 años se trabajan jugando, sin letras.")}`},
-  {id:"norma",t:"Anclaje en el currículo",h:`${N_D196_AII}${N_D196_58}`}
+  ${CL("ctx","Por qué importa","La conciencia fonológica (darse cuenta de que las palabras tienen partes que suenan) y la rapidez para nombrar son dos de los predictores de la lectura con más respaldo. A los 4 años se trabajan jugando, sin letras.")}${CUR_D196}`},
+  {id:"nolee",t:"Lo que no se pide a los 4 años",h:`<p>A los 4 años no se valoran la lectura ni la escritura convencional: el registro no incluye ningún ítem de letras.</p>
+  ${UL(["Leer letras, sílabas o palabras, ni conocer el nombre de las letras.","Copiar letras o palabras, hacer fichas de grafías o escribir su nombre sin modelo.","Separar las palabras en sonidos (fonemas): a esta edad se juega con sílabas y rimas.","Pronunciar todos los sonidos: la /r/ fuerte y los grupos como «pl», «tr» o «bl» pueden fallar todavía sin que sea una señal.","Coger el lápiz con la pinza de una persona adulta o hacer un trazo preciso."])}
+  ${CL("key","Regla esencial","En Educación Infantil la adquisición del código escrito no es un objetivo de la etapa. Si un niño o una niña se interesa por las letras, se le acompaña, sin convertirlo en exigencia ni en criterio de evaluación.")}${N_D196_58}`}
  ]},
  {id:"ale",c:SC.ale,t:"Señales de alerta inmediata",d:"Lo que se comunica al EOEP sin esperar.",aps:[
   {id:"alertas",t:"Alertas que no esperan",h:"__ALERTAS__"},
@@ -21719,7 +21735,7 @@ const PARADAS=[
   ["Rapidez para nombrar","Lámina con 5 colores o 5 objetos repetidos en filas: «dime todos lo más rápido que puedas». Se observa si se bloquea o tarda mucho más que el grupo."]
   ])}`},
   {id:"registro",t:"Registro de 4 años",reg:"p2"},
-  {id:"otras",t:"Otras áreas del desarrollo: qué incluye y cómo se usa",h:`<p>El registro de 4 años conserva todas las áreas del cuestionario de indicadores de desarrollo: atención y autorregulación, socioemocional, juego y pensamiento simbólico, motricidad gruesa y fina, autonomía, conducta en el aula (bloques I y II), bienestar emocional (bloque III) y habilidades sociales (bloque V).</p>${UL(["No cuentan para el semáforo de lectoescritura, pero se descargan en el Word.","Un NO mantenido más de 3 semanas en el bloque de bienestar emocional se comunica al EOEP y a la familia."])}`}
+  {id:"otras",t:"Otras áreas del desarrollo: qué incluye y cómo se usa",h:`<p>El registro de 4 años incluye también estas áreas: atención y autorregulación, socioemocional, juego y pensamiento simbólico, motricidad gruesa y fina, autonomía, conducta en el aula, bienestar emocional y habilidades sociales.</p>${UL(["No cuentan para el semáforo de lectoescritura, pero se descargan en el Word.","Un NO mantenido más de 3 semanas en el bloque de bienestar emocional se comunica al EOEP y a la familia."])}`}
  ]},
  {id:"aula",c:SC.aula,t:"Qué hacer en el aula",d:"Juegos de sonidos para todos y más tiempo y apoyo para quien lo necesita.",aps:[{id:"practica",t:"Así se hace: ejemplos para el aula",h:PRAC("p2")},
   {id:"todos",t:"Para todo el grupo",h:`${UL(["<b>5 minutos diarios de juegos de sonidos</b>: palmas por sílabas, tren de palabras, adivinanzas de rimas.","<b>El nombre propio</b>: carteles con los nombres, buscar el suyo, palmas con su nombre.","<b>Cuentos con rima</b> y poemas cortos que se aprenden de memoria.","<b>Juegos de nombrar rápido</b>: el semáforo de colores, la lámina de objetos.","<b>Rincón de lenguaje</b> con letras móviles, puzles de sílabas y dominós de sílabas.","<b>Escrituras propias</b>: listas de la compra, carteles para el rincón, firmar los dibujos."])}${CL("rec","En el currículo","El propio Decreto 196/2022 propone alfabetos de letras móviles, puzles y dominós silábicos y juegos de mesa lingüísticos como recursos para trabajar la conciencia fonológica.")}${CL("ctx","Letras como apoyo, sin exigirlas","A los 4 años no se exige conocer letras. Si surgen (la inicial de su nombre, un cartel), se usan como apoyo en los juegos de sonidos: unir sonido y letra ayuda. La escalera de juegos de sonidos es la misma que usa SUMAMOS RAÍCES DEL DESARROLLO (programa 01), para no repetir actividades.")}`},
@@ -21736,9 +21752,10 @@ const PARADAS=[
  que:"Hitos de 5 años, alertas, el registro que pasa al informe final de ciclo y la respuesta en el aula.",
  secs:[
  {id:"esp",c:SC.esp,t:"Qué esperar a los 5 años",d:"El paso de la sílaba al sonido y el interés por las letras.",aps:[
-  {id:"hitos",t:"Hitos de los precursores de la lectura",h:`${UL(["Narra con inicio, desarrollo y final, y usa frases con «porque», «cuando», «aunque».","Identifica el primer sonido de una palabra, une sonidos (o-s-a) y empieza a separarlos.","Repite palabras inventadas de tres sílabas y nombra dibujos en serie con fluidez.","Relaciona varias letras con su sonido y escribe su nombre.","Sus escrituras propias empiezan a incluir letras que corresponden a los sonidos."])}${CL("ctx","El cribado clave","El registro de 5 años es el que mejor anticipa cómo será el aprendizaje de la lectura en 1.º. Su resultado pasa al informe final de ciclo y a la sesión de coordinación con las tutorías de 1.º.")}`},
-  {id:"nolee",t:"Si ya lee, si todavía no lee",h:`${CL("key","Regla esencial","Que un niño o una niña de 5 años todavía no lea no es un indicador de riesgo: no es un objetivo de la etapa. Lo que se observa son los precursores (sonidos, memoria, rapidez, letra-sonido).")}<p>Si ya lee palabras o escribe al dictado, se anota en observaciones como información para 1.º, pero no cambia el semáforo.</p>${N_D196_58}`},
-  {id:"norma",t:"Anclaje en el currículo y en la coordinación con Primaria",h:`${N_D196_AII}${NR("Decreto 196/2022, art. 17.4 y 20.2.d","Art. 17.4: «se reflejará en el desarrollo curricular la necesaria continuidad entre esta etapa y la Educación Primaria, lo que requerirá la estrecha coordinación entre el profesorado de ambas etapas. A tal fin, al finalizar la etapa, el tutor emitirá un informe sobre el desarrollo y las necesidades de cada alumno.» Art. 20.2.d: la propuesta pedagógica incluirá «las medidas de coordinación […] con el primer ciclo de la etapa de Educación Primaria».")}${N_O2014}`}
+  {id:"hitos",t:"Hitos de los precursores de la lectura",h:`${UL(["Narra con inicio, desarrollo y final, y usa frases con «porque», «cuando», «aunque».","Identifica el primer sonido de una palabra, une sonidos (o-s-a) y empieza a separarlos.","Repite palabras inventadas de tres sílabas y nombra dibujos en serie con fluidez.","Relaciona varias letras con su sonido y escribe su nombre.","Sus escrituras propias empiezan a incluir letras que corresponden a los sonidos."])}${CL("ctx","El cribado clave","El registro de 5 años es el que mejor anticipa cómo será el aprendizaje de la lectura en 1.º. Su resultado pasa al informe final de ciclo y a la sesión de coordinación con las tutorías de 1.º.")}${CUR_D196}<h5>Coordinación con Primaria</h5>${NR("Decreto 196/2022, art. 17.4 y 20.2.d","Art. 17.4: «se reflejará en el desarrollo curricular la necesaria continuidad entre esta etapa y la Educación Primaria, lo que requerirá la estrecha coordinación entre el profesorado de ambas etapas. A tal fin, al finalizar la etapa, el tutor emitirá un informe sobre el desarrollo y las necesidades de cada alumno.» Art. 20.2.d: la propuesta pedagógica incluirá «las medidas de coordinación […] con el primer ciclo de la etapa de Educación Primaria».")}${N_O2014}`},
+  {id:"nolee",t:"Lo que no se pide a los 5 años",h:`<p>A los 5 años no se pide leer ni escribir de forma convencional.</p>
+  ${UL(["Leer palabras, frases o textos.","Escribir al dictado o copiar frases.","Conocer todas las letras: basta con que relacione varias con su sonido (el registro pide al menos 5-6).","Escribir sin errores o con una letra uniforme."])}
+  <h5>Si ya lee, si todavía no lee</h5>${CL("key","Regla esencial","Que un niño o una niña de 5 años todavía no lea no es un indicador de riesgo: no es un objetivo de la etapa. Lo que se observa son los precursores (sonidos, memoria, rapidez, letra-sonido).")}<p>Si ya lee palabras o escribe al dictado, se anota en observaciones como información para 1.º, pero no cambia el semáforo.</p>${N_D196_58}`},
  ]},
  {id:"ale",c:SC.ale,t:"Señales de alerta inmediata",d:"Lo que se comunica al EOEP sin esperar.",aps:[
    {id:"alertas",t:"Alertas que no esperan",h:"__ALERTAS__"},
@@ -21757,7 +21774,7 @@ const PARADAS=[
   ["Letra-sonido","Con letras trabajadas en clase: «¿cómo suena esta?»"],
   ["Nombre propio","«Escribe tu nombre» en una hoja en blanco; después, con modelo si lo necesita."]])}`},
   {id:"registro",t:"Registro de 5 años",reg:"p3"},
-  {id:"otras",t:"Otras áreas del desarrollo: qué incluye y cómo se usa",h:`<p>El registro de 5 años conserva todas las áreas del cuestionario de indicadores de desarrollo: comprensión y memoria verbal, atención, socioemocional y moral, motricidad fina, pensamiento lógico-matemático, conducta (bloques I y II), bienestar emocional (bloque III), habilidades sociales (bloque V) y regulación avanzada (bloque VI).</p>${UL(["No cuentan para el semáforo de lectoescritura, pero se descargan en el Word y pasan al informe final de ciclo.","Las señales en lógico-matemático se comentan con el EOEP: pueden requerir refuerzo específico."])}`}
+  {id:"otras",t:"Otras áreas del desarrollo: qué incluye y cómo se usa",h:`<p>El registro de 5 años incluye también estas áreas: comprensión y memoria verbal, atención, socioemocional y moral, motricidad fina, pensamiento lógico-matemático, conducta, bienestar emocional, habilidades sociales y regulación.</p>${UL(["No cuentan para el semáforo de lectoescritura, pero se descargan en el Word y pasan al informe final de ciclo.","Las señales en lógico-matemático se comentan con el EOEP: pueden requerir refuerzo específico."])}`}
  ]},
  {id:"aula",c:SC.aula,t:"Qué hacer en el aula",d:"Instrucción explícita de sonidos y letras en juego, y refuerzo temprano.",aps:[{id:"practica",t:"Así se hace: ejemplos para el aula",h:PRAC("p3")},
   {id:"todos",t:"Para todo el grupo",h:`${UL(["<b>10-15 minutos diarios</b> de juegos de conciencia fonológica: sílaba, sonido inicial, unir y separar sonidos.","<b>Letra y sonido a la vez</b>, con apoyo multisensorial: letras en relieve, gesto para cada sonido, trazar en arena.","<b>Escritura funcional</b>: listas, carteles, mensajes, el diario de clase.","<b>Lectura compartida</b> con el dedo bajo el texto y búsqueda de palabras conocidas.","<b>Juegos de nombrar rápido</b> con dibujos y colores."])}`},
@@ -21780,8 +21797,10 @@ const PARADAS=[
   ${TB(["Trimestre","Lectura","Escritura"],[
   ["1.º","Asocia el sonido de las letras trabajadas. Lee sílabas y palabras sencillas con esas letras.","Escribe su nombre y palabras sencillas con apoyo."],
   ["2.º","Lee palabras y frases sencillas, también palabras nuevas con letras conocidas.","Escribe al dictado palabras sencillas."],
-  ["3.º","Lee textos breves con precisión, aunque todavía despacio. Responde preguntas sobre lo leído.","Escribe frases sencillas con ortografía natural mayoritaria."]])}`},
-  {id:"norma",t:"Anclaje en el currículo",h:`${N_D209_LCL}${N_D209_ART}`}
+  ["3.º","Lee textos breves con precisión, aunque todavía despacio. Responde preguntas sobre lo leído.","Escribe frases sencillas con ortografía natural mayoritaria."]])}${CUR_D209}${N_D209_ART}`},
+  {id:"nolee",t:"Lo que no se pide todavía en 1.º",h:`<p>En 1.º se aprende el código. Hay errores y ritmos que forman parte del aprendizaje y no son, por sí solos, una señal de riesgo.</p>
+  ${UL(["Leer con fluidez en el primer trimestre: la velocidad llega con la práctica; lo que se observa es si avanza.","Ortografía arbitraria (b/v, h, g/j, ll/y): en 1.º se espera ortografía natural, escribir lo que suena.","No confundir nunca b/d o p/q mientras se están aprendiendo.","Leer en voz alta ante el grupo un texto sin preparar, o competir por velocidad.","Una letra uniforme: el trazo se enseña y se observa, pero por sí solo no es un indicador de riesgo lector."])}
+  ${CL("key","La señal está en la falta de avance","Lo que indica riesgo no es el error aislado, sino que no avance en la relación letra-sonido y en la lectura de palabras pese a la enseñanza explícita y al refuerzo.")}`}
  ]},
  {id:"ale",c:SC.ale,t:"Señales de alerta inmediata",d:"Lo que se comunica al EOEP sin esperar.",aps:[
   {id:"alertas",t:"Alertas que no esperan",h:"__ALERTAS__"},
@@ -21799,7 +21818,7 @@ const PARADAS=[
    ["Seguimiento del refuerzo","25 palabras y 25 palabras inventadas: palabras correctas por minuto (pista 6, «Monitorizar»)."]])}`},
    {id:"registro",t:"Registro de 1.º",reg:"p4"},
    {id:"errores",t:"Cómo mirar los errores de escritura",h:AP_ERRES},
-  {id:"otras",t:"Otras áreas: qué incluye y cómo se usa",h:`<p>El registro de 1.º conserva el resto de bloques del cuestionario del tutor/a de 1.º-2.º, redactados en positivo y con nombres de área sin etiquetas diagnósticas: matemáticas, atención y organización, actividad e impulsividad y comunicación social.</p>${UL(["No cuentan para el semáforo de lectoescritura, pero se descargan en el Word.","Las señales en atención o actividad siguen el protocolo de actuaciones educativas y sanitarias para TDAH (Resolución de 30 de julio de 2019, Quinto.3), siempre con el EOEP.","Las señales en comunicación social se comentan con el EOEP."])}`}
+  {id:"otras",t:"Otras áreas: qué incluye y cómo se usa",h:`<p>El registro de 1.º incluye también estas áreas: matemáticas, atención y organización, actividad e impulsividad y comunicación social.</p>${UL(["No cuentan para el semáforo de lectoescritura, pero se descargan en el Word.","Las señales en atención o actividad siguen el protocolo de actuaciones educativas y sanitarias para TDAH (Resolución de 30 de julio de 2019, Quinto.3), siempre con el EOEP.","Las señales en comunicación social se comentan con el EOEP."])}`}
  ]},
  {id:"aula",c:SC.aula,t:"Qué hacer en el aula",d:"Enseñanza sistemática del código para todos y refuerzo temprano y estructurado.",aps:[{id:"practica",t:"Así se hace: ejemplos para el aula",h:PRAC("p4")},
   {id:"todos",t:"Para todo el grupo",h:`${UL(["<b>Enseñanza explícita y sistemática</b> de la relación letra-sonido, con práctica diaria.","<b>Lectura diaria</b> en voz alta, compartida y en parejas, con textos adecuados a lo que ya saben descifrar.","<b>Conciencia fonológica</b> integrada en las sesiones de lectura y dictado.","<b>Comprensión desde el primer día</b>: preguntas antes, durante y después de leer.","<b>Dictado</b> de palabras y frases sencillas, con revisión inmediata.","<b>Atención personalizada</b> en comprensión lectora al menos una vez por semana (Decreto 209/2022, art. 14.3)."])}`},
@@ -21821,8 +21840,10 @@ const PARADAS=[
   {id:"hitos",t:"Hitos orientativos",h:`${TB(["Momento","Lectura","Escritura"],[
   ["Inicio de curso","Lee palabras y frases con precisión, todavía con algo de silabeo en palabras largas.","Escribe al dictado palabras y frases sencillas."],
   ["Final de curso","Lee textos de su nivel sin silabear, con ritmo y entonación. Comprende lo literal y hace inferencias sencillas.","Escribe textos breves con ortografía natural consolidada."]])}
-  ${CL("key","La señal clave en 2.º","Más que un error concreto, lo que indica riesgo es que las dificultades <b>persistan pese a un trimestre de medidas sistemáticas</b>. Por eso el registro de 2.º se revisa cada trimestre.")}${N_RES19_S1}`},
-  {id:"norma",t:"Anclaje en el currículo",h:`${N_D209_LCL}${N_D209_ART}`}
+  ${CL("key","La señal clave en 2.º","Más que un error concreto, lo que indica riesgo es que las dificultades <b>persistan pese a un trimestre de medidas sistemáticas</b>. Por eso el registro de 2.º se revisa cada trimestre.")}${N_RES19_S1}${CUR_D209}${N_D209_ART}`},
+  {id:"nolee",t:"Lo que no se pide todavía en 2.º",h:`<p>En 2.º se pasa de descifrar a leer con soltura. Estas exigencias se adelantan a lo que corresponde al curso.</p>
+  ${UL(["La velocidad de un lector experto: se busca leer sin silabear, con ritmo y entonación, no rapidez.","Ortografía arbitraria consolidada: en 2.º se consolida la ortografía natural y la arbitraria se sigue trabajando en los cursos siguientes.","Comprender de forma autónoma textos largos o inferencias complejas: se esperan la comprensión literal y las inferencias sencillas.","Leer en voz alta ante el grupo un texto sin preparar.","Valorar la lectura solo por las palabras por minuto: es un dato de seguimiento, no un criterio aislado."])}
+  ${CL("rec","Mejor así","Lectura repetida de textos breves y conocidos, por parejas o por turnos, 10-15 minutos al día, con modelo de lectura del docente.")}`}
  ]},
  {id:"ale",c:SC.ale,t:"Señales de alerta inmediata",d:"Lo que se comunica al EOEP sin esperar.",aps:[
   {id:"alertas",t:"Alertas que no esperan",h:"__ALERTAS__"},
@@ -21886,14 +21907,14 @@ const PARADAS=[
    {id:"ficha",t:"Ficha de respuesta: cómo se organiza un refuerzo",h:AP_FICHA},
    {id:"monit",t:"Monitorizar: palabras correctas por minuto",h:AP_PCPM},
   {id:"semaf",t:"El semáforo del registro",h:`${SEM("<p>Ningún indicador clave en NO y como mucho dos en EN PROCESO. Medidas para todo el grupo y revisión en la siguiente evaluación.</p>","<p>Un indicador clave en NO, o tres o más en EN PROCESO. El alumno o alumna está «en riesgo»: refuerzo en el aula 6-8 semanas, información a la familia y revisión. Si persiste tras un trimestre, solicitud de intervención.</p>","<p>Dos o más indicadores clave en NO, o uno en NO con antecedentes familiares. Refuerzo intensivo desde ya, aviso al EOEP para asesoramiento y revisión al trimestre. Cualquier alerta inmediata se comunica sin esperar.</p>")}
-  ${CL("ctx","Criterios provisionales","Son criterios de decisión, no un diagnóstico, y se revisarán con los datos del pilotaje en los cinco centros. Sustituyen a la puntuación por sumas de los cuestionarios anteriores.")}`}
+  ${CL("ctx","Criterios de decisión","Son criterios para decidir qué hacer, no un diagnóstico.")}`}
  ]},
  {id:"med",c:SC.reg,t:"Registro de medidas y preparación del Anexo I",d:"Qué se ha hecho, desde cuándo y con qué resultado. Se descarga en Word.",aps:[
   {id:"porque",t:"Para qué sirve",h:`<p>La solicitud de intervención exige indicar las medidas adoptadas y una breve valoración de su efectividad. Este registro recoge esa información durante el trimestre y la deja lista para trasladarla al Anexo I oficial.</p>${CL("ctx","Cuestionario-resumen","El registro DETECTA del tutor/a y este registro de medidas sirven también como el cuestionario-resumen que el tutor/a facilita al orientador/a (Orden de 24 de noviembre de 2006, apartado decimocuarto).")}${N_RES24}`},
   {id:"medidas",t:"Registro de medidas",med:1}
  ]},
  {id:"eoep",c:"#7B5EA7",t:"Cuándo y cómo comunicar al EOEP",d:"El procedimiento paso a paso.",aps:[
-  {id:"pasos",t:"Paso a paso",h:`${OL(["<b>Alerta inmediata:</b> el tutor/a la comunica al orientador/a del EOEP en su siguiente sesión en el centro, o antes por el canal habitual.","<b>Semáforo naranja o rojo:</b> el equipo docente acuerda las medidas, las registra en la programación y el tutor/a lo comenta con el EOEP para recibir asesoramiento.","<b>Revisión trimestral:</b> en la reunión del equipo docente se valora la respuesta a las medidas con el mismo registro.","<b>Sin avance suficiente:</b> el docente rellena el <a href='b6-caminos/doc/anexo-i-solicitud.docx'>Anexo I de solicitud de intervención (modelo editable en Word)</a>, el tutor/a lo entrega a jefatura de estudios y esta lo valora con el orientador/a.","<b>Reunión previa:</b> el orientador/a analiza la demanda con el tutor/a o el equipo docente.","<b>Respuesta del EOEP:</b> asesoramiento en medidas, informe de actuaciones o, si procede, evaluación psicopedagógica. <span data-nota='T1-docentes-nov2026'>Antes de la evaluación psicopedagógica, el equipo directivo cita a la familia a una reunión informativa con el EOEP y la familia firma el documento de conocimiento (Anexo V); no requiere autorización (Resolución de 27-2-2013, apartado decimotercero).</span> Los casos de especial complejidad pueden derivarse al EOEP Específico de Dificultades de Aprendizaje y TDAH, siempre a través del EOEP de sector."])}
+  {id:"pasos",t:"Paso a paso",h:`${OL(["<b>Alerta inmediata:</b> se comunica al orientador/a sin esperar.","<b>Semáforo naranja o rojo:</b> medidas en el aula, registradas, y consulta al EOEP.","<b>Revisión trimestral:</b> el equipo docente valora la respuesta con el mismo registro.","<b>Sin avance suficiente:</b> <a href='b6-caminos/doc/anexo-i-solicitud.docx'>Anexo I (Word)</a> a jefatura de estudios, que lo valora con el orientador/a.","<b>Respuesta del EOEP:</b> asesoramiento, informe o evaluación psicopedagógica, con reunión informativa previa a la familia (Anexo V)."])}
   ${CL("clave","Calendario","Las demandas de evaluación psicopedagógica se hacen preferentemente en el primer trimestre. Por eso el registro de 5 años y el de 2.º se aplican en octubre-noviembre.")}${N_O2006}${N_RES24}`},
   {id:"prior",t:"Criterios de prioridad",h:`<p>Para ordenar las evaluaciones psicopedagógicas, el servicio de orientación tiene en cuenta (Resolución de 30 de julio de 2019, Quinto.8):</p>${UL(["Presentar además otras necesidades específicas de apoyo educativo u otras dificultades de aprendizaje.","Presentar desfase curricular.","Mayor número de áreas con evaluación negativa.","Haber repetido curso.","No haber respondido favorablemente a las medidas de apoyo."])}`}
  ]},
@@ -21906,7 +21927,7 @@ const PARADAS=[
   ${CL("clave","Fórmula recomendada","«Se observan señales frecuentes de dificultad en varias áreas del desarrollo que aconsejan una valoración educativa más detallada y un seguimiento conjunto familia-escuela.» (conservada de los criterios DETECTA de Infantil)")}`}
  ]},
  {id:"ccp",c:"#9A6418",t:"Registro de grupo para la CCP",d:"Una tabla por grupo para evaluar si las medidas de prevención funcionan.",aps:[
-  {id:"grupo",t:"Para qué sirve y cómo se usa",h:`<p>La Comisión de Coordinación Pedagógica evalúa las medidas de prevención comparando los resultados, y los incorpora a la planificación del curso siguiente (Resolución de 30 de julio de 2019, Tercero a.9 y b.7).</p>${UL(["Una fila por alumno o alumna con semáforo naranja o rojo (con iniciales).","Se anota la medida, la fecha de inicio y la respuesta en cada revisión.","Sirve también para las evaluaciones del proyecto SUMAMOS (diciembre de 2026, marzo y junio de 2027)."])}<p><button class="btn primary" type="button" data-dl="grupo">Descargar el registro de grupo en Word</button></p>`}
+  {id:"grupo",t:"Para qué sirve y cómo se usa",h:`<p>La Comisión de Coordinación Pedagógica evalúa las medidas de prevención comparando los resultados, y los incorpora a la planificación del curso siguiente (Resolución de 30 de julio de 2019, Tercero a.9 y b.7).</p>${UL(["Una fila por alumno o alumna con semáforo naranja o rojo (con iniciales).","Se anota la medida, la fecha de inicio y la respuesta en cada revisión."])}<p><button class="btn primary" type="button" data-dl="grupo">Descargar el registro de grupo en Word</button></p>`}
  ]},
  {id:"nor",c:SC.nor,t:"Normativa completa",d:"Todas las normas que sostienen DETECTA, con su artículo.",aps:[
   {id:"base",t:"Base legal de DETECTA",h:`${TB(["Qué legitima","Norma"],[
@@ -21930,11 +21951,11 @@ const PARADAS=[
 ];
 
 /* ---------- SALIDA (inicio) ---------- */
-/* ---------- Calendario visual del curso 2026-2027 (fechas: BORM, calendario escolar de la Región de Murcia) ---------- */
+/* ---------- Calendario visual del curso escolar (fechas: BORM, calendario escolar de la Región de Murcia) ---------- */
 function CALVIS(){
  const MES=["Sep","Oct","Nov","Dic","Ene","Feb","Mar","Abr","May","Jun"],MESL=["septiembre","octubre","noviembre","diciembre","enero","febrero","marzo","abril","mayo","junio"];
  const R=[
-  {k:"Curso 2026-27",c:"#1D6668",l:"#E1F1F1",d:"#1D6668",s:[[0,0,"lec","8 sep · empiezan las clases"],[2,2,"vac","27 nov · no lectivo"],[3,4,"vac","Navidad · 23 dic a 6 ene"],[6,6,"vac","Semana Santa · 22 a 29 mar"],[9,9,"lec","22 jun · fin de las clases"]]},
+  {k:"Curso escolar",c:"#1D6668",l:"#E1F1F1",d:"#1D6668",s:[[0,0,"lec","Septiembre · empiezan las clases"],[3,4,"vac","Navidad"],[6,7,"vac","Semana Santa (marzo o abril)"],[9,9,"lec","Junio · fin de las clases"]]},
   {k:"3 años",c:"#D9822B",l:"#FCEBD8",d:"#8A4B10",s:[[0,0,"obs","Período de adaptación"],[1,3,"obs","Evaluación inicial: observar al menos 3 semanas"],[4,6,"reg","Registro DETECTA (referencia: 2.º trimestre)"]]},
   {k:"4 años",c:"#3F8A4E",l:"#E1F2E4",d:"#2A5E36",s:[[3,3,"rev","Revisión en la evaluación"],[4,6,"reg","Registro DETECTA · 2.º trimestre"],[9,9,"rev","Revisión en la evaluación"]]},
   {k:"5 años",c:"#3A7FC1",l:"#E0ECF8",d:"#235B92",s:[[1,3,"reg","Registro DETECTA · 1.er trimestre"],[8,8,"rev","Revisión en mayo"],[9,9,"key","Al informe final de ciclo"]]},
@@ -21947,8 +21968,8 @@ function CALVIS(){
  const head=`<div></div>${MES.map((x,i)=>`<div class="cv-m${i===ix?" now":""}">${x}</div>`).join("")}`;
  const rows=R.map(r=>`<div class="cv-l" style="--c:${r.c}">${r.k}</div><div class="cv-row">${r.s.map(x=>`<div class="cv-s ${x[2]}" style="grid-column:${x[0]+1}/${x[1]+2};--c:${r.c};--l:${r.l};--d:${r.d}">${x[3]}</div>`).join("")}</div>`).join("");
  const leg=`<div class="cv-leg"><span><i style="background:#3A7FC1"></i>Registro DETECTA</span><span><i style="background:#E0ECF8;border:2px dashed #3A7FC1"></i>Observación</span><span><i style="background:#fff;border:2px solid #3A7FC1"></i>Revisión</span><span><i style="background:#0B2545"></i>Momento clave</span><span><i style="background:#F2E6D3"></i>Vacaciones y no lectivos</span></div>`;
- return `${hoy}<div class="cv-wrap"><div class="cv cv-g" role="table" aria-label="Calendario DETECTA del curso 2026-2027">${head}${rows}</div></div>${leg}
- <p class="muted">Fechas del curso 2026-2027 para Educación Infantil y Primaria según el calendario escolar de la Región de Murcia (BORM). Cada municipio añade sus festivos locales. El refuerzo en el aula se revisa a las 6-8 semanas de empezar y en cada evaluación.</p>`;
+ return `${hoy}<div class="cv-wrap"><div class="cv cv-g" role="table" aria-label="Calendario DETECTA del curso escolar">${head}${rows}</div></div>${leg}
+ <p class="muted">Las fechas exactas de cada curso (inicio y fin de las clases, vacaciones y días no lectivos) las fija cada año el calendario escolar de la Región de Murcia, publicado en el BORM. Cada municipio añade sus festivos locales. El refuerzo en el aula se revisa a las 6-8 semanas de empezar y en cada evaluación.</p>`;
 }
 const SALIDA={secs:[
  {id:"que",c:"#C2562E",t:"Para qué sirve",d:"Qué es DETECTA, qué no es y en qué se apoya.",aps:[
@@ -21970,7 +21991,7 @@ ${CL("rec","Con letras cuanto antes","En prelectores se puede trabajar solo con 
   {id:"otros",t:"Otros factores de riesgo",h:`${UL(["Antecedentes familiares de dificultades de lectura o escritura.","Retraso en la aparición del lenguaje o dificultades persistentes del habla.","Otitis de repetición o problemas de audición o visión no revisados.","Asistencia irregular o incorporación tardía (se valoran antes de hablar de riesgo).","Poca exposición a libros y a la lectura compartida."])}`}
  ]},
  {id:"uso",c:"#3F8A4E",t:"Cómo se usa DETECTA",d:"Calendario, escala, semáforo y precauciones.",aps:[
-  {id:"cal",t:"Calendario del curso 2026-2027",h:`${CALVIS()}<details class="norma"><summary>Ver la tabla con la base normativa de cada registro</summary><blockquote>${TB(["Curso","Cuándo","Base normativa"],[
+  {id:"cal",t:"Calendario del curso escolar",h:`${CALVIS()}<details class="norma"><summary>Ver la tabla con la base normativa de cada registro</summary><blockquote>${TB(["Curso","Cuándo","Base normativa"],[
   ["3 años","Tras el período de adaptación, dentro de la evaluación inicial (2.º trimestre como referencia)","Orden de 22-9-2008, art. 12.4"],
   ["4 años","2.º trimestre, con revisión en cada sesión de evaluación","Orden de 22-9-2008, art. 12.5"],
   ["5 años","1.er trimestre y revisión en mayo; resultado al informe final de ciclo","Orden de 22-9-2008, art. 16; D. 196/2022, art. 17.4"],
@@ -21987,7 +22008,7 @@ ${CL("rec","Con letras cuanto antes","En prelectores se puede trabajar solo con 
 /* Instrucciones comunes del registro */
 const INSTR=`${TB(["Marca","Significa"],[["<b>SÍ</b>","Lo hace de forma habitual, sin ayuda."],["<b>EN PROCESO</b>","Aparece a veces, de forma incipiente o con ayuda."],["<b>NO</b>","Todavía no se observa."]],"esc")}
 ${UL(["Todos los indicadores están redactados en positivo: el riesgo está en el NO.","Se basa en la observación de al menos 3 semanas en situaciones habituales del aula; una conducta aislada no es una señal.","Los indicadores marcados como <span class=\"kbadge\">clave</span> son los que deciden el semáforo.","En la columna <b>Plan de acción</b> se anota la medida acordada para cada NO o EN PROCESO.","Las áreas que no son de lectoescritura se rellenan en el bloque plegable «Otras áreas del desarrollo»."])}
-${CL("ctx","De dónde vienen los indicadores","Los ítems proceden de los cuestionarios DETECTA elaborados por el EOEP (tutor por edades, cuestionario de 3 a 6 años, cuestionario de 1.º-2.º). Se han unificado en una sola escala y, cuando estaban redactados como dificultad, se han pasado a positivo. Cada ítem indica su origen.")}`;
+${CL("ctx","De dónde vienen los indicadores","Los ítems proceden de los cuestionarios DETECTA elaborados por el EOEP (tutor por edades, cuestionario de 3 a 6 años, cuestionario de 1.º-2.º).")}`;
 </script>
 <script>/* SUMAMOS DETECTA · lógica de la guía */
 (function(){
@@ -22404,7 +22425,7 @@ function showRes(root,k,st){
  <p class="rg-cnt">Indicadores clave: ${E.kSi} SÍ · ${E.kEp} EN PROCESO · ${E.kNo} NO, de ${E.kTot}. Valorados ${E.done} de ${E.tot} indicadores de lectoescritura.</p>
  ${E.txt.length?UL(E.txt):`<p>Valora todos los indicadores clave para ver el semáforo.</p>`}
  ${E.cau.length?`<p style="margin:.5em 0 0"><b>Antes de concluir:</b></p>${UL(E.cau)}`:""}
- <p class="rg-cnt" style="margin:.4em 0 0">Criterios provisionales hasta los datos del pilotaje. No es un diagnóstico.</p>`;
+ <p class="rg-cnt" style="margin:.4em 0 0">Es un criterio para decidir qué hacer. No es un diagnóstico.</p>`;
  return E;
 }
 function initReg(k,b){
@@ -22493,7 +22514,7 @@ function wordReg(k,st){
  else{ch.push(H2("Resultado (semáforo)"),P("□  Verde · seguimiento ordinario: ningún indicador clave en NO y como mucho dos EN PROCESO.",{size:18,after:40}),P("□  Naranja · en riesgo: un indicador clave en NO o tres o más EN PROCESO. Refuerzo en el aula 6-8 semanas y revisión.",{size:18,after:40}),P("□  Rojo · riesgo alto: dos o más indicadores clave en NO, o uno con antecedentes familiares, o una alerta inmediata.",{size:18,after:40}))}
  if(!blank){const S=[];R.areas.forEach(A=>A.items.forEach(it=>{const v=st.r[A.id+"-"+it.id],a=(ACT[k]||{})[it.id];if(it.k&&a&&(v==="no"||v==="ep"))S.push([it.t+(v==="no"?" (NO)":" (EN PROCESO)"),a[0],a[1]])}));
   if(S.length){const c3=[3000,3603,3603];ch.push(H2("Plan de acción sugerido (indicadores clave en NO o EN PROCESO)"),P("Propuesta de partida de la guía DETECTA (Qué hacer en el aula · Del indicador a la actividad). El equipo docente la concreta y la anota en el registro de medidas.",{size:16,color:"555555",after:80}),table([new D.TableRow({tableHeader:true,children:[cell("Indicador",c3[0],{b:true,fill:TEALD,color:"FFFFFF"}),cell("Para todo el grupo (nivel 1)",c3[1],{b:true,fill:TEALD,color:"FFFFFF"}),cell("Refuerzo en pequeño grupo (nivel 2)",c3[2],{b:true,fill:TEALD,color:"FFFFFF"})]})].concat(S.map(r=>new D.TableRow({cantSplit:true,children:r.map((x,i)=>cell(x,c3[i]))}))),c3))}}
- ch.push(P("Criterios provisionales hasta los datos del pilotaje en los cinco centros. Normativa: Resolución de 30 de julio de 2019 (dificultades de aprendizaje), Tercero y Cuarto; Decreto 196/2022, art. 16.3; Decreto 209/2022, art. 18.4 y 25.1; Decreto 359/2009, art. 6.8 y 12.",{size:14,color:"555555",before:200}));
+ ch.push(P("Criterios de decisión, no un diagnóstico. Normativa: Resolución de 30 de julio de 2019 (dificultades de aprendizaje), Tercero y Cuarto; Decreto 196/2022, art. 16.3; Decreto 209/2022, art. 18.4 y 25.1; Decreto 359/2009, art. 6.8 y 12.",{size:14,color:"555555",before:200}));
  ch.push(P("Firma del tutor/a: ______________________________        Fecha: ____ / ____ / ________",{size:18,before:200,after:200}));
  ch.push(lic());
  save(makeDoc(ch),`DETECTA_${R.curso.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w]+/g,"_")}_${blank?"en_blanco":(f.nom||"registro").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\W+/g,"")}.docx`);
@@ -23156,7 +23177,7 @@ if(C.win){
   const h=head(s);$("#pgE").textContent=txt($(C.winEyebrow||"#__none"))||document.title.split("·")[0];$("#pgT").textContent=txt(h&&$(C.winTitle||"b",h))||txt(h);
   const pv=list[i-1],nx=list[i+1],pb=$("#pgP"),nb=$("#pgN");
   pb.disabled=!pv;nb.disabled=!nx;pb.textContent="‹ "+(pv?txt($(C.winTitle||"b",head(pv))):"Anterior");nb.textContent=(nx?txt($(C.winTitle||"b",head(nx))):"Siguiente")+" ›";
-  pb.onclick=()=>pv&&go(pv);nb.onclick=()=>nx&&go(nx);
+  pb.onclick=()=>pv&&go(pv);nb.onclick=()=>nx&&go(nx);if(window.__PGEDGE)window.__PGEDGE(pb,nb,!pv,!nx,close);
   ov.hidden=false;document.body.classList.add("pg-mopen");wb.scrollTop=0}
  function go(s){restore(true);busy=true;const h=head(s);if(h)h.click();busy=false;open(s)}
  function restore(closeSec){if(!CUR)return;const s=CUR.s;s.classList.remove("pg-in");if(PH&&PH.parentNode){PH.parentNode.insertBefore(s,PH);PH.remove()}PH=null;CUR=null;
@@ -23663,7 +23684,7 @@ function cfg(){
    ["guia","#6A55B4","#ECE8F7","#45358A","book",ar?"الدليل":"La guía",g[0],g[1]]]}
  else pan=[["que","#1F8A8C","#E1F4F4","#14595B","info","Para qué sirve","¿Qué es DETECTA?","Observar en el aula para detectar pronto y dar respuesta a tiempo, desde el primer día."],
   ["pred","#6A55B4","#ECE8F7","#45358A","pred","Lo que observamos","Los predictores de la lectura","Lenguaje oral, conciencia fonológica, letras y sonidos, memoria y rapidez al nombrar."],
-  ["uso","#E0812A","#FDEBD8","#8A4B10","cal","Cómo se usa","Calendario y semáforo","Cuándo se registra en cada curso de 2026-2027 y cómo leer el resultado: verde, naranja o rojo."]];
+  ["uso","#E0812A","#FDEBD8","#8A4B10","cal","Cómo se usa","Calendario y semáforo","Cuándo se registra en cada curso escolar y cómo leer el resultado: verde, naranja o rojo."]];
  const badge=FAM?[ar?"دليل العائلات":"Guía para familias","fam"]:["Guía para docentes","teach"];
  const k0=ar?"طريق":"El camino",hint=FAM?(ar?"من الانطلاق إلى الهدف: اختاروا محطة طفلكم للدخول.":"De la salida al objetivo: elegid la pista de vuestro hijo o hija para entrar."):"De la salida al objetivo: toca la pista de tu curso para entrar.";
  return {st,S,M,pan,badge,k0,hint,ar,imgs:cards.map(c=>{const i=c.querySelector(".lens img");return i?i.src:""})}}
@@ -24442,7 +24463,7 @@ const SCENE_CASA=`<svg viewBox="0 0 220 120" aria-hidden="true"><path d="M20 60L
 const KW=[[/reuni[oó]n|os citan|cita|اجتماع/i,"reunion"],[/orientador|المرشد/i,"eoep"],[/servicios a la comunidad|PSC/i,"psc"],[/fisioterap|العلاج الطبيعي/i,"fisio"],[/audici[oó]n y lenguaje|\(AL\)|pedagog[ií]a terap/i,"maestro"],[/\briman?\b|\brimas\b|poema/i,"gato"],[/s[ií]laba|palma|palmad/i,"aplaudir"],[/cuento|lectura compartida|libro/i,"cuento"],[/nombre/i,"nombre"],[/rinc[oó]n|letras m[oó]viles|puzle|domin/i,"domino"],[/escrit|escribir|lista de la compra|firmar|dictado/i,"escribir"],[/nombrar r[aá]pido|r[aá]pid|sem[aá]foro|l[aá]mina/i,"semaforo"],[/canci[oó]n|cant|retah/i,"cantar"],[/escucha|o[ií]do|sonido|suena/i,"escuchar"],[/asamblea|turno/i,"asamblea"],[/peque[nñ]o grupo|3-4 ni|3 o 4 ni/i,"amigos"],[/vocabulario|palabras? del tema|palabra/i,"palabra"],[/revis|semanas|trimestre|seguimiento/i,"calendario"],[/eoep|orientador/i,"eoep"],[/famil|casa/i,"familia"],[/movimiento|salto|cuerpo/i,"saltar"],[/visual|ficha|imagen|pictogram|dibujo/i,"imagen"],[/fras|narr|cont[ao]r|explica/i,"hablar"],[/letra|abecedario/i,"letras"],[/le[eé]r|lectura|lee/i,"leer"],[/compren|pregunt/i,"comprender"],[/adivin/i,"adivinanza"],[/sopl|boca|articula/i,"soplar"],[/atenci|concentr/i,"atencion"],[/juego|jugar/i,"jugar"],[/norma|rutina|agenda|panel/i,"agenda"],[/esper/i,"esperar"],[/elegir|elig/i,"elegir"],[/objeto|material/i,"objetos"],[/foto/i,"foto"],[/trazo|l[aá]piz|pinza/i,"lapiz"],[/docente|adulto|maestr|tutor/i,"profesora"]];
 const PAL=["#2E7D6B","#D9822B","#3A7FC1","#7563B0","#C9536A","#1F8A8C","#B7791F","#C2562E"];
 const picFor=t=>{for(const [r,k] of KW)if(r.test(t)&&window.PIC&&window.PIC[k])return window.PIC[k];return null};
-function visList(root){setTimeout(()=>{if(root.querySelector("li:not(.ic-th)>.ic-p img")&&!root.querySelector(":scope>.pp-attr")){const a=document.createElement("p");a.className="pp-attr";a.textContent="Pictogramas: Sergio Palao para ARASAAC (https://arasaac.org), propiedad del Gobierno de Aragón, licencia CC BY-NC-SA.";root.appendChild(a)}},0);root.querySelectorAll("ul:not(.alert-list):not(.ic-list):not(.pp-steps),ol:not(.pp-steps):not(.ic-list)").forEach(ul=>{
+function visList(root){setTimeout(()=>{if(root.querySelector("li:not(.ic-th)>.ic-p img")&&!root.querySelector(":scope>.pp-attr")){const a=document.createElement("p");a.className="pp-attr";a.textContent="Pictogramas: Sergio Palao para ARASAAC (https://arasaac.org), propiedad del Gobierno de Aragón, licencia CC BY-NC-SA.";root.appendChild(a)}},0);root.querySelectorAll("ul:not(.alert-list):not(.ic-list):not(.pp-steps):not(.mj-anc),ol:not(.pp-steps):not(.ic-list)").forEach(ul=>{
  if(ul.closest(".ia-v,.act,.dx-rb,.pp-case,.jg,.mv-intro,.tbl,table,.dx-board,.dx-nav"))return;
  ul.classList.add("ic-list");[...ul.children].forEach((li,i)=>{if(li.querySelector(":scope>.ic-p"))return;const c=PAL[i%PAL.length],lk=li.querySelector("a[href]"),th=lk&&window.GTHUMB&&window.GTHUMB[(lk.getAttribute("href")||"").split("/").pop()],p=th?{s:th,w:lk.textContent,th:1}:picFor(li.textContent);if(th)li.classList.add("ic-th");li.style.setProperty("--ic",c);
   const t=document.createElement("span");t.className="ic-t";while(li.firstChild)t.appendChild(li.firstChild);li.appendChild(t);const s=document.createElement("span");s.className="ic-p";s.innerHTML=p?`<img src="${p.s}" alt="${p.w}">`:`<b>${i+1}</b>`;li.prepend(s)})})}
@@ -24782,6 +24803,82 @@ async function pdfAulaPro(vid,only){
  const fn=`DETECTA_que_hacer_en_el_aula_${FN[vid]||vid}${only?"_"+only:""}.pdf`;doc.save(fn);if(typeof dlNotice==="function")dlNotice(fn);
 }
 window.pdfAulaPro=(vid,only)=>{pdfAulaPro(vid,only).catch(e=>{console.error(e);alert("No se ha podido generar el PDF.")})};
+})();
+</script>
+<style id="mj-css">
+/* ===== SUMAMOS DETECTA · Mejoras de diciembre de 2026 (no cambia el diseño) ===== */
+/* Licencia de los pictogramas, más pequeña y discreta */
+html body .pp-attr,html body p.pp-attr,.pg-ov .pg-win.mv .ap-b p.pp-attr.pp-attr,.pg-ov .pg-win .ap-b p.pp-attr.pp-attr{font:500 .68rem/1.3 "Nunito",sans-serif!important;color:#8593A0!important;border:0!important;background:none!important;box-shadow:none!important;padding:2px 2px!important;margin:8px 0 0!important}
+/* Origen interno de cada ítem del registro: no se muestra */
+.rg-it>small{display:none!important}
+/* Anclaje en el currículo como listado */
+h4.mj-anc-h,.pg-ov .pg-win .ap-b.ap-b h4.mj-anc-h.mj-anc-h{display:flex;align-items:center;gap:8px;margin:20px 0 2px!important;padding:0!important;background:none!important;border:0!important;font:900 .98rem/1.2 "Nunito",sans-serif!important;letter-spacing:.04em;text-transform:uppercase;color:var(--k,#1D6668)!important}
+h4.mj-anc-h::before{content:"§";flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--k,#1D6668);color:#fff;font-size:.95rem}
+p.mj-anc-src,.pg-ov .pg-win.mv .ap-b p.mj-anc-src.mj-anc-src,.pg-ov .pg-win .ap-b.ap-b p.mj-anc-src.mj-anc-src{margin:0 0 8px 34px!important;font:700 .86rem/1.3 "Nunito",sans-serif!important;color:#5B6B77!important}
+ul.mj-anc{list-style:none!important;margin:0 0 14px!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+ul.mj-anc>li,.pg-ov .pg-win.mv .ap-b ul.mj-anc.mj-anc>li,.pg-ov .pg-win .ap-b.ap-b ul.mj-anc.mj-anc>li{display:flex!important;gap:10px;align-items:flex-start;margin:0!important;background:#fff!important;border:1.5px solid color-mix(in srgb,var(--k,#2A8B8D) 22%,#fff)!important;border-left:5px solid var(--k,#2A8B8D)!important;border-radius:12px!important;padding:9px 11px!important;font-size:.95rem!important;line-height:1.4!important;color:#24323D}
+ul.mj-anc>li::before,ul.mj-anc>li::marker,.pg-ov .pg-win .ap-b ul.mj-anc.mj-anc>li::before{content:none!important;display:none!important}
+ul.mj-anc>li>b{flex:none;font:900 .76rem/1 "Nunito",sans-serif;background:var(--k,#2A8B8D);color:#fff;border-radius:999px;padding:5px 9px;white-space:nowrap;margin-top:1px}
+ul.mj-anc>li.sb,.pg-ov .pg-win .ap-b ul.mj-anc.mj-anc>li.sb{border-color:#F3D7BC!important;border-left-color:#E0812A!important}
+ul.mj-anc>li.sb>b{background:#E0812A}
+/* Antes de concluir, descarto: cada comprobación con su color */
+.tbl.mj-desc tbody tr:nth-child(6n+1){--mc:#3A7FC1}.tbl.mj-desc tbody tr:nth-child(6n+2){--mc:#7563B0}.tbl.mj-desc tbody tr:nth-child(6n+3){--mc:#D9822B}
+.tbl.mj-desc tbody tr:nth-child(6n+4){--mc:#3F8A4E}.tbl.mj-desc tbody tr:nth-child(6n+5){--mc:#C9536A}.tbl.mj-desc tbody tr:nth-child(6n+6){--mc:#2A8B8D}
+.tbl.mj-desc tbody td:first-child{position:relative;font-weight:800!important;color:color-mix(in srgb,var(--mc) 80%,#000)!important;background:color-mix(in srgb,var(--mc) 10%,#fff)!important;border-left:5px solid var(--mc)!important;padding-left:32px!important}
+.tbl.mj-desc tbody td:first-child::before{content:"";position:absolute;left:11px;top:1.05em;width:12px;height:12px;border-radius:50%;background:var(--mc);box-shadow:0 0 0 3px color-mix(in srgb,var(--mc) 25%,#fff)}
+.tbl.mj-calma tbody td:first-child::before{content:"✓";width:16px;height:16px;left:9px;top:.95em;color:#fff;font:900 .7rem/16px "Nunito",sans-serif;text-align:center}
+/* Pestañas de apartados: todas del mismo tamaño cuando hay más de seis */
+@media (min-width:901px){
+ .dx-tl:has(>.dx-tb:nth-child(7)){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:1fr;flex-wrap:wrap!important;overflow:visible!important}
+ .dx-tl:has(>.dx-tb:nth-child(9)){grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .dx-tl:has(>.dx-tb:nth-child(7))>.dx-tb{flex:none!important;width:auto!important;min-width:0!important;max-width:none!important}
+}
+/* Botón de pista siguiente / anterior en la ventana */
+.pg-nb.mj-edge{font-weight:800}
+/* Pantallas de pista: el contenido se ajusta para verse entero sin desplazar (escritorio) */
+@media (min-width:901px){#main.mj-fit>*{zoom:var(--mjz,1)!important}}
+</style>
+<script id="mj-js">
+/* ===== SUMAMOS DETECTA · Mejoras de diciembre de 2026 =====
+   Al llegar al último bloque de una pista, «Siguiente» lleva a la pista siguiente
+   (y «Anterior», en el primer bloque, a la anterior). Si no hay a dónde ir, el botón no se muestra. */
+(function(){
+"use strict";
+const ORD=["inicio","p1","p2","p3","p4","p5","p6"];
+const FAM=/-fam-/.test(location.pathname);
+const ES={inicio:"Salida",p1:"Pista 1 · 3 años",p2:"Pista 2 · 4 años",p3:"Pista 3 · 5 años",p4:"Pista 4 · 1.º",p5:"Pista 5 · 2.º",p6:FAM?"Pista 6 · Familia y EOEP":"Pista 6 · Respuesta"};
+const AR={inicio:"الانطلاق",p1:"المحطة 1",p2:"المحطة 2",p3:"المحطة 3",p4:"المحطة 4",p5:"المحطة 5",p6:"المحطة 6"};
+const isAr=()=>document.documentElement.lang==="ar"||document.documentElement.dir==="rtl"||document.body.dir==="rtl";
+function go(v){const m=document.getElementById("main");if(!m)return;const x=document.createElement("button");x.type="button";x.dataset.go=v;x.hidden=true;m.appendChild(x);x.click();x.remove()}
+window.__PGEDGE=function(pb,nb,noPrev,noNext,close){
+ const m=document.getElementById("main"),v=m&&m.dataset.view||"",k=ORD.indexOf(v),ar=isAr(),L=ar?AR:ES;
+ [pb,nb].forEach(b=>{b.style.visibility="";b.classList.remove("mj-edge")});
+ const set=(b,dir)=>{const t=ORD[k+dir];if(k<0||!t){b.style.visibility="hidden";return}
+  b.disabled=false;b.classList.add("mj-edge");
+  b.textContent=dir>0?(ar?L[t]+" ›":"Siguiente: "+L[t]+" ›"):"‹ "+(ar?L[t]:"Anterior: "+L[t]);
+  b.onclick=()=>{close();setTimeout(()=>go(t),30)}};
+ if(noNext)set(nb,1);
+ if(noPrev)set(pb,-1);
+};
+})();
+
+/* Pantallas de pista: si no cabe, se reduce lo justo para verse entero (mín. 0,6) */
+(function(){
+const M=document.getElementById("main");if(!M)return;
+const wide=()=>matchMedia("(min-width:901px)").matches;
+let busy=false,t=0;
+function fit(){if(busy)return;busy=true;try{
+ M.style.removeProperty("--mjz");M.classList.remove("mj-fit");
+ if(!wide()||!M.querySelector(":scope>.ps-grid")||document.body.classList.contains("pg-mopen"))return;
+ if(M.scrollHeight<=M.clientHeight+1)return;
+ M.classList.add("mj-fit");
+ const ok=z=>{M.style.setProperty("--mjz",z.toFixed(3));return M.scrollHeight<=M.clientHeight};
+ let lo=.6,hi=1;if(!ok(lo)){ok(lo)}else{for(let i=0;i<8;i++){const mid=(lo+hi)/2;if(ok(mid))lo=mid;else hi=mid}ok(Math.max(.6,lo-.01))}
+ M.scrollTop=0;
+}finally{setTimeout(()=>{busy=false},0)}}
+const req=()=>{clearTimeout(t);t=setTimeout(fit,120)};
+new MutationObserver(ms=>{if(busy)return;if(ms.every(m=>m.type==="attributes"&&(m.attributeName==="style"||m.target===M)))return;req()}).observe(M,{childList:true,subtree:true,attributes:true,attributeFilter:["class","hidden"]});
+addEventListener("resize",req);addEventListener("load",req);document.fonts&&document.fonts.ready.then(req);setTimeout(fit,600);setTimeout(fit,1600);
 })();
 </script>
 </body>
