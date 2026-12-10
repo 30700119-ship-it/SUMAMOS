@@ -1,6 +1,30 @@
 <!doctype html>
 <html lang="es" dir="ltr">
-<head>
+<head><script id="sumamos-comun-head">/* SUMAMOS · bloque común (cabecera) · v1 Fase 1 (10-12-2026). Va el primero del <head>. */
+(function(){
+ var f=(location.pathname.split("/").pop()||"").replace(/\.html?$/i,"");
+ try{document.documentElement.setAttribute("data-sm-mat",f)}catch(e){}
+ /* Datos de alumnado: estas claves van a sessionStorage (se borran al cerrar la pestaña), nunca a localStorage.
+    RGPD art. 5.1.f · LO 3/2018 · LOE DA 23.ª */
+ var SES={
+  "b1-entrev-fam-3anos":["SUMAMOS_ENTREV_EI3_borrador"],
+  "b5-entrev-fam-transicion":["sumamos-b5-entrev-familia"],
+  "b1-guia-doc-adaptacion-3anos":["sumamos-cump-","sumamos-multificha-acneae-"],
+  "b5-guia-doc-transicion":["sumamos-form-"],
+  "b6-guia-doc-caminos-inclusion":["eoep-anx6","eoep-analisis-grupo"]
+ }[f];
+ if(!SES)return;
+ var ls,ss;try{ls=window.localStorage;ss=window.sessionStorage}catch(e){return}
+ if(!ls||!ss)return;
+ var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem,k=S.key;
+ function m(key){key=String(key);for(var i=0;i<SES.length;i++)if(key.indexOf(SES[i])===0)return true;return false}
+ try{for(var i=ls.length-1;i>=0;i--){var kk=k.call(ls,i);if(kk&&m(kk)){var v=g.call(ls,kk);if(g.call(ss,kk)===null&&v!==null)s.call(ss,kk,v);r.call(ls,kk)}}}catch(e){}
+ S.getItem=function(key){return(this===ls&&m(key))?g.call(ss,key):g.call(this,key)};
+ S.setItem=function(key,v){return(this===ls&&m(key))?s.call(ss,key,v):s.call(this,key,v)};
+ S.removeItem=function(key){return(this===ls&&m(key))?r.call(ss,key):r.call(this,key)};
+ window.__SMC_SES=SES;
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SUMAMOS: Entrevista de acogida ACNEAE · Infantil 3 años</title>
@@ -1557,6 +1581,228 @@ var run=function(){document.querySelectorAll(SEL).forEach(function(h){if(h.getAt
  if(getComputedStyle(h).display.indexOf("flex")<0){h.style.display="flex";h.style.alignItems="center"}})};
 var tm=0;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,120)}).observe(document.body,{childList:true,subtree:true});setTimeout(run,300);setTimeout(run,1500);
 }catch(e){}})();
+</script>
+<style id="sumamos-comun">/* SUMAMOS · bloque común · v1 Fase 1 (10-12-2026)
+   Fuente única: se inyecta en cada material con inject_comun.py. No editar dentro de los HTML. */
+@media screen{
+/* -- Letra mínima (la marca el JS en los cuestionarios: cuerpo 16 px, nada por debajo de 14 px) -- */
+[data-smfs="16"]{font-size:1rem!important;line-height:1.5!important}
+[data-smfs="14"]{font-size:.875rem!important}
+
+/* -- Aviso de datos de alumnado -- */
+.smc-datos{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;max-width:1200px;margin:10px auto;padding:10px 14px;border:2px solid #48C5C7;border-left-width:8px;border-radius:12px;background:#F0FAFA;color:#1C2A2E;font:600 .95rem/1.45 "Nunito Sans",Arial,sans-serif}
+.smc-datos p{margin:0;flex:1 1 260px;font-size:.95rem}
+.smc-datos b{color:#296272}
+.smc-datos button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:10px 16px;border-radius:999px;background:#296272;color:#fff;font:800 .95rem "Nunito Sans",Arial,sans-serif}
+.smc-datos button:hover,.smc-datos button:focus-visible{background:#1E6466;outline:3px solid #48C5C7;outline-offset:2px}
+
+/* -- B4 Raíces docentes: la fila de botones se ajusta al ancho (desbordaba 191 px al 150 % y 568 px en móvil) -- */
+[data-sm-mat="b4-raices-del-desarrollo"] .dv-hrow{min-width:0;max-width:100%}
+[data-sm-mat="b4-raices-del-desarrollo"] .dv-hb{flex:1 1 100%!important;min-width:0;max-width:100%}
+[data-sm-mat="b4-raices-del-desarrollo"] .dv-h2{white-space:normal!important;max-width:100%;box-sizing:border-box;text-align:center}
+
+/* -- B5 cuestionario de traspaso EI-Primaria: tabla y enlace (desbordaba 189 px en móvil) -- */
+[data-sm-mat="b5-cuest-tut-traspaso-ei-primaria"] a.sm-link{white-space:normal!important;max-width:100%}
+@media (max-width:700px){
+ [data-sm-mat="b5-cuest-tut-traspaso-ei-primaria"] table.gtab{display:block;max-width:100%;overflow-x:auto}
+ [data-sm-mat="b5-cuest-tut-traspaso-ei-primaria"] .card [style*="grid-template-columns"]{grid-template-columns:1fr!important}
+}
+
+/* -- Cabecera de título en móvil: el título ocupa toda la fila y los botones van debajo (antes se montaban) -- */
+@media (max-width:600px){
+ .pq-hd-in>.pq-tt,.pe-hd-in>.pe-tt{flex:1 1 100%!important;flex-wrap:wrap!important;row-gap:4px}
+ .pq-t5,.pe-t5{flex-wrap:wrap!important;min-width:0!important;flex:1 1 100%!important}
+}
+
+/* -- Cuestionarios en móvil: las etiquetas de los campos parten línea (con letra de 16 px no cabían) -- */
+@media (max-width:600px){
+ .campo-linea{flex-wrap:wrap!important}
+ .campo-linea label{white-space:normal!important;min-width:0!important;flex:1 1 100%!important}
+ .campo-linea input,.campo-linea select,.campo-linea textarea{min-width:0!important;max-width:100%;flex:1 1 100%}
+}
+
+/* -- Ancho mínimo 320 px -- */
+@media (max-width:380px){
+ [data-sm-mat="b1-proto-incorporacion-curso"] .brand-r,[data-sm-mat="b1-proto-incorporacion-curso"] .tools{flex-wrap:wrap;min-width:0;max-width:100%}
+ [data-sm-mat="b4-guia-fam-raices-del-desarrollo"] .hd-tt,[data-sm-mat="b4-guia-fam-raices-del-desarrollo"] .hd-t5{min-width:0;max-width:100%}
+ [data-sm-mat="b4-guia-fam-raices-del-desarrollo"] .hd-b,[data-sm-mat="b4-guia-fam-raices-del-desarrollo"] .hd-b small{white-space:normal!important;overflow-wrap:anywhere}
+ .h-back .btn,.pq-btn,.pq-k,.pe-btn,.pg-btn{white-space:normal!important}
+ .pg-tt,.pg-t5,.hd-tt,.hd-t5{min-width:0!important;max-width:100%}
+ .pg-t5 b,.pg-t5 small,.hd-t5 b,.hd-t5 small{white-space:normal!important;overflow-wrap:anywhere}
+ [data-sm-mat="b4-raices-del-desarrollo"] .rb{min-width:0!important;max-width:100%;white-space:normal!important;box-sizing:border-box}
+ [data-sm-mat="b4-raices-del-desarrollo"] .rb *{white-space:normal!important}
+}
+
+/* -- B3 DETECTA: en el inicio, si las tarjetas no caben, crece la página (modelo mixto) y el pie queda debajo -- */
+[data-sm-mat^="b3-guia-"] body.is-home{height:auto!important;min-height:100vh;overflow:visible!important}
+[data-sm-mat^="b3-guia-"] body.is-home #pgApp{height:auto!important;min-height:100vh;overflow:visible!important}
+[data-sm-mat^="b3-guia-"] body.is-home #dxRoute{flex:1 0 auto!important;min-height:auto!important}
+[data-sm-mat^="b3-guia-"] body.is-home #pgApp>.pf-ft{flex:none!important}
+}
+</style>
+<script id="sumamos-comun-js">/* SUMAMOS · bloque común · v1 Fase 1 (10-12-2026). Va al final del <body>.
+   1) «Volver» con memoria: al material de origen o al bloque y perfil exactos del panel.
+   2) Letra mínima en los cuestionarios (16 px de cuerpo, nada por debajo de 14 px).
+   3) Aviso y botón «Borrar los datos de este equipo» donde se guardan datos de alumnado. */
+(function(){
+"use strict";
+if(window.__SMC_ON)return;window.__SMC_ON=1;
+var SELF=(location.pathname.split("/").pop()||"").replace(/\.html?$/i,"");
+var BL={"acogida":"Acogida","cada-dia-cuenta":"Cada día cuenta","detecta":"DETECTA","raices":"Raíces","cambio-de-etapa":"Cambio de etapa","caminos":"Camino a la inclusión"};
+var AU={docentes:"Docentes",familias:"Familias"};
+/* material: [bloque, perfil, nombre corto] (tomado del panel, 09-12-2026) */
+var MAT={
+"b1-acogida-rutas":["acogida","docentes","Las dos rutas de la acogida"],
+"b1-guia-jornadas-puertas-abiertas":["acogida","docentes","Jornadas de Puertas Abiertas"],
+"b1-guia-fam-adaptacion-junio":["acogida","familias","Preparamos el verano"],
+"b1-prog-fam-retirada-panal":["acogida","familias","Retirada del pañal"],
+"b1-proto-transicion-2a3":["acogida","docentes","Protocolo 2-3 años"],
+"b1-cuest-doc-traspaso-2a3":["acogida","docentes","Traspaso 2-3 años"],
+"b1-guia-doc-adaptacion-3anos":["acogida","docentes","Adaptación 3 años"],
+"b1-guia-doc-adaptacion-septiembre":["acogida","docentes","Adaptación 3 años"],
+"b1-guia-fam-adaptacion-septiembre":["acogida","familias","Los primeros días de cole"],
+"b1-entrev-fam-3anos":["acogida","familias","Entrevista 3 años"],
+"b1-entrev-fam-acneae-3anos":["acogida","familias","Entrevista ACNEAE 3 años"],
+"b1-proto-incorporacion-curso":["acogida","docentes","Incorporación durante el curso"],
+"b2-guia-doc-cada-dia-cuenta":["cada-dia-cuenta","docentes","Cada día cuenta · docentes"],
+"b2-guia-fam-cada-dia-cuenta":["cada-dia-cuenta","familias","Cada día cuenta · familias"],
+"b3-guia-doc-detecta-lectoescritura":["detecta","docentes","DETECTA · docentes"],
+"b3-guia-fam-detecta-lectoescritura":["detecta","familias","DETECTA · familias"],
+"b4-raices-del-desarrollo":["raices","docentes","Raíces · docentes"],
+"b4-guia-fam-raices-del-desarrollo":["raices","familias","Raíces · familias"],
+"b5-guia-doc-transicion":["cambio-de-etapa","docentes","Paso a Primaria · docentes"],
+"b5-guia-fam-transicion":["cambio-de-etapa","familias","El paso a Primaria"],
+"b5-entrev-fam-transicion":["cambio-de-etapa","familias","Entrevista transición"],
+"b5-cuest-tut-traspaso-ei-primaria":["cambio-de-etapa","docentes","Traspaso EI-Primaria"],
+"b6-guia-doc-caminos-inclusion":["caminos","docentes","Camino a la inclusión · docentes"],
+"b6-guia-fam-caminos-inclusion":["caminos","familias","Camino a la inclusión · familias"]
+};
+var ME=MAT[SELF];
+function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
+var PANEL;try{PANEL=new URL("../index.html",location.href)}catch(e){return}
+function stem(u){return (u.pathname.split("/").pop()||"").replace(/\.html?$/i,"")}
+function sameSite(u){return u.origin===location.origin&&u.pathname.replace(/[^/]*$/,"").indexOf(PANEL.pathname.replace(/[^/]*$/,""))===0}
+function isPanel(u){return u.origin===PANEL.origin&&(u.pathname===PANEL.pathname||u.pathname===PANEL.pathname.replace(/index\.html$/,""))}
+
+/* ---------- 1. Origen ---------- */
+var KEY="sumamos-origen:"+SELF,origin=null;
+(function(){
+ var back=ss("sumamos-volviendo");
+ if(back===SELF){ss("sumamos-volviendo",null);origin=ss(KEY);return}   /* volvemos a este material: se mantiene su origen */
+ var ref=null;try{if(document.referrer)ref=new URL(document.referrer)}catch(e){}
+ if(ref&&sameSite(ref)&&!isPanel(ref)&&MAT[stem(ref)]&&stem(ref)!==SELF){origin=ref.origin+ref.pathname;ss(KEY,origin);return}
+ if(ref&&isPanel(ref)){ss(KEY,null);origin=null;return}
+ origin=ss(KEY);                                                           /* recarga */
+})();
+function aud(){var a=ss("sumamos-aud");if(!ME)return a&&AU[a]?a:"docentes";
+ /* el perfil con el que se entró en el panel, si el bloque tiene material para él; si no, el del material */
+ return (a&&AU[a])?a:ME[1]}
+function dest(){
+ if(origin){var o;try{o=new URL(origin)}catch(e){}
+  if(o&&MAT[stem(o)])return{href:origin,label:MAT[stem(o)][2],kind:"mat",stem:stem(o)}}
+ if(ME){var a=aud();return{href:PANEL.href.split("#")[0]+"#"+a+"/"+ME[0],label:BL[ME[0]]+" · "+AU[a],kind:"panel"}}
+ return{href:PANEL.href.split("#")[0],label:"el panel de materiales",kind:"panel"}
+}
+var D=dest();
+
+/* ¿es un enlace de «volver al panel»? (no se tocan los enlaces a OTRO bloque del panel) */
+function isBack(a){
+ var h=a.getAttribute("href");if(!h||a.hasAttribute("data-smc-skip"))return false;
+ var u;try{u=new URL(h,location.href)}catch(e){return false}
+ if(!isPanel(u))return false;
+ var hs=decodeURIComponent(u.hash.slice(1));if(!hs)return true;
+ var p=hs.split("/");var b=AU[p[0]]?p[1]:p[0];
+ return !b||(ME&&b===ME[0]);
+}
+var RX=/Volver al panel de materiales|Volver al panel|Volver a (?:la )?portada del panel/;
+function relabel(a){
+ if(a.getAttribute("data-smc")===D.href)return;
+ a.setAttribute("href",D.href);a.setAttribute("data-smc",D.href);
+ var full="Volver a "+D.label;
+ if(a.title&&RX.test(a.title))a.title=full;
+ var al=a.getAttribute("aria-label");if(al&&RX.test(al))a.setAttribute("aria-label",full);
+ var w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT),n;
+ while(n=w.nextNode()){if(RX.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(RX,full);break}}
+}
+function scan(root){
+ var as=(root||document).querySelectorAll?(root||document).querySelectorAll("a[href]"):[];
+ for(var i=0;i<as.length;i++)if(isBack(as[i]))relabel(as[i]);
+}
+document.addEventListener("click",function(e){
+ var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ if(!isBack(a)&&a.getAttribute("data-smc")!==D.href)return;
+ e.preventDefault();
+ if(D.kind==="mat")ss("sumamos-volviendo",D.stem);
+ location.href=D.href;
+},true);
+
+/* ---------- 2. Letra mínima en cuestionarios ---------- */
+var FS16={"b1-entrev-fam-3anos":1,"b1-entrev-fam-acneae-3anos":1,"b5-entrev-fam-transicion":1,"b5-cuest-tut-traspaso-ei-primaria":1};
+var BODY=/^(P|LI|TD|TH|LABEL|TEXTAREA|INPUT|SELECT|OPTION|DD|DT|BLOCKQUOTE)$/;
+function floor(root){
+ if(!FS16[SELF])return;
+ var els=(root||document.body).querySelectorAll("*:not([data-smfs]):not(svg):not(svg *):not(script):not(style)"),marks=[];
+ for(var i=0;i<els.length;i++){var el=els[i];
+  if(el.closest(".pf-ft,.ft-lic,footer,.smc-datos,[aria-hidden='true']"))continue;
+  var txt=false;for(var c=el.firstChild;c;c=c.nextSibling)if(c.nodeType===3&&c.nodeValue.trim().length>1){txt=true;break}
+  if(!txt&&!/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))continue;
+  var fs=parseFloat(getComputedStyle(el).fontSize);if(!fs)continue;
+  if(BODY.test(el.tagName)&&fs<16)marks.push([el,"16"]);else if(fs<14)marks.push([el,"14"]);
+ }
+ for(var j=0;j<marks.length;j++){marks[j][0].setAttribute("data-smfs",marks[j][1]);paint(marks[j][0])}
+}
+/* el tamaño se pone en línea con !important para ganar a las capas anteriores; al imprimir se retira */
+var PRINT=false;
+function paint(el){if(PRINT)el.style.removeProperty("font-size");else el.style.setProperty("font-size",el.getAttribute("data-smfs")==="16"?"1rem":".875rem","important")}
+function repaint(){var m=document.querySelectorAll("[data-smfs]");for(var i=0;i<m.length;i++)paint(m[i])}
+window.addEventListener("beforeprint",function(){PRINT=true;repaint()});
+window.addEventListener("afterprint",function(){PRINT=false;repaint()});
+
+/* ---------- 3. Datos de alumnado: aviso y borrar ---------- */
+var PERS={"b1-proto-incorporacion-curso":{ls:["SUMAMOS_avisos_","SUMAMOS_expediente_","SUMAMOS_plan_acogida_copia_","sumamos-ultima-copia","sumamos-ultimo-alumno","sumamos-plan-acogida-alumnos","sumamos-b1-form-"],idb:["sumamos-plan-acogida"]}};
+function aviso(){
+ var ses=window.__SMC_SES,per=PERS[SELF];if(!ses&&!per)return;if(document.querySelector(".smc-datos"))return;
+ var box=document.createElement("div");box.className="smc-datos";box.setAttribute("role","note");
+ box.innerHTML=per
+  ?'<p><b>Datos de alumnado.</b> Lo que escribas se guarda solo en este equipo para poder seguir otro día. No lo uses en un ordenador compartido y borra los datos cuando termines. Usa iniciales mejor que nombres completos.</p><button type="button">Borrar los datos de este equipo</button>'
+  :'<p><b>Datos de alumnado.</b> Lo que escribas se guarda solo en esta pestaña y se borra al cerrarla. Descarga el Word antes de cerrar. Usa iniciales mejor que nombres completos.</p><button type="button">Borrar los datos de este equipo</button>';
+ box.querySelector("button").onclick=function(){
+  if(!window.confirm("Se borrarán de este equipo los datos de alumnado guardados en este material. ¿Continuar?"))return;
+  var pre=(ses||[]).concat(per?per.ls:[]);
+  [window.sessionStorage,window.localStorage].forEach(function(st){try{for(var i=st.length-1;i>=0;i--){var k=st.key(i);for(var p=0;p<pre.length;p++)if(k&&k.indexOf(pre[p])===0){Storage.prototype.removeItem.call(st,k);break}}}catch(e){}});
+  if(per&&per.idb&&window.indexedDB)per.idb.forEach(function(n){try{indexedDB.deleteDatabase(n)}catch(e){}});
+  location.reload();
+ };
+ AVISO=box;
+ if(TOP[SELF]){var host=document.querySelector("main")||document.querySelector("#content")||document.body;host.insertBefore(box,host.firstChild);box.setAttribute("data-smc-top","1")}
+ else placeForms();
+}
+/* En guías largas el aviso va justo encima de cada formulario donde se escriben datos (se repite en cada uno) */
+var TOP={"b1-entrev-fam-3anos":1,"b5-entrev-fam-transicion":1,"b1-proto-incorporacion-curso":1};
+var AVISO=null;
+function placeForms(){
+ if(!AVISO||TOP[SELF])return;
+ var sel=FORMS[SELF];if(!sel)return;
+ var gs=document.querySelectorAll(sel);
+ for(var i=0;i<gs.length;i++){var g=gs[i];
+  if(g.getAttribute("data-smc-av")||g.closest(".smc-datos"))continue;
+  var c=AVISO.cloneNode(true);c.querySelector("button").onclick=AVISO.querySelector("button").onclick;
+  g.setAttribute("data-smc-av","1");g.parentNode.insertBefore(c,g);
+ }
+}
+/* dónde se escriben datos de alumnado en cada guía larga */
+var FORMS={"b1-guia-doc-adaptacion-3anos":"#entrevista-ei3,#entrevista-acneae,#acneae-registro",
+ "b5-guia-doc-transicion":"#anexo-4,#anexo-5",
+ "b6-guia-doc-caminos-inclusion":"#agal,#ax6"};
+
+/* ---------- arranque ---------- */
+var t=null;
+function run(){scan(document);floor(document.body);placeForms()}
+function start(){run();aviso();
+ try{new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,120)}).observe(document.body,{childList:true,subtree:true})}catch(e){}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+window.addEventListener("load",function(){setTimeout(run,300)});
+})();
 </script>
 </body>
 </html>
