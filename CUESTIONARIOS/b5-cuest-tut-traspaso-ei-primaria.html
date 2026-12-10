@@ -3131,5 +3131,32 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 window.addEventListener("load",function(){setTimeout(run,300)});
 })();
 </script>
+<style id="entrev-espacio">
+/* Entrevista de acogida 3 años · más espacio para cumplimentar (10-12-2026):
+   sin el camino de arriba en ordenador (queda el índice lateral); barra de idioma y avisos compactos
+   (sin bajar el tamaño de letra); «Cómo se usa» plegado en una línea, se abre con un toque. */
+@media (min-width:901px){
+ nav#minirail{display:none!important}
+ #content .main-container{max-width:none!important;width:auto!important}
+ #lang-bar{padding:6px 14px!important;gap:8px!important;width:auto!important;margin:0!important}
+ #lang-bar .lang-btn{padding:4px 12px!important}
+ #lang-bar .lang-nota{margin-inline-start:auto;line-height:1.25!important}
+ html body .smc-datos{padding:6px 12px!important;gap:10px!important;margin-bottom:6px!important}
+ html body .smc-datos p{margin:0!important;line-height:1.35!important}
+ html body .smc-datos button{padding:6px 14px!important}
+ html body section.card.qintro{padding:6px 14px!important;margin-bottom:6px!important;align-items:center!important}
+ html body section.card.qintro.eq-col p.intro{display:none!important}
+ html body section.card.qintro .eq-tg{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:800 .875rem var(--f-display,"Nunito",sans-serif);letter-spacing:.1em;text-transform:uppercase;color:inherit;padding:6px 10px;border-radius:999px;background:rgba(42,139,141,.10)}
+ html body section.card.qintro .eq-tg:focus-visible{outline:3px solid #F4BE1A}
+ html body section.card.qintro .eq-tg i{font-style:normal;transition:transform .2s}
+ html body section.card.qintro:not(.eq-col) .eq-tg i{transform:rotate(90deg)}
+ html body section.card.qintro .eq-tg~.eyebrow,html body section.card.qintro.eq-on>.eyebrow{display:none!important}
+}
+</style>
+<script id="entrev-espacio-js">(function(){function go(){var s=document.querySelector("section.card.qintro");if(!s)return;if(s.querySelector("p.intro a,p.intro button")){if(s.classList.contains("eq-on")){s.classList.remove("eq-col","eq-on");var x=s.querySelector(".eq-tg");if(x)x.remove()}return}if(s.querySelector(".eq-tg"))return;var e=s.querySelector(".eyebrow");if(!e)return;
+var b=document.createElement("button");b.type="button";b.className="eq-tg";b.setAttribute("aria-expanded","false");b.innerHTML='<span></span> <i aria-hidden="true">›</i>';b.firstChild.textContent=e.textContent.trim();
+s.classList.add("eq-col","eq-on");s.insertBefore(b,e);b.addEventListener("click",function(){var c=s.classList.toggle("eq-col");b.setAttribute("aria-expanded",String(!c))});}
+if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go);addEventListener("load",go);
+new MutationObserver(function(){go()}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
 </body>
 </html>

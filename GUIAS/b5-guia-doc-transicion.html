@@ -4682,5 +4682,8 @@ var t=0;function q(){if(t)return;t=requestAnimationFrame(function(){t=0;ap();tal
 addEventListener('resize',q);
 if(document.readyState!=='loading')q();else document.addEventListener('DOMContentLoaded',q);
 new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+<style id="form-barra-fija">/* ficha de traspaso y entrevista: la barra «Descargar en Word» queda en su sitio, ya no baja tapando los campos (10-12-2026) */
+html body .form-barra{position:static!important;top:auto!important;margin-bottom:14px!important}
+</style>
 </body>
 </html>
