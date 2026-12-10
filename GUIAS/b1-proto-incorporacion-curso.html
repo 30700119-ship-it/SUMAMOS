@@ -2107,7 +2107,13 @@ var tm=0;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,120)
     tr.style.top=(up?(c.top-R.top-h+7):(L.top-R.top+L.height/2-h+8))+'px';
   }
   var t;function later(){clearTimeout(t);t=setTimeout(place,60)}
-  function init(){place();var c=document.getElementById('camino');if(c&&window.MutationObserver)new MutationObserver(later).observe(c,{subtree:true,attributes:true,attributeFilter:['aria-current']});
+  function vias(){[].forEach.call(document.querySelectorAll('svg path[stroke="#3E4A52"]'),function(pth){
+    var w=parseFloat(pth.getAttribute('stroke-width'))||0;if(w<10||pth.getAttribute('data-via'))return;pth.setAttribute('data-via','1');
+    pth.setAttribute('stroke','#0B2545');var k=w/16;
+    var bal=pth.cloneNode(false);bal.setAttribute('stroke','#C9E2DD');bal.setAttribute('stroke-width',(11*k).toFixed(1));bal.setAttribute('data-via','1');pth.parentNode.insertBefore(bal,pth.nextSibling);
+    var nx=bal.nextElementSibling;if(nx&&nx.tagName.toLowerCase()==='path'&&nx.getAttribute('stroke-dasharray')&&nx.getAttribute('d')===pth.getAttribute('d')){nx.setAttribute('stroke','#8A5A2B');nx.setAttribute('stroke-width',(11*k).toFixed(1));nx.setAttribute('stroke-dasharray',(3*k).toFixed(1)+' '+(7*k).toFixed(1));nx.setAttribute('data-via','1')}
+  })}
+  function init(){vias();setTimeout(vias,800);place();var c=document.getElementById('camino');if(c&&window.MutationObserver)new MutationObserver(later).observe(c,{subtree:true,attributes:true,attributeFilter:['aria-current']});
     addEventListener('resize',later);addEventListener('hashchange',later);setTimeout(place,600)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
@@ -2453,6 +2459,54 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 window.addEventListener("load",function(){setTimeout(run,300)});
 })();
 </script>
+<style id="fit-secciones-inc">
+/* Todas las secciones en una pantalla (10-12-2026): el aviso «Datos de alumnado» va arriba del contenido y ocupaba sitio que la sección daba por suyo, por eso los paneles salían cortados. Ahora el aviso es una franja fina y cada sección mide el alto que queda debajo de él. */
+@media screen and (min-width:901px){
+ body.pp main>.smc-datos{margin:0 0 8px!important;padding:6px 12px!important;gap:6px 14px!important;max-width:none!important}
+ body.pp main>.smc-datos p{font-size:.9rem!important;line-height:1.35!important}
+ body.pp main>.smc-datos button{min-height:36px!important;padding:6px 16px!important;font-size:.9rem!important}
+ body.pp main>.part{height:calc(100% - var(--smnh,0px))!important}
+ /* si los paneles no caben enteros, se compactan por pasos (la letra no baja) */
+ main.smt1 .smap .smc{gap:2px!important;padding:8px 12px!important}
+ main.smt1 .smap .smc .smc-top{margin-bottom:2px!important}
+ main.smt1 .smap .smc .smc-n{width:26px!important;height:26px!important;font-size:.9rem!important}
+ main.smt1 .smap .smc .smc-i{width:30px!important;height:30px!important;border-radius:9px!important}
+ main.smt1 .smap .smc .smc-i svg{width:18px!important;height:18px!important}
+ main.smt1 .smap{padding:8px 12px!important}
+ main.smt1 .pp-g>*{padding-top:8px!important;padding-bottom:8px!important;gap:2px!important}
+ main.smt2 .smap .smc{display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;column-gap:8px!important;align-items:start}
+ main.smt2 .smap .smc .smc-top{grid-row:1;grid-column:1;margin:0!important}
+ main.smt2 .smap .smc .smc-top .smc-i{display:none!important}
+ main.smt2 .smap .smc .smc-q{grid-row:1;grid-column:2;align-self:center}
+ main.smt2 .smap .smc .smc-t{grid-column:1/-1}
+ main.smt2 .smap .smc .smc-f{grid-row:3;grid-column:1/-1}
+ main.smt2 .phd{padding-top:8px!important;padding-bottom:8px!important}
+ /* el aviso de datos va en la columna del índice, arriba */
+ .idx>.smc-datos{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;margin:10px 10px 6px!important;padding:8px 10px!important;border-left-width:5px!important;max-width:none!important}
+ .idx>.smc-datos p{flex:none!important;font-size:.875rem!important;line-height:1.4!important}
+ .idx>.smc-datos button{min-height:38px!important;padding:6px 10px!important;font-size:.875rem!important;text-align:center;white-space:normal}
+ main.smt3 .part>.fchips{display:none!important}
+}
+</style>
+<script id="fit-secciones-inc-js">
+(function(){
+ function tight(m){m.classList.remove('smt1','smt2','smt3');if(innerWidth<=900)return;var sec=[].find.call(m.querySelectorAll(':scope>.part'),function(e){return e.offsetParent});if(!sec)return;
+  function bad(){return [].some.call(sec.querySelectorAll('.smap .smc,.pp-g>*'),function(e){return e.offsetParent&&e.scrollHeight>e.clientHeight+2})}
+  if(!bad())return;m.classList.add('smt1');if(!bad())return;m.classList.add('smt2');if(!bad())return;m.classList.add('smt3')}
+ function home(){var n=document.querySelector('.smc-datos[data-smc-top]'),m=document.querySelector('main'),a=document.getElementById('idx');if(!n||!m)return;
+  var side=a&&innerWidth>900&&getComputedStyle(a).position!=='fixed'&&a.offsetParent;
+  if(side){if(n.parentElement!==a){var h=a.querySelector('.idx-h');a.insertBefore(n,h?h.nextSibling:a.firstChild)}}
+  else if(n.parentElement!==m)m.insertBefore(n,m.firstChild)}
+ function upd(){var m=document.querySelector('main');if(!m)return;var n=m.querySelector(':scope>.smc-datos');
+  if(!n||!n.offsetParent||innerWidth<=900){m.style.removeProperty('--smnh');return}
+  var cs=getComputedStyle(n);m.style.setProperty('--smnh',Math.ceil(n.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom))+'px')}
+ var tm;function later(){clearTimeout(tm);tm=setTimeout(function(){home();upd();var m=document.querySelector('main');if(m)tight(m);window.dispatchEvent(new Event('smnh'))},60)}
+ addEventListener('resize',later);addEventListener('hashchange',later);addEventListener('load',function(){setTimeout(later,200)});document.addEventListener('click',function(){setTimeout(later,200)});
+ if(window.MutationObserver)new MutationObserver(later).observe(document.body,{childList:true,subtree:false});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',later);else later();
+ setTimeout(later,700);
+})();
+</script>
 <style id="fit-inicio-inc">
 /* Inicio del protocolo en una sola pantalla (10-12-2026): si no cabe, se compactan el aviso de datos y la barra de herramienta y las tarjetas ceden alto (el icono grande es lo primero que se recoge). La letra no baja. */
 @media screen and (min-width:901px){
@@ -2498,7 +2552,7 @@ window.addEventListener("load",function(){setTimeout(run,300)});
   if(over()>1){R.classList.add('smfit4');if(tb)R.style.setProperty('--fh-tb',(tb.offsetWidth+12)+'px');var o2=over();var fg=Math.max(104,Math.min(gh,target-o2));R.style.setProperty('--fh-g',fg+'px');if(fg>=150)R.classList.remove('smfit3')}
  }
  var tm;function later(){clearTimeout(tm);tm=setTimeout(fit,90)}
- addEventListener('resize',later);addEventListener('hashchange',later);addEventListener('load',function(){setTimeout(fit,300)});
+ addEventListener('resize',later);addEventListener('hashchange',later);addEventListener('load',function(){setTimeout(fit,300)});addEventListener('smnh',later);
  document.addEventListener('click',function(){setTimeout(fit,250)});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fit);else fit();
 })();
