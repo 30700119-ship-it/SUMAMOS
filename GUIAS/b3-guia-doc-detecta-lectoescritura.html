@@ -24956,11 +24956,8 @@ addEventListener("resize",req);addEventListener("load",req);document.fonts&&docu
  [data-sm-mat="b4-raices-del-desarrollo"] .rb *{white-space:normal!important}
 }
 
-/* -- B3 DETECTA: en el inicio, si las tarjetas no caben, crece la página (modelo mixto) y el pie queda debajo -- */
-[data-sm-mat^="b3-guia-"] body.is-home{height:auto!important;min-height:100vh;overflow:visible!important}
-[data-sm-mat^="b3-guia-"] body.is-home #pgApp{height:auto!important;min-height:100vh;overflow:visible!important}
-[data-sm-mat^="b3-guia-"] body.is-home #dxRoute{flex:1 0 auto!important;min-height:auto!important}
-[data-sm-mat^="b3-guia-"] body.is-home #pgApp>.pf-ft{flex:none!important}
+/* -- B3 DETECTA: el inicio sigue en una sola pantalla; si las tarjetas no caben, el camino se desplaza por dentro y el pie no las tapa -- */
+[data-sm-mat^="b3-guia-"] body.is-home #dxRoute{overflow-y:auto!important;min-height:0!important}
 }
 </style>
 <script id="sumamos-comun-js">/* SUMAMOS · bloque común · v1 Fase 1 (10-12-2026). Va al final del <body>.
