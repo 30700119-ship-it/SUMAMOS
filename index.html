@@ -1683,6 +1683,8 @@ body.m8-home .v8-fin{display:none}
    El texto original (SUMAMOS = Prevenir · Acompañar · Crecer · Escuela + Familia + EOEP) se conserva para lectores de pantalla. */
 .v8-tt .smc-logo{display:block;height:var(--smc-h,100px);width:auto;max-width:100%;margin:2px 0 4px;border:0}
 .v8-tt.smc-has-logo>.v8-title,.v8-tt.smc-has-logo>.v8-sub{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
+/* en móvil el panel oculta lo que no es título o lema: el logotipo se excluye de esa regla (10-12-2026) */
+@media (max-width:900px){body.m8-home .v8-tt>img.smc-logo.smc-logo,body .v8-tt>img.smc-logo.smc-logo{display:block!important;min-height:44px}}
 @media print{.v8-tt .smc-logo{height:2.4cm}}
 </style>
 <script id="sumamos-logo-panel-js">(function(){
