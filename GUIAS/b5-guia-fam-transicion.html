@@ -3517,21 +3517,6 @@ render();
 [data-smfs="16"]{font-size:1rem!important;line-height:1.5!important}
 [data-smfs="14"]{font-size:.875rem!important}
 
-/* -- Legibilidad v2 (10-12-2026): sin encoger el contenido para que quepa; si no cabe, la página se desplaza -- */
-[style*="zoom"]{zoom:1!important}
-html{overflow-y:auto!important}
-body{height:auto!important;min-height:100vh;overflow-y:visible!important}
-#peApp,#pgApp,#pqApp,#ppApp{height:auto!important;min-height:100vh;overflow:visible!important}
-
-/* -- Raíces docentes: la ilustración toma su altura natural (antes se salía por arriba y tapaba los botones) -- */
-[data-sm-mat="b4-raices-del-desarrollo"] .dv-road{flex:none!important;height:auto!important;min-height:0!important}
-[data-sm-mat="b4-raices-del-desarrollo"] body.dvfit #DL{height:auto!important;min-height:100vh;overflow:visible!important}
-[data-sm-mat="b4-raices-del-desarrollo"] body.dvfit #DL main,[data-sm-mat="b4-raices-del-desarrollo"] body.dvfit .dv-scr,[data-sm-mat="b4-raices-del-desarrollo"] body.dvfit .dv-in{flex:1 0 auto!important;min-height:auto!important}
-/* -- B2 docentes: los rótulos del camino crecen con la letra en vez de cortarse -- */
-[data-sm-mat="b2-guia-doc-cada-dia-cuenta"] .bz-lab{height:auto!important;max-height:none!important;overflow:visible!important}
-[data-sm-mat="b2-guia-doc-cada-dia-cuenta"] .bz-crop,[data-sm-mat="b2-guia-doc-cada-dia-cuenta"] #bzHome,[data-sm-mat="b2-guia-doc-cada-dia-cuenta"] .b2p-road{overflow:visible!important}
-[data-sm-mat="b2-guia-doc-cada-dia-cuenta"] .bz-crop{height:auto!important;padding-bottom:30px}
-
 /* -- Aviso de datos de alumnado -- */
 .smc-datos{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;max-width:1200px;margin:10px auto;padding:10px 14px;border:2px solid #48C5C7;border-left-width:8px;border-radius:12px;background:#F0FAFA;color:#1C2A2E;font:600 .95rem/1.45 "Nunito Sans",Arial,sans-serif}
 .smc-datos p{margin:0;flex:1 1 260px;font-size:.95rem}
@@ -3562,13 +3547,6 @@ body{height:auto!important;min-height:100vh;overflow-y:visible!important}
  .campo-linea{flex-wrap:wrap!important}
  .campo-linea label{white-space:normal!important;min-width:0!important;flex:1 1 100%!important}
  .campo-linea input,.campo-linea select,.campo-linea textarea{min-width:0!important;max-width:100%;flex:1 1 100%}
-}
-
-/* -- Camino de la portada (.road .stops) en móvil: tres paradas por fila (con letra legible se montaban) -- */
-@media (max-width:600px){
- .road .stops{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:16px!important}
- .road .stops .stop{width:auto!important;min-width:0!important}
- .road .stops .stop .l{width:auto!important;max-width:100%!important;white-space:normal!important;overflow-wrap:break-word;hyphens:auto;font-size:.875rem!important}
 }
 
 /* -- Ancho mínimo 320 px -- */
@@ -3690,20 +3668,20 @@ document.addEventListener("click",function(e){
 var FS16={"b1-entrev-fam-3anos":1,"b1-entrev-fam-acneae-3anos":1,"b5-entrev-fam-transicion":1,"b5-cuest-tut-traspaso-ei-primaria":1};
 var BODY=/^(P|LI|TD|TH|LABEL|TEXTAREA|INPUT|SELECT|OPTION|DD|DT|BLOCKQUOTE)$/;
 function floor(root){
- var q=!!FS16[SELF];   /* cuestionarios: cuerpo 16; resto de materiales: mínimo 14 en todo lo que se lee */
+ if(!FS16[SELF])return;
  var els=(root||document.body).querySelectorAll("*:not([data-smfs]):not(svg):not(svg *):not(script):not(style)"),marks=[];
  for(var i=0;i<els.length;i++){var el=els[i];
-  if(el.closest(".pf-ft,.ft-lic,.ft-bar,footer,.smc-datos"))continue;
+  if(el.closest(".pf-ft,.ft-lic,footer,.smc-datos,[aria-hidden='true']"))continue;
   var txt=false;for(var c=el.firstChild;c;c=c.nextSibling)if(c.nodeType===3&&c.nodeValue.trim().length>1){txt=true;break}
   if(!txt&&!/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))continue;
   var fs=parseFloat(getComputedStyle(el).fontSize);if(!fs)continue;
-  if(q&&BODY.test(el.tagName)&&fs<16)marks.push([el,"16"]);else if(fs<13.95)marks.push([el,"14"]);
+  if(BODY.test(el.tagName)&&fs<16)marks.push([el,"16"]);else if(fs<14)marks.push([el,"14"]);
  }
  for(var j=0;j<marks.length;j++){marks[j][0].setAttribute("data-smfs",marks[j][1]);paint(marks[j][0])}
 }
 /* el tamaño se pone en línea con !important para ganar a las capas anteriores; al imprimir se retira */
 var PRINT=false;
-function paint(el){if(PRINT){el.style.removeProperty("font-size");return}var v=el.getAttribute("data-smfs")==="16"?"1rem":".875rem";if(el.style.getPropertyValue("font-size")!==v||el.style.getPropertyPriority("font-size")!=="important")el.style.setProperty("font-size",v,"important")}
+function paint(el){if(PRINT)el.style.removeProperty("font-size");else el.style.setProperty("font-size",el.getAttribute("data-smfs")==="16"?"1rem":".875rem","important")}
 function repaint(){var m=document.querySelectorAll("[data-smfs]");for(var i=0;i<m.length;i++)paint(m[i])}
 window.addEventListener("beforeprint",function(){PRINT=true;repaint()});
 window.addEventListener("afterprint",function(){PRINT=false;repaint()});
@@ -3747,12 +3725,9 @@ var FORMS={"b1-guia-doc-adaptacion-3anos":"#entrevista-ei3,#entrevista-acneae,#a
 
 /* ---------- arranque ---------- */
 var t=null;
-function run(){scan(document);repaint();floor(document.body);placeForms()}
+function run(){scan(document);floor(document.body);placeForms()}
 function start(){run();aviso();
- try{new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,120)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
- /* si un material recalcula el tamaño de letra al cambiar el ancho, se vuelve a aplicar el mínimo */
- try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var el=ms[i].target;if(el.hasAttribute&&el.hasAttribute("data-smfs"))paint(el)}}).observe(document.body,{attributes:true,attributeFilter:["style"],subtree:true})}catch(e){}
- window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(run,150)})}
+ try{new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,120)}).observe(document.body,{childList:true,subtree:true})}catch(e){}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 window.addEventListener("load",function(){setTimeout(run,300)});
 })();
