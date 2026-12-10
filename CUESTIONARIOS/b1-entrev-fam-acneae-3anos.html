@@ -1984,5 +1984,57 @@ var b=document.createElement("button");b.type="button";b.className="eq-tg";b.set
 s.classList.add("eq-col","eq-on");s.insertBefore(b,e);b.addEventListener("click",function(){var c=s.classList.toggle("eq-col");b.setAttribute("aria-expanded",String(!c))});}
 if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go);addEventListener("load",go);
 new MutationObserver(function(){go()}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+<style id="entrev-ampliar">
+/* «Ampliar para cumplimentar» (10-12-2026): el formulario pasa a ocupar casi toda la pantalla,
+   con barra superior (apartado, A− A+, salir) y navegación de apartados abajo. */
+.eq-fbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#2A8B8D;color:#fff;font:800 .95rem var(--f-display,"Nunito",sans-serif);box-shadow:0 3px 0 #1D6466;margin-inline-start:auto}
+.eq-fbtn:hover{filter:brightness(1.06)}.eq-fbtn:focus-visible{outline:3px solid #F4BE1A;outline-offset:2px}
+.eq-fbtn svg{width:18px;height:18px}
+.eq-fbg,.eq-fbar{display:none}
+@media (max-width:900px){.eq-fbtn{display:none!important}}
+html.eq-full body{overflow:hidden!important}
+html.eq-full .eq-fbg{display:block;position:fixed;inset:0;background:rgba(11,37,69,.5);z-index:2147480000}
+html.eq-full .eq-fbar{display:flex;position:fixed;top:1.2vh;left:1.2vw;right:1.2vw;height:58px;box-sizing:border-box;z-index:2147480003;background:#2A8B8D;color:#fff;border-radius:18px 18px 0 0;align-items:center;gap:10px;padding:0 16px}
+.eq-fbar .tx{flex:1;min-width:0}
+.eq-fbar small{display:block;font:800 .75rem var(--f-display,"Nunito",sans-serif);letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.eq-fbar b{display:block;font:900 1.15rem/1.2 var(--f-display,"Nunito",sans-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eq-fbar button{all:unset;box-sizing:border-box;cursor:pointer;height:36px;min-width:40px;padding:0 14px;border-radius:999px;background:#fff;color:#1D6466;font:900 .95rem var(--f-display,"Nunito",sans-serif);display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.eq-fbar button:focus-visible{outline:3px solid #F4BE1A;outline-offset:2px}
+html.eq-full #content{position:fixed!important;top:calc(1.2vh + 58px)!important;bottom:calc(1.2vh + 60px)!important;left:1.2vw!important;right:1.2vw!important;z-index:2147480001!important;max-height:none!important;height:auto!important;width:auto!important;margin:0!important;border-radius:0!important;overflow:auto!important;background:#fff!important;box-shadow:none!important;padding:0 2vw!important}
+html.eq-full #content>*{zoom:var(--eqz,1.1)}
+html.eq-full .pq-nav{position:fixed!important;bottom:1.2vh!important;left:1.2vw!important;right:1.2vw!important;top:auto!important;z-index:2147480003!important;height:60px;box-sizing:border-box;margin:0!important;border-radius:0 0 18px 18px!important;background:#fff!important;border-top:1px solid #D6E6E6!important;padding:0 16px!important;display:flex!important;align-items:center!important}
+/* lo que se va cumplimentando se distingue a simple vista */
+#content .eq-lleno{background:#E8F6F6!important;border-color:#2A8B8D!important;color:#0B2545!important;font-weight:600!important}
+#content label:has(input:checked){background:#D4F0EF!important;border-color:#2A8B8D!important;color:#0B2545!important;font-weight:700!important;box-shadow:inset 0 0 0 2px #2A8B8D}
+@media print{.eq-fbtn,.eq-fbar,.eq-fbg{display:none!important}}
+</style>
+<script id="entrev-ampliar-js">(function(){
+var z=1.1;try{z=+sessionStorage.getItem("eqz")||1.1}catch(e){}
+function setZ(v){z=Math.max(.9,Math.min(1.6,Math.round(v*100)/100));document.documentElement.style.setProperty("--eqz",z);try{sessionStorage.setItem("eqz",z)}catch(e){}}
+setZ(z);
+var EX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+function title(){var b=document.querySelector(".eq-fbar b"),c=document.getElementById("pqCur");if(b){var t=c?c.textContent.trim():"";if(b.textContent!==t)b.textContent=t}}
+function open(){document.documentElement.classList.add("eq-full");title();var c=document.getElementById("content");if(c)c.focus&&c.setAttribute("tabindex","-1")}
+function close(){document.documentElement.classList.remove("eq-full")}
+function go(){
+ var s=document.querySelector("section.card.qintro");
+ if(s&&!s.querySelector(".eq-fbtn")){var b=document.createElement("button");b.type="button";b.className="eq-fbtn";b.innerHTML=EX+"<span>Ampliar para cumplimentar</span>";b.addEventListener("click",open);s.appendChild(b)}
+ if(!document.querySelector(".eq-fbar")){
+  var bg=document.createElement("div");bg.className="eq-fbg";bg.addEventListener("click",close);document.body.appendChild(bg);
+  var h=document.createElement("div");h.className="eq-fbar";h.setAttribute("role","toolbar");
+  var sub=(document.querySelector("header .s,.pq-s,.hd-s")||{}).textContent||document.title.replace(/^SUMAMOS:\s*/,"");
+  h.innerHTML='<div class="tx"><small></small><b></b></div><button type="button" data-z="-" aria-label="Letra más pequeña">A−</button><button type="button" data-z="+" aria-label="Letra más grande">A+</button><button type="button" data-z="x">Salir de pantalla completa ✕</button>';
+  h.querySelector("small").textContent=sub.trim();
+  h.addEventListener("click",function(e){var t=e.target.closest("[data-z]");if(!t)return;var k=t.getAttribute("data-z");if(k==="-")setZ(z-.1);else if(k==="+")setZ(z+.1);else close()});
+  document.body.appendChild(h)}
+ title();llenos();
+}
+function lleno(el){if(!el||!el.matches||!el.matches("#content input,#content textarea,#content select"))return;var t=(el.type||"").toLowerCase();if(t==="checkbox"||t==="radio"||t==="button"||t==="submit"||t==="hidden")return;var v=(el.value||"").trim(),on=el.tagName==="SELECT"?(el.selectedIndex>0&&v!==""):v!=="";if(el.classList.contains("eq-lleno")!==on)el.classList.toggle("eq-lleno",on)}
+function llenos(){document.querySelectorAll("#content input,#content textarea,#content select").forEach(lleno)}
+document.addEventListener("input",function(e){lleno(e.target)},true);document.addEventListener("change",function(e){lleno(e.target)},true);
+addEventListener("keydown",function(e){if(e.key==="Escape"&&document.documentElement.classList.contains("eq-full"))close()});
+if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go);addEventListener("load",go);
+var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;go()})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})();</script>
 </body>
 </html>
