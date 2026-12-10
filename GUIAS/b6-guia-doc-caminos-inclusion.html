@@ -5646,5 +5646,306 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 window.addEventListener("load",function(){setTimeout(run,300)});
 })();
 </script>
+<style id="b6-rampa-css">
+/* ===== Bloque 6 · LA RAMPA QUE NOS ABRE PASO v2 (10-12-2026) =====
+   El camino empieza con escalones (barreras) que se hacen más bajos parada a parada
+   hasta convertirse en una rampa con barandilla. Mismo lenguaje visual que Cambio de etapa. */
+.hr-land.rp{background:linear-gradient(180deg,#E1F5F5 0%,#EEF9F8 70%,#F4FBFA 100%)!important;border:2px solid #CFE9E8!important;border-radius:26px!important;box-shadow:0 6px 18px rgba(11,37,69,.06)}
+.hr-land.rp svg.bg,.hr-land.rp .hr-deco.rp-tree{display:none!important}
+html .hr-land.rp .hr-sign.s,html.smb6 .hr-land.rp .hr-sign.s{top:10px!important;bottom:auto!important;left:10px!important;background:#2E9E5B!important;border-radius:10px!important;box-shadow:0 3px 0 #22784A;z-index:3}
+html .hr-land.rp .hr-sign.m,html.smb6 .hr-land.rp .hr-sign.m{display:block!important;top:auto!important;bottom:10px!important;right:10px!important;left:auto!important;background:#0B2545!important;border-radius:10px!important;box-shadow:0 3px 0 #000;z-index:3}
+.rp-mlab,.rp-meta{display:none!important}
+svg.road.rp2 polyline{fill:none;stroke-linejoin:miter;stroke-linecap:butt}
+svg.road.rp2 .rp2-hill{fill:#D3EFEF}
+svg.road.rp2 .rp2-fill{fill:#F6E7CC}
+svg.road.rp2 .rp2-shade{stroke:#E9D2A6;stroke-width:12}
+svg.road.rp2 .rp2-side{stroke-width:12}
+svg.road.rp2 .rp2-seg{stroke-width:12}
+svg.road.rp2 .rp2-shine{stroke:#fff;stroke-width:2.5;opacity:.45}
+svg.road.rp2 .rp2-rail{stroke:#0B2545;stroke-width:3.2;opacity:.55;stroke-linecap:round;stroke-linejoin:round}
+svg.road.rp2 .rp2-post{stroke:#0B2545;stroke-width:2.6;opacity:.42;stroke-linecap:round}
+svg.road.rp2 .rp2-note{font:400 21px "Caveat",cursive;letter-spacing:.01em}
+.hr-land.rp .hr-pin{box-shadow:0 0 0 5px rgba(255,255,255,.85),0 6px 14px rgba(11,37,69,.18)!important}
+.hr-land.rp .hr-pin .hr-lab{box-shadow:0 2px 0 rgba(11,37,69,.08)}
+/* barra superior */
+svg.road.rp2 .rp2b-fill{fill:#F6E7CC;opacity:.75}
+svg.road.rp2 .rp2b-side{stroke-width:7}
+svg.road.rp2 .rp2b-seg{stroke-width:7}
+svg.road.rp2 .rp2b-rail{stroke:#0B2545;stroke-width:1.8;opacity:.45;stroke-linecap:round}
+svg.road.rp2 .rp2b-post{stroke:#0B2545;stroke-width:1.4;opacity:.35}
+svg.road.rp2 .rp-off{opacity:.3;transition:opacity .3s}
+.cam-wrap{padding-top:12px!important}
+/* tarjetas de paradas de la portada: borde y botón del color de su parada */
+@media (min-width:901px){
+ .hr .hr-card{border:3px solid var(--c)!important;border-radius:18px!important;box-shadow:0 4px 12px rgba(11,37,69,.07)!important;overflow:hidden}
+ .hr .hr-card .hr-ill{background:color-mix(in srgb,var(--c) 11%,#F6FAFC)!important;box-shadow:inset 0 -5px 0 color-mix(in srgb,var(--c) 24%,transparent)}
+ .hr .hr-card .hr-go{border-radius:999px!important;background:var(--c)!important;color:#fff!important;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 60%,#000)!important}
+ /* cabecera de la portada en menos alto: más sitio para el camino */
+ .hr .hr-head{display:flex!important;flex-wrap:wrap;align-items:baseline;column-gap:14px;row-gap:0}
+ .hr .hr-head .eyebrow{display:none!important}
+ .hr .hr-head h2{margin:0!important}
+ .hr .hr-head .hr-tip{margin:0!important}
+}
+.hr-cards.rp-v::before{background:
+  linear-gradient(180deg,#D9822B 0%,#7B5BC4 25%,#1F8A8C 50%,#2F6FB0 75%,#C0432F 100%) center/6px 100% no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 170'%3E%3Cg fill='%23fff'%3E%3Crect x='0' y='14' width='30' height='5' rx='2'/%3E%3Crect x='0' y='34' width='30' height='5' rx='2'/%3E%3Crect x='0' y='54' width='30' height='5' rx='2'/%3E%3Crect x='0' y='84' width='30' height='4' rx='2'/%3E%3Crect x='0' y='118' width='30' height='3' rx='1.5'/%3E%3C/g%3E%3C/svg%3E") top center/30px 170px no-repeat,
+  #EBD3A6!important}
+section.panel>.fmap{zoom:1!important}
+@media print{.rp2-meta{display:none}}
+@media (min-width:901px) and (max-height:820px){.fmap .fmc-t{display:none!important}.fmap .fmc{padding:8px 10px!important;gap:4px!important}.fmap .fmc-q{font-size:1rem!important;line-height:1.2!important}.fmap .fmc-n{width:24px!important;height:24px!important;line-height:24px!important}.fmap .fmap-h{margin-bottom:6px!important}}
+@media (min-width:901px){.fmap .fmap-g{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))!important;gap:8px!important}}
+</style>
+<script id="b6-rampa-js" data-follow="1">(()=>{
+/* Bloque 6 · «La rampa que nos abre paso» v2 (10-12-2026): dibujo en píxeles reales (sin deformar),
+   escalones con volumen que bajan parada a parada hasta ser rampa con barandilla; plaza de META. */
+const FOLLOW=document.currentScript&&document.currentScript.dataset.follow==="1";
+const NS="http://www.w3.org/2000/svg",TQ="#2A8B8D";
+const AR=()=>document.documentElement.getAttribute("dir")==="rtl"||document.documentElement.lang==="ar";
+const num=v=>parseFloat(String(v||"").replace(",","."))||0;
+const P=a=>a.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+const el=(t,at,txt)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e};
+const colOf=b=>{const m=(b.getAttribute("style")||"").match(/--c:\s*([^;]+)/);return m?m[1].trim():TQ};
+const dark=(c,f)=>{const m=c.match(/^#([0-9a-f]{6})$/i);if(!m)return c;const n=parseInt(m[1],16);const r=Math.round(((n>>16)&255)*f),g=Math.round(((n>>8)&255)*f),b=Math.round((n&255)*f);return"#"+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)};
+/* perfil: segmento k lleva a la parada k; S[k] escalones (0 = rampa) */
+function profile(xs,lev,o){
+ const n=xs.length,S=o.steps,segs=[];let py=o.y0;
+ xs.forEach((x,k)=>{const y=lev[k],xa=k?xs[k-1]+o.hw:Math.max(o.x0||0,Math.min(x*.25,x-o.hw-20)),xb=x-o.hw,ns=S[k]||0;
+  const seg=[[k?xs[k-1]:0,py],[xa,py]];
+  if(ns){const w=(xb-xa)/(ns+.5),h=(py-y)/ns;let yy=py;for(let j=1;j<=ns;j++){const xr=xa+w*(j-.5);seg.push([xr,yy]);yy-=h;seg.push([xr,yy])}seg.push([x,y])}
+  else{seg.push([xb,y]);seg.push([x,y])}
+  segs.push({pts:seg,steps:ns,k});py=y});
+ segs.push({pts:[[xs[n-1],py],[o.W,py]],steps:0,end:true,k:n});
+ const all=[];segs.forEach(s=>s.pts.forEach(p=>{const l=all[all.length-1];if(!l||l[0]!==p[0]||l[1]!==p[1])all.push(p)}));
+ const yAt=x=>{for(let i=1;i<all.length;i++){const a=all[i-1],b=all[i];if(b[0]>a[0]&&x>=a[0]&&x<=b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return x<=0?all[0][1]:all[all.length-1][1]};
+ return{segs,all,yAt};
+}
+function rail(svg,pr,x0,x1,rh,xs,cls,pw){
+ const rp=[];for(let x=x0;x<=x1;x+=6)rp.push([x,pr.yAt(x)-rh]);
+ svg.append(el("polyline",{class:cls+"-rail",points:P(rp)}));
+ const step=pw||64;for(let x=x0+12;x<x1-4;x+=step){if(xs.some(s=>Math.abs(s-x)<28))continue;const y=pr.yAt(x);svg.append(el("line",{class:cls+"-post",x1:x,x2:x,y1:y-rh,y2:y-3}))}
+}
+const STAR='M0 -9C1 -2 2 -1 9 0 2 1 1 2 0 9-1 2-2 1-9 0-2-1-1-2 0-9Z';
+function people(g,x,y,s){ /* silla de ruedas, niña, persona con bastón */
+ g.append(el("g",{transform:`translate(${x} ${y}) scale(${s})`}));const G=g.lastChild;
+ G.innerHTML='<g transform="translate(0 0)"><circle cx="0" cy="-9" r="9.5" fill="none" stroke="#0B2545" stroke-width="2.8"/><circle cx="0" cy="-9" r="2" fill="#0B2545"/><path d="M-10 -33v18h18" stroke="#0B2545" stroke-width="2.8" fill="none" stroke-linecap="round"/><rect x="-7" y="-36" width="14" height="19" rx="5" fill="#48C5C7"/><path d="M6 -20h8v13" stroke="#48C5C7" stroke-width="3.6" fill="none" stroke-linecap="round"/><circle cx="0" cy="-43" r="6.5" fill="#C98B5E"/><path d="M-6.5 -45a6.5 6.5 0 0 1 13 0z" fill="#3B2A20"/></g>'
+ +'<g transform="translate(26 0)"><path d="M-3 0v-12M3 0v-12" stroke="#0B2545" stroke-width="2.8" stroke-linecap="round"/><rect x="-6.5" y="-27" width="13" height="16" rx="5" fill="#E8735A"/><circle cx="0" cy="-33" r="6" fill="#8A5536"/><circle cx="-6" cy="-35" r="2.6" fill="#1A120D"/><circle cx="6" cy="-35" r="2.6" fill="#1A120D"/><path d="M6 -22l7 -9" stroke="#E8735A" stroke-width="3.2" stroke-linecap="round"/></g>'
+ +'<g transform="translate(50 0)"><path d="M-3.5 0v-15M3.5 0v-15" stroke="#0B2545" stroke-width="2.8" stroke-linecap="round"/><rect x="-8.5" y="-38" width="17" height="25" rx="6" fill="#7563B0"/><circle cx="0" cy="-45" r="7" fill="#E8B48A"/><path d="M-7 -47a7 7 0 0 1 14 0z" fill="#C9CDD2"/><path d="M-10 -28 -18 0" stroke="#0B2545" stroke-width="2" stroke-linecap="round"/><path d="M-3 -46h6" stroke="#0B2545" stroke-width="1.6"/></g>';
+}
+/* ---------- pantalla de inicio ---------- */
+function hero(land){
+ const svg=land.querySelector("svg.road");if(!svg)return;
+ const pins=[...land.querySelectorAll(".hr-pin")];if(!pins.length)return;
+ land.classList.add("rp","rp2");
+ land.querySelectorAll(".hr-deco").forEach(d=>{if(/3FAE7A/i.test(d.innerHTML))d.classList.add("rp-tree")});
+ const cs=pins.map(colOf),n=pins.length;
+ const draw=()=>{const H=land.clientHeight,W=land.clientWidth;if(!H||!W)return;
+  const lr=land.getBoundingClientRect(),zk=lr.width?W/lr.width:1;
+  const xs=pins.map(b=>{const r=b.getBoundingClientRect();return (r.left-lr.left+r.width/2)*zk});
+  const ph=pins[0].offsetHeight||70,lab=b=>{const l=b.querySelector(".hr-lab");return l?l.offsetHeight+6:30};
+  const top=ph/2+8,bot0=H-ph/2-lab(pins[0])-14;
+  const lev=pins.map((b,i)=>{const t=n>1?i/(n-1):0;return Math.max(top,Math.min(H-ph/2-lab(b)-14,bot0-(bot0-top)*(1-Math.pow(1-t,1.25))))});
+  const S=n>=6?[2,3,5,0,0,0,0]:[2,3,5,0,0,0];
+  const pr=profile(xs,lev,{y0:Math.min(H-10,lev[0]+Math.max(26,H*.16)),hw:ph/2+2,W,steps:S});
+  svg.classList.add("rp","rp2");svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("preserveAspectRatio","none");svg.innerHTML="";
+  /* colinas suaves al fondo */
+  svg.append(el("path",{class:"rp2-hill",d:`M0,${H*.62} C${W*.18},${H*.5} ${W*.36},${H*.6} ${W*.55},${H*.48} S${W*.86},${H*.36} ${W},${H*.42} L${W},${H} L0,${H}Z`}));
+  /* tierra bajo el camino */
+  svg.append(el("polygon",{class:"rp2-fill",points:P(pr.all)+` ${W},${H} 0,${H}`}));
+  svg.append(el("polyline",{class:"rp2-shade",points:P(pr.all.map(p=>[p[0],p[1]+7]))}));
+  /* tramo de cada parada: escalones con volumen y color de su parada */
+  pr.segs.forEach(s=>{const c=s.end?TQ:cs[s.k];
+   svg.append(el("polyline",{class:"rp2-side",points:P(s.pts.map(p=>[p[0],p[1]+5])),stroke:dark(c,.72)}));
+   svg.append(el("polyline",{class:"rp2-seg",points:P(s.pts),stroke:c}));
+   svg.append(el("polyline",{class:"rp2-shine",points:P(s.pts.map(p=>[p[0],p[1]-3]))}));});
+  /* barandilla desde que no hay escalones */
+  const r0=pr.segs.findIndex(s=>!s.steps&&!s.end);const rh=Math.max(16,Math.min(30,H*.12));
+  if(r0>0)rail(svg,pr,xs[r0-1]+ph/2,W-8,rh,xs,"rp2",Math.max(54,W/22));
+  /* estrellas */
+  [[.22,.14,'#E8A92E',1.2],[.46,.1,'#7563B0',.9],[.7,.2,'#48C5C7',1],[.12,.36,'#48C5C7',.8]].forEach(a=>{if(H<150&&a[1]>.3)return;svg.append(el("path",{d:STAR,fill:a[2],transform:`translate(${W*a[0]} ${H*a[1]}) scale(${a[3]})`}))});
+  /* rótulos manuscritos */
+  const big=H>=150&&W>=900;
+  if(big){const xa=(xs[0]+xs[Math.min(2,n-1)])/2,ya=Math.min(pr.yAt(xa)-24,lev[1]+ph/2+4);
+   svg.append(el("text",{class:"rp2-note",x:xa,y:Math.max(22,pr.yAt(xa)-ph*.55),"text-anchor":"middle",fill:"#C4672A"},AR()?"الدرجات = حواجز":"escalones = barreras"));
+   if(r0>0){const xb=(xs[r0-1]+xs[r0])/2;svg.append(el("text",{class:"rp2-note",x:xb-ph*.15,y:Math.max(20,Math.min(pr.yAt(xb)-rh-12,lev[r0]-ph/2-14)),"text-anchor":"middle",fill:"#1F7A7C"},AR()?"بلا درجات بعد الآن":"ya sin escalones"))}}
+  /* plaza de META: sol, bandera y personas diversas */
+  const xl=xs[n-1],room=W-xl-ph/2;
+  if(room>=110&&H>=140){const yE=pr.yAt(W-4),s=Math.max(.75,Math.min(1.25,(H-yE+lev[n-1])/150));const g=el("g",{class:"rp2-meta"});
+   const fx=W-24;g.append(el("circle",{cx:fx-38*s,cy:yE-62*s,r:26*s,fill:"#F6D776",opacity:".9"}));
+   g.append(el("line",{x1:fx,x2:fx,y1:yE-2,y2:yE-78*s,stroke:"#0B2545","stroke-width":2.6}));
+   g.append(el("path",{d:`M${fx} ${yE-78*s}h${-30*s}l${7*s} ${8*s}-${7*s} ${8*s}h${30*s}z`,fill:"#F4BE1A"}));
+   people(g,fx-86*s,yE-3,s);svg.append(g)}
+  /* paradas sobre el camino */
+  pins.forEach((b,i)=>{const v=lev[i].toFixed(1)+"px";b.style.setProperty("--y",v);b.style.setProperty("top",v,"important")});
+  land.__rpY=x=>pr.yAt(x);
+  ["#smkh",".smk"].forEach(q=>{const k=land.querySelector(q);if(k)place(k,land)});
+ };
+ draw();land.__rpDraw=draw;
+ if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(draw)).observe(land);else addEventListener("resize",draw);
+ new MutationObserver(()=>requestAnimationFrame(draw)).observe(document.documentElement,{attributes:true,attributeFilter:["dir","lang"]});
+ const smk=land.querySelector(".smk");
+ if(smk){const sz=()=>smk.offsetHeight||70;
+  follow(smk,land,x=>land.__rpY?land.__rpY(x)-sz()/2-6:null);
+  const tip=land.querySelector(".smk-tip");if(tip)follow(tip,land,x=>land.__rpY?land.__rpY(x)-sz()-40:null,smk)}
+}
+/* ---------- barra superior de cada pantalla ---------- */
+function bar(cam){
+ const svg=cam.querySelector("svg.road");if(!svg)return;
+ const st=[...cam.querySelectorAll(".cam-st")];if(!st.length)return;
+ const cs=st.map(colOf),n=st.length;
+ const draw=()=>{const W=cam.clientWidth,H=62;if(!W)return;
+  const cr=cam.getBoundingClientRect(),zk=cr.width?W/cr.width:1;
+  const xs=st.map(b=>{const p=b.querySelector(".cam-pin")||b,r=p.getBoundingClientRect();return (r.left-cr.left+r.width/2)*zk});
+  const LB=xs.map((_,i)=>34+22*Math.pow(n>1?(n-1-i)/(n-1):0,1.35));
+  const pr=profile(xs,LB,{y0:60,hw:14,W,steps:n>=6?[2,2,3,0,0,0]:[2,2,3,0,0]});
+  svg.classList.add("rp","rp2");svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("preserveAspectRatio","none");svg.innerHTML="";
+  svg.append(el("polygon",{class:"rp2b-fill",points:P(pr.all)+` ${W},${H} 0,${H}`}));
+  pr.segs.forEach(s=>{const c=s.end?TQ:cs[s.k];
+   svg.append(el("polyline",{class:"rp2b-side","data-k":s.k,points:P(s.pts.map(p=>[p[0],p[1]+3])),stroke:dark(c,.72)}));
+   svg.append(el("polyline",{class:"rp2b-seg","data-k":s.k,points:P(s.pts),stroke:c}))});
+  const r0=pr.segs.findIndex(s=>!s.steps&&!s.end);if(r0>0)rail(svg,pr,xs[r0-1]+12,W-4,11,xs,"rp2b",46);
+  st.forEach((b,i)=>b.style.setProperty("--y",LB[i].toFixed(1)+"px"));
+  cam.__rpY=x=>pr.yAt(x);prog();
+  const k=cam.querySelector(".smk");if(k)place(k,cam);
+ };
+ const prog=()=>{const cur=st.findIndex(b=>b.getAttribute("aria-current")==="true");
+  svg.querySelectorAll(".rp2b-seg,.rp2b-side").forEach(p=>p.classList.toggle("rp-off",cur>=0&&+p.dataset.k>cur))};
+ draw();new MutationObserver(prog).observe(cam,{subtree:true,attributes:true,attributeFilter:["aria-current"]});
+ if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(draw)).observe(cam);else addEventListener("resize",draw);
+ follow(cam.querySelector(".smk"),cam,x=>cam.__rpY?cam.__rpY(x):null);
+}
+/* el logo SUMAMOS y su globo siguen el camino */
+function xOf(e,box){const l=e.style.left||"";const W=box.clientWidth||1;return l.endsWith("%")?num(l)*W/100:num(l)}
+function place(e,box){if(!e||!e.__rpF)return;const r=e.__rpRef||e;const x=xOf(r,box)+(r.offsetWidth||0)/2;const y=e.__rpF(x);if(y==null)return;if(Math.abs(num(e.style.top)-y)>.5)e.style.top=y.toFixed(1)+"px"}
+function follow(e,box,f,ref){if(!e)return;
+ const inHero=!!box.classList&&box.classList.contains("hr-land");
+ if(!FOLLOW&&!inHero)return;
+ e.__rpF=f;e.__rpRef=ref||null;place(e,box);
+ new MutationObserver(()=>place(e,box)).observe(ref||e,{attributes:true,attributeFilter:["style"]});}
+function famRider(){if(FOLLOW)return;
+ document.querySelectorAll(".cam").forEach(cam=>{const k=cam.querySelector(".smk");if(!k||cam.__rpf)return;cam.__rpf=1;
+  const put=()=>{const b=cam.querySelector('.cam-st[aria-current="true"]');if(!b)return;const pin=b.querySelector(".cam-pin"),r=pin.getBoundingClientRect(),c=cam.getBoundingClientRect();if(!r.width||!c.width)return;
+   const z=cam.offsetWidth/c.width;k.style.left=((r.left-c.left+r.width/2)*z-46)+"px";k.style.top=((r.top-c.top+r.height/2)*z)+"px"};
+  const go=()=>{[60,260,520].forEach(t=>setTimeout(put,t))};
+  new MutationObserver(go).observe(cam,{subtree:true,attributes:true,attributeFilter:["aria-current"]});addEventListener("resize",go);go()})}
+function init(){famRider();
+ document.querySelectorAll(".cam").forEach(c=>{if(!c.__rp){c.__rp=1;bar(c)}});
+ document.querySelectorAll(".hr-land").forEach(l=>{if(!l.__rp){l.__rp=1;hero(l)}});
+ document.querySelectorAll(".hr-cards").forEach(c=>{c.classList.add("rp-v")});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+addEventListener("load",init);setTimeout(init,600);
+new MutationObserver(()=>{if(document.querySelector(".cam,.hr-land")){document.querySelectorAll(".cam").forEach(c=>{if(!c.__rp){c.__rp=1;bar(c)}});document.querySelectorAll(".hr-land").forEach(l=>{if(!l.__rp){l.__rp=1;hero(l)}});document.querySelectorAll(".hr-cards:not(.rp-v)").forEach(c=>{c.classList.add("rp-v")})}}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<style id="b6-diseno-css">
+/* ===== Bloque 6 · diseño de paneles y ventanas (10-12-2026) ===== */
+/* apartados de cada parada con ilustración (familias) */
+.fmap .fmc.b6c{position:relative;overflow:hidden}
+.fmap .fmc .b6-ill{display:none}
+body section.panel .fmap .fmc.b6w{padding-left:calc(38% + 14px)!important;min-height:112px}
+.fmap .fmc.b6w .b6-ill{display:block;position:absolute;left:0;top:0;bottom:0;width:38%;background:var(--b6img) center/contain no-repeat,color-mix(in srgb,var(--k,#2A8B8D) 10%,#fff);box-shadow:inset -5px 0 0 color-mix(in srgb,var(--k,#2A8B8D) 22%,transparent)}
+[dir="rtl"] body section.panel .fmap .fmc.b6w{padding-left:14px!important;padding-right:calc(38% + 14px)!important}
+[dir="rtl"] .fmap .fmc.b6w .b6-ill{left:auto;right:0;box-shadow:inset 5px 0 0 color-mix(in srgb,var(--k,#2A8B8D) 22%,transparent)}
+.fmap .fmc.b6c{border-width:3px!important;border-radius:16px!important}
+@media (max-width:900px){.fmap .fmc.b6c:not(.b6w) .b6-ill{display:block;height:84px;margin:-2px -2px 4px;border-radius:10px;background:var(--b6img) center/contain no-repeat,color-mix(in srgb,var(--k,#2A8B8D) 10%,#fff)}}
+/* cabecera de la ventana: franja de la rampa (escalones que se vuelven rampa) */
+.pgw-bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;pointer-events:none;
+ background:linear-gradient(90deg,#D9822B 0 16%,#7B5BC4 16% 32%,#F4BE1A 32% 50%,#2F6FB0 50% 66%,#C0432F 66% 83%,#2E9E5B 83% 100%)}
+.pgw-bar{position:fixed}
+.b6t{display:flex;gap:6px;align-items:center;flex:none}
+.b6t .b6b{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:4px;height:32px;min-width:36px;justify-content:center;padding:0 10px;border-radius:999px;background:#fff;color:var(--k,#1D6466);font:900 .82rem "Nunito",sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.b6t .b6b:hover{filter:brightness(.96)}
+.b6t .b6b:focus-visible{outline:3px solid #F4BE1A;outline-offset:2px}
+@media (max-width:640px){.b6t .l{display:none}.pgw-bar{gap:6px!important}.b6t .b6b{padding:0 8px;min-width:32px}}
+/* letra regulable dentro de la ventana */
+body.pgw-open .pgw-on{zoom:var(--b6fz,1)}
+/* ampliar: la ventana ocupa casi toda la pantalla */
+html.b6-big .pgw-bar{top:.6vh!important;left:.6vw!important;right:.6vw!important}
+html.b6-big .pgw-foot{bottom:.6vh!important;left:.6vw!important;right:.6vw!important}
+html.b6-big .pgw-on{top:calc(.6vh + 54px)!important;bottom:calc(.6vh + 50px)!important;left:.6vw!important;right:.6vw!important}
+/* cabeceras de sección y de apartado más visuales */
+.pgw-on .p5s-h .n,.p5s-h .n{border-radius:12px!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.p5i-h{align-items:center}
+.p5i-h>i{border-radius:9px!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.p5i-h .b6-i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c,#2A8B8D) 14%,#fff);color:var(--cd,var(--c,#1D6466));margin-inline-end:2px}
+.p5i-h .b6-i svg{width:20px;height:20px}
+.p5i.open>.p5i-h .b6-i{background:rgba(255,255,255,.22);color:#fff}
+.pgw-on .p5i{border-radius:14px!important;overflow:hidden;box-shadow:0 2px 0 rgba(11,37,69,.06)}
+/* familias: lectura más cómoda dentro de las ventanas */
+body.pgw-b6fam .pgw-on .p5i-c{font-size:1.06rem;line-height:1.7}
+body.pgw-b6fam .pgw-on .p5i-c p{max-width:76ch}
+body.pgw-b6fam .pgw-on .p5i-c li{margin-block:4px}
+body.pgw-b6fam .pgw-on .p5i-c ul>li::marker{color:var(--c,#2A8B8D);font-size:1.15em}
+body.pgw-b6fam .pgw-on .box{border-radius:14px!important;border-left-width:6px!important}
+@media print{.b6t,.pgw-bar::after,.fmap .fmc .b6-ill,.p5i-h .b6-i{display:none!important}}
+</style>
+<script id="b6-diseno-js">(function(){
+/* Bloque 6 · capa de diseño de paneles y ventanas (10-12-2026): ilustraciones en los apartados de familias,
+   herramientas de ventana (A− A+ · Ampliar · Panel), franja de la rampa y pictogramas en los apartados. */
+var M=window.__B6ILL||{};
+var FAM=/b6-guia-fam/.test(location.pathname)||document.body.classList.contains("pgw-b6fam");
+function L(es,ar){return (document.documentElement.getAttribute("dir")==="rtl")?ar:es}
+var I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+var ICO={
+ escalon:I+'<path d="M3 20h5v-5h5v-5h5V5h3"/></svg>',
+ cole:I+'<path d="M3 10l9-6 9 6"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
+ persona:I+'<circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>',
+ grupo:I+'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5"/><path d="M14 15c3 0 8 1 8 5"/></svg>',
+ lupa:I+'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',
+ doc:I+'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h8M9 17h6"/></svg>',
+ check:I+'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>',
+ casa:I+'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 20v-5"/></svg>',
+ reloj:I+'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ corazon:I+'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>',
+ telefono:I+'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>',
+ euro:I+'<circle cx="12" cy="12" r="9"/><path d="M15 8.5a4 4 0 1 0 0 7"/><path d="M7 11h6M7 13.5h6"/></svg>',
+ puzzle:I+'<path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4z"/></svg>',
+ habla:I+'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg>',
+ ley:I+'<path d="M12 3v18M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg>',
+ agenda:I+'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h2v2H7zM11 9h2v2h-2zM15 9h2v2h-2z"/></svg>',
+ estrella:I+'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>'};
+var RX=[[/escal|nivel|camino|paso/i,"escalon"],[/colegio|centro|aula|escuela|clase/i,"cole"],[/eoep|orientaci|equipo|red|especialista|profesional/i,"grupo"],[/tutor|maestr|profes|quién|persona/i,"persona"],
+ [/evalua|detect|observ|valora|señal|lupa/i,"lupa"],[/informe|dictamen|pap|plan|documento|solicitud|ficha|anexo|modelo/i,"doc"],[/norma|ley|decreto|orden|derecho/i,"ley"],
+ [/revis|seguim|cómo vamos|autoeval|checklist|lista/i,"check"],[/casa|hogar|famil|rutina/i,"casa"],[/tiempo|horario|día|calend|cuándo/i,"reloj"],
+ [/emoci|calma|bienestar|cuid|acompa/i,"corazon"],[/llamar|contact|teléfono/i,"telefono"],[/beca|ayuda económ|grado|dependencia|prestaci/i,"euro"],
+ [/neae|nee|necesidad|tea|tdah|discapac/i,"puzzle"],[/lenguaje|comunica|habla|pictogram/i,"habla"],[/agenda|visual|anticip/i,"agenda"]];
+function ico(t){for(var i=0;i<RX.length;i++)if(RX[i][0].test(t))return ICO[RX[i][1]];return ICO.estrella}
+
+/* 1 · ilustración en cada apartado de «¿Qué encontráis en esta parada?» (familias) */
+function ills(){
+ document.querySelectorAll("section.panel .fmap .fmc").forEach(function(c){
+  if(c.querySelector(".b6-ill"))return;var p=c.closest("section.panel");if(!p)return;
+  var k=(p.id||"").replace(/^p-/,"p")+"-"+c.getAttribute("data-i"),u=M[k];if(!u)return;
+  var s=document.createElement("span");s.className="b6-ill";s.setAttribute("aria-hidden","true");s.style.setProperty("--b6img",'url("'+u+'")');c.insertBefore(s,c.firstChild);c.classList.add("b6c");
+ });
+ document.querySelectorAll(".fmc.b6c").forEach(function(c){var w=c.getBoundingClientRect().width>=236;if(c.classList.contains("b6w")!==w)c.classList.toggle("b6w",w)});
+}
+/* 2 · pictograma en la cabecera de cada apartado y sección */
+function icons(){
+ document.querySelectorAll(".p5i-h").forEach(function(h){if(h.querySelector(".b6-i"))return;var b=h.querySelector("b");if(!b)return;var s=document.createElement("span");s.className="b6-i";s.setAttribute("aria-hidden","true");s.innerHTML=ico(b.textContent);var i=h.querySelector("i");if(i&&i.nextSibling)h.insertBefore(s,i.nextSibling);else h.insertBefore(s,h.firstChild)});
+}
+/* 3 · herramientas de la ventana */
+var fz=1;try{fz=+sessionStorage.getItem("b6fz")||1}catch(e){}
+function setFz(v){fz=Math.max(.85,Math.min(1.5,Math.round(v*100)/100));document.documentElement.style.setProperty("--b6fz",fz);try{sessionStorage.setItem("b6fz",fz)}catch(e){}}
+setFz(fz);
+function st(e,v){if(e.textContent!==v)e.textContent=v}
+function tools(){
+ var bar=document.querySelector(".pgw-bar");if(!bar)return;
+ var t=bar.querySelector(".b6t");
+ if(!t){t=document.createElement("span");t.className="b6t";
+  t.innerHTML='<button type="button" class="b6b" data-b6="-" aria-label="Letra más pequeña">A−</button><button type="button" class="b6b" data-b6="+" aria-label="Letra más grande">A+</button><button type="button" class="b6b b6g" data-b6="big"><span aria-hidden="true">⤢</span> <span class="l">Ampliar</span></button><a class="b6b" data-b6="panel" href="../index.html#'+(FAM?"familias":"docentes")+'/caminos"><span aria-hidden="true">⌂</span> <span class="l">Panel</span></a>';
+  var x=bar.querySelector(".pgw-x");bar.insertBefore(t,x);
+  t.addEventListener("click",function(e){var b=e.target.closest("[data-b6]");if(!b)return;var k=b.getAttribute("data-b6");
+   if(k==="-")setFz(fz-.1);else if(k==="+")setFz(fz+.1);else if(k==="big"){document.documentElement.classList.toggle("b6-big");lab()}});}
+ lab();
+}
+function lab(){var t=document.querySelector(".pgw-bar .b6t");if(!t)return;var big=document.documentElement.classList.contains("b6-big");
+ st(t.querySelector('[data-b6="big"] .l'),big?L("Reducir","تصغير"):L("Ampliar","تكبير"));st(t.querySelector('[data-b6="panel"] .l'),L("Panel","اللوحة"))}
+var q=0;function run(){if(q)return;q=requestAnimationFrame(function(){q=0;ills();icons();tools()})}
+if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
+addEventListener("load",run);addEventListener("resize",run);
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["dir","hidden"]});
+})();
+</script>
 </body>
 </html>
