@@ -425,6 +425,87 @@ function hoja(r){const R=D.rutas.find(x=>x.id===r);OPEN={t:'hoja',r};
 const h0=location.hash.slice(1);show(['r1','r2'].includes(h0)?h0:'inicio',false);
 document.fonts&&document.fonts.ready.then(fit);setTimeout(fit,300);
 </script>
+<style id="lx-rutas">
+/* Línea de estaciones (10-12-2026): cada parada es un círculo con su nombre debajo, unidos por el camino (Ruta 1, huellas) o la vía (Ruta 2, con un tren que avanza). Sustituye a la vista del camino + fila de recuadros, que siguen en el documento ocultos */
+#s-r1 .pw,#s-r2 .pw{display:none!important}
+.bxs.lx{--cz:clamp(64px,12.5vh,108px);--top:62px;position:relative;flex:1;min-height:0;align-content:center;overflow:hidden;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding-top:var(--top);border-radius:22px;padding-bottom:14px}
+.bxs.lx-r1{background:linear-gradient(180deg,#FFF6D6,#FFFBEF)}
+.bxs.lx-r2{background:linear-gradient(180deg,#E3F3F3,#F2FAFA);--top:44px}
+.bxs.lx::before{content:"";position:absolute;left:0;right:0;top:calc(var(--lxy,var(--top)) + var(--cz)/2 - 13px);height:26px;z-index:0;pointer-events:none}
+.bxs.lx-r1::before{background:#F1E3CF url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 14%22%3E%3Crect width=%2264%22 height=%2214%22 fill=%22%23FFF8E1%22/%3E%3Cg transform=%22translate(10,8) rotate(90)%22%3E%3Cellipse rx=%223%22 ry=%225%22 fill=%22%232A8B8D%22/%3E%3C/g%3E%3Cg transform=%22translate(22,6) rotate(90)%22%3E%3Cellipse rx=%222.3%22 ry=%223.8%22 fill=%22%23D9822B%22/%3E%3C/g%3E%3Cg transform=%22translate(42,8) rotate(90)%22%3E%3Cellipse rx=%223%22 ry=%225%22 fill=%22%237563B0%22/%3E%3C/g%3E%3Cg transform=%22translate(54,6) rotate(90)%22%3E%3Cellipse rx=%222.3%22 ry=%223.8%22 fill=%22%23D9822B%22/%3E%3C/g%3E%3C/svg%3E") repeat-x center/auto 16px;border-radius:13px}
+.bxs.lx-r2::before{height:22px;top:calc(var(--lxy,var(--top)) + var(--cz)/2 - 11px);background:linear-gradient(#0B2545,#0B2545) top/100% 4px no-repeat,linear-gradient(#0B2545,#0B2545) bottom/100% 4px no-repeat,repeating-linear-gradient(90deg,#8A5A2B 0 8px,transparent 8px 20px) center/100% 22px no-repeat;box-shadow:0 0 0 6px #C9E2DD;background-color:#C9E2DD}
+.bxs.lx .bx{all:unset;cursor:pointer;box-sizing:border-box;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;--k2:color-mix(in srgb,var(--k) 14%,var(--card,#fff))}
+.bxs.lx .bx .lx-c{position:relative;width:var(--cz);height:var(--cz);flex:none;border-radius:50%;background:var(--card,#fff);border:5px solid var(--k);color:var(--k);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.14);transition:transform .2s,background .2s}
+.bxs.lx .bx .lx-c svg{width:44%;height:44%}
+.bxs.lx .bx .lx-n{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font:900 .85rem var(--f-display);border:2px solid #fff;line-height:1}
+.bxs.lx .bx .lx-s{position:relative;align-self:stretch;flex:1;display:flex;flex-direction:column;gap:3px;background:var(--card,#fff);border:3px solid var(--k);border-radius:16px;padding:10px 12px;text-align:center;box-shadow:0 3px 10px rgba(11,37,69,.07)}
+.bxs.lx .bx .lx-s::before{content:"";position:absolute;left:50%;top:-13px;width:4px;height:10px;margin-left:-2px;background:var(--k);border-radius:2px}
+.bxs.lx .bx .lx-s small{font:900 .74rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--k)}
+.bxs.lx .bx .lx-s b{font:900 clamp(.95rem,2.1vh,1.12rem)/1.18 var(--f-display);color:var(--navy)}
+.bxs.lx .bx .lx-s span{font-size:clamp(.78rem,1.7vh,.9rem);line-height:1.32;color:var(--muted);font-weight:600}
+.bxs.lx .bx:hover .lx-c,.bxs.lx .bx:focus-visible .lx-c{transform:scale(1.06)}
+.bxs.lx .bx:focus-visible .lx-s{outline:3px solid var(--navy);outline-offset:2px}
+.bxs.lx .bx.on .lx-c{background:var(--k);color:#fff;box-shadow:0 0 0 7px color-mix(in srgb,var(--k) 25%,transparent),0 6px 16px rgba(0,0,0,.2)}
+.bxs.lx .bx.on .lx-s{background:var(--k2);border-width:4px}
+.lx-m{position:absolute;z-index:3;pointer-events:none;transition:left .7s cubic-bezier(.4,.1,.2,1),top .4s;display:block}
+.lx-m svg{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.22))}
+.lx-m em{position:absolute;top:-4px;left:100%;margin-left:4px;white-space:nowrap;font:900 .72rem var(--f-display);font-style:normal;letter-spacing:.04em;background:var(--navy,#0B2545);color:#fff;border-radius:999px;padding:2px 9px}
+.lx-r2 .lx-m{width:clamp(110px,10.5vw,156px)}
+.lx-r2 .lx-m em{top:-20px;left:auto;right:0;margin:0}
+.lx-r1 .lx-m{width:clamp(40px,3.6vw,54px)}
+@media (prefers-reduced-motion:reduce){.lx-m{transition:none}}
+@media (max-width:900px){
+ .bxs.lx{--cz:58px;--top:0px;grid-template-columns:1fr;gap:12px;padding:12px 10px 12px 18px}
+ .bxs.lx::before{left:calc(18px + var(--cz)/2 - 13px);right:auto;width:26px;height:auto;top:12px;bottom:12px}
+ .bxs.lx-r1::before{background:#F1E3CF url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 14%22%3E%3Crect width=%2264%22 height=%2214%22 fill=%22%23FFF8E1%22/%3E%3Cg transform=%22translate(10,8) rotate(90)%22%3E%3Cellipse rx=%223%22 ry=%225%22 fill=%22%232A8B8D%22/%3E%3C/g%3E%3Cg transform=%22translate(22,6) rotate(90)%22%3E%3Cellipse rx=%222.3%22 ry=%223.8%22 fill=%22%23D9822B%22/%3E%3C/g%3E%3Cg transform=%22translate(42,8) rotate(90)%22%3E%3Cellipse rx=%223%22 ry=%225%22 fill=%22%237563B0%22/%3E%3C/g%3E%3Cg transform=%22translate(54,6) rotate(90)%22%3E%3Cellipse rx=%222.3%22 ry=%223.8%22 fill=%22%23D9822B%22/%3E%3C/g%3E%3C/svg%3E") repeat-y center/16px auto}
+ .bxs.lx-r2::before{left:calc(18px + var(--cz)/2 - 11px);width:22px;top:12px;bottom:12px;background:linear-gradient(#0B2545,#0B2545) left/4px 100% no-repeat,linear-gradient(#0B2545,#0B2545) right/4px 100% no-repeat,repeating-linear-gradient(180deg,#8A5A2B 0 8px,transparent 8px 20px) center/22px 100% no-repeat;background-color:#C9E2DD}
+ .bxs.lx .bx{flex-direction:row;align-items:center;gap:12px}
+ .bxs.lx .bx .lx-s{text-align:left}
+ .bxs.lx .bx .lx-s::before{left:-13px;top:50%;width:10px;height:4px;margin:-2px 0 0}
+ .lx-r2 .lx-m{width:74px}.lx-r1 .lx-m{width:30px}
+ .lx-m em{display:none}
+}
+@media print{.lx-m{display:none}}
+</style>
+<script id="lx-rutas-js">
+(function(){
+  var TRAIN='<svg viewBox="0 0 120 62" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="88" y="10" width="28" height="36" rx="6" fill="#0B2545"/><rect x="93" y="15" width="17" height="13" rx="3" fill="#BFE6E6"/><rect x="100" y="0" width="10" height="13" rx="3" fill="#0B2545"/><circle cx="105" cy="-2" r="0" fill="#fff"/><rect x="2" y="8" width="88" height="40" rx="9" fill="#2A8B8D"/><rect x="2" y="8" width="88" height="8" rx="4" fill="#1D6466"/><rect x="9" y="20" width="17" height="16" rx="3" fill="#fff"/><circle cx="17.5" cy="26.5" r="4.6" fill="#D9822B"/><path d="M11.5 36a6 6 0 0 1 12 0z" fill="#D9822B"/><rect x="30" y="20" width="17" height="16" rx="3" fill="#fff"/><circle cx="38.5" cy="26.5" r="4.6" fill="#7563B0"/><path d="M32.5 36a6 6 0 0 1 12 0z" fill="#7563B0"/><rect x="51" y="20" width="17" height="16" rx="3" fill="#fff"/><circle cx="59.5" cy="26.5" r="4.6" fill="#2E9E5B"/><path d="M53.5 36a6 6 0 0 1 12 0z" fill="#2E9E5B"/><rect x="72" y="20" width="14" height="16" rx="3" fill="#F4BE1A"/><path d="M79 32.5c-3.4-2.3-5.2-4-5.2-6 0-1.3 1-2.3 2.3-2.3 1.2 0 2.1.6 2.9 1.6.8-1 1.7-1.6 2.9-1.6 1.3 0 2.3 1 2.3 2.3 0 2-1.8 3.7-5.2 6z" fill="#C9536A"/><rect x="0" y="46" width="118" height="5" rx="2" fill="#0B2545"/><circle cx="18" cy="53" r="8" fill="#0B2545"/><circle cx="18" cy="53" r="3" fill="#BFE6E6"/><circle cx="46" cy="53" r="8" fill="#0B2545"/><circle cx="46" cy="53" r="3" fill="#BFE6E6"/><circle cx="74" cy="53" r="8" fill="#0B2545"/><circle cx="74" cy="53" r="3" fill="#BFE6E6"/><circle cx="102" cy="53" r="8" fill="#0B2545"/><circle cx="102" cy="53" r="3" fill="#BFE6E6"/></svg>';
+  function build(r){
+    var sec=document.getElementById('s-'+r);if(!sec)return;var bxs=sec.querySelector('.bxs');if(!bxs||bxs.classList.contains('lx'))return;
+    var sts=sec.querySelectorAll('.st');
+    bxs.classList.add('lx','lx-'+r);
+    [].forEach.call(bxs.querySelectorAll('.bx'),function(bx,k){
+      var c=document.createElement('span');c.className='lx-c';c.setAttribute('aria-hidden','true');
+      var sc=sts[k]&&sts[k].querySelector('.st-c');c.innerHTML=(sc?sc.innerHTML:'')+'<span class="lx-n">'+(k+1)+'</span>';
+      var s=document.createElement('span');s.className='lx-s';
+      while(bx.firstChild)s.appendChild(bx.firstChild);
+      bx.appendChild(c);bx.appendChild(s);
+    });
+    var m=document.createElement('span');m.className='lx-m';m.setAttribute('aria-hidden','true');
+    if(r==='r2')m.innerHTML=TRAIN+'<em>Estás aquí</em>';
+    else{var pin=sec.querySelector('.pin svg');m.innerHTML=(pin?pin.outerHTML:'')+'<em>Estás aquí</em>'}
+    bxs.appendChild(m);
+    if(window.MutationObserver)new MutationObserver(function(){place(r)}).observe(bxs,{subtree:true,attributes:true,attributeFilter:['class']});
+    place(r);
+  }
+  function place(r){
+    var sec=document.getElementById('s-'+r),bxs=sec&&sec.querySelector('.bxs.lx');if(!bxs||sec.hidden)return;
+    var m=bxs.querySelector('.lx-m'),on=bxs.querySelector('.bx.on')||bxs.querySelector('.bx');if(!m||!on)return;
+    var B=bxs.getBoundingClientRect(),C=on.querySelector('.lx-c').getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
+    var mob=matchMedia('(max-width:900px)').matches,x,y;
+    if(mob){var S=on.querySelector('.lx-s').getBoundingClientRect();x=S.right-B.left-w-6;y=S.top-B.top-h*0.55}
+    else if(r==='r2'){x=C.left-B.left-w-10;if(x<0)x=C.right-B.left+10;y=C.top-B.top+C.height/2-h*0.86}
+    else{x=C.left-B.left+C.width/2-w/2;y=C.top-B.top-h+4}
+    m.style.left=Math.round(x)+'px';m.style.top=Math.round(y)+'px';
+    if(!mob)bxs.style.setProperty('--lxy',Math.round(C.top-B.top)+'px');else bxs.style.removeProperty('--lxy');
+  }
+  function all(){build('r1');build('r2');place('r1');place('r2')}
+  var tm;function later(){clearTimeout(tm);tm=setTimeout(function(){place('r1');place('r2')},80)}
+  function init(){all();addEventListener('resize',later);addEventListener('hashchange',later);
+    var obs=window.MutationObserver&&new MutationObserver(later);['s-r1','s-r2'].forEach(function(id){var s=document.getElementById(id);if(s&&obs)obs.observe(s,{attributes:true,attributeFilter:['hidden']})});setTimeout(all,500)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
 <style id="sumamos-comun">/* SUMAMOS · bloque común · v1 Fase 1 (10-12-2026)
    Fuente única: se inyecta en cada material con inject_comun.py. No editar dentro de los HTML. */
 @media screen{
@@ -532,6 +613,11 @@ document.fonts&&document.fonts.ready.then(fit);setTimeout(fit,300);
 @media print{.smr-band::after{display:none}}
 /* -- Jornadas de Puertas Abiertas: la familia de la salida y la maestra de la meta bajan para que los carteles SALIDA y META no les tapen la cabeza -- */
 [data-sm-mat="b1-guia-jornadas-puertas-abiertas"] .hr-land .sd-fam,[data-sm-mat="b1-guia-jornadas-puertas-abiertas"] .hr-land .sd-tch{top:58px!important}
+/* -- Ruta 1 (Empezar el cole: Infantil 3 años): sendero de arena con pasitos de colores en lugar de carretera o puntos (10-12-2026) -- */
+svg.road.smr-sendero path.e{stroke:#C99A5B!important}
+svg.road.smr-sendero path.a{stroke:#EBCB92!important}
+svg.road.smr-sendero path.l{display:none!important}
+html.smr-r1 .hr-cards::before{background:#EBCB92 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 150%22%3E%3Cg transform=%22translate(9 138) scale(0.7)%22 fill=%22%232A8B8D%22%3E%3Cellipse cx=%220%22 cy=%22-2%22 rx=%225.6%22 ry=%227%22/%3E%3Cellipse cx=%22.6%22 cy=%229%22 rx=%224.2%22 ry=%224.6%22/%3E%3Ccircle cx=%22-4.6%22 cy=%22-11.5%22 r=%221.9%22/%3E%3Ccircle cx=%22-1.6%22 cy=%22-13.2%22 r=%222%22/%3E%3Ccircle cx=%221.6%22 cy=%22-13%22 r=%221.9%22/%3E%3Ccircle cx=%224.4%22 cy=%22-11.2%22 r=%221.7%22/%3E%3C/g%3E%3Cg transform=%22translate(21 113) scale(0.7)%22 fill=%22%232A8B8D%22%3E%3Cellipse cx=%220%22 cy=%22-2%22 rx=%225.6%22 ry=%227%22/%3E%3Cellipse cx=%22.6%22 cy=%229%22 rx=%224.2%22 ry=%224.6%22/%3E%3Ccircle cx=%22-4.6%22 cy=%22-11.5%22 r=%221.9%22/%3E%3Ccircle cx=%22-1.6%22 cy=%22-13.2%22 r=%222%22/%3E%3Ccircle cx=%221.6%22 cy=%22-13%22 r=%221.9%22/%3E%3Ccircle cx=%224.4%22 cy=%22-11.2%22 r=%221.7%22/%3E%3C/g%3E%3Cg transform=%22translate(9 88) scale(0.7)%22 fill=%22%23D9822B%22%3E%3Cellipse cx=%220%22 cy=%22-2%22 rx=%225.6%22 ry=%227%22/%3E%3Cellipse cx=%22.6%22 cy=%229%22 rx=%224.2%22 ry=%224.6%22/%3E%3Ccircle cx=%22-4.6%22 cy=%22-11.5%22 r=%221.9%22/%3E%3Ccircle cx=%22-1.6%22 cy=%22-13.2%22 r=%222%22/%3E%3Ccircle cx=%221.6%22 cy=%22-13%22 r=%221.9%22/%3E%3Ccircle cx=%224.4%22 cy=%22-11.2%22 r=%221.7%22/%3E%3C/g%3E%3Cg transform=%22translate(21 63) scale(0.7)%22 fill=%22%23D9822B%22%3E%3Cellipse cx=%220%22 cy=%22-2%22 rx=%225.6%22 ry=%227%22/%3E%3Cellipse cx=%22.6%22 cy=%229%22 rx=%224.2%22 ry=%224.6%22/%3E%3Ccircle cx=%22-4.6%22 cy=%22-11.5%22 r=%221.9%22/%3E%3Ccircle cx=%22-1.6%22 cy=%22-13.2%22 r=%222%22/%3E%3Ccircle cx=%221.6%22 cy=%22-13%22 r=%221.9%22/%3E%3Ccircle cx=%224.4%22 cy=%22-11.2%22 r=%221.7%22/%3E%3C/g%3E%3Cg transform=%22translate(9 38) scale(0.7)%22 fill=%22%237563B0%22%3E%3Cellipse cx=%220%22 cy=%22-2%22 rx=%225.6%22 ry=%227%22/%3E%3Cellipse cx=%22.6%22 cy=%229%22 rx=%224.2%22 ry=%224.6%22/%3E%3Ccircle cx=%22-4.6%22 cy=%22-11.5%22 r=%221.9%22/%3E%3Ccircle cx=%22-1.6%22 cy=%22-13.2%22 r=%222%22/%3E%3Ccircle cx=%221.6%22 cy=%22-13%22 r=%221.9%22/%3E%3Ccircle cx=%224.4%22 cy=%22-11.2%22 r=%221.7%22/%3E%3C/g%3E%3Cg transform=%22translate(21 13) scale(0.7)%22 fill=%22%237563B0%22%3E%3Cellipse cx=%220%22 cy=%22-2%22 rx=%225.6%22 ry=%227%22/%3E%3Cellipse cx=%22.6%22 cy=%229%22 rx=%224.2%22 ry=%224.6%22/%3E%3Ccircle cx=%22-4.6%22 cy=%22-11.5%22 r=%221.9%22/%3E%3Ccircle cx=%22-1.6%22 cy=%22-13.2%22 r=%222%22/%3E%3Ccircle cx=%221.6%22 cy=%22-13%22 r=%221.9%22/%3E%3Ccircle cx=%224.4%22 cy=%22-11.2%22 r=%221.7%22/%3E%3C/g%3E%3C/svg%3E") repeat-y center top/30px auto!important;border-color:#C99A5B!important}
 
 </style>
 <script id="sumamos-comun-js">/* SUMAMOS · bloque común · v1 Fase 1 (10-12-2026). Va al final del <body>.
@@ -742,9 +828,36 @@ function logoSize(){var im=document.images;for(var i=0;i<im.length;i++){var x=im
 /* ---------- 6. Acogida: seña propia de cada ruta (10-12-2026) ----------
    Ruta 1 · Empezar el cole: Infantil 3 años (huellas, puerta y sol) · Ruta 2 · Llegar con el curso empezado (vagón con un sitio libre) */
 var SMR_E1="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22%3E%3Ccircle cx=%22128%22 cy=%22128%22 r=%22118%22 fill=%22%23FFFFFF%22 stroke=%22%23F4BE1A%22 stroke-width=%2216%22/%3E%3Ccircle cx=%22128%22 cy=%22128%22 r=%22104%22 fill=%22%23FFF8E1%22/%3E%3Ccircle cx=%22128%22 cy=%2270%22 r=%2226%22 fill=%22%23F4BE1A%22/%3E%3Cpath d=%22M92 196 L92 120 Q128 72 164 120 L164 196 Z%22 fill=%22%23FFE7A3%22 stroke=%22%23C9601A%22 stroke-width=%226%22 stroke-linejoin=%22round%22/%3E%3Crect x=%22112%22 y=%22138%22 width=%2232%22 height=%2258%22 rx=%225%22 fill=%22%23C9601A%22/%3E%3Ccircle cx=%22137%22 cy=%22168%22 r=%223.5%22 fill=%22%23FFF8E1%22/%3E%3Crect x=%2240%22 y=%22196%22 width=%22176%22 height=%228%22 rx=%224%22 fill=%22%23E9D3A8%22/%3E%3Cg transform=%22translate(62,186) rotate(-15)%22%3E%3Cellipse cx=%220%22 cy=%220%22 rx=%226.25%22 ry=%2210.0%22 fill=%22%232A8B8D%22/%3E%3Ccircle cx=%22-3.75%22 cy=%22-13.75%22 r=%222.25%22 fill=%22%232A8B8D%22/%3E%3Ccircle cx=%220%22 cy=%22-15.0%22 r=%222.25%22 fill=%22%232A8B8D%22/%3E%3Ccircle cx=%223.75%22 cy=%22-13.75%22 r=%222.25%22 fill=%22%232A8B8D%22/%3E%3C/g%3E%3Cg transform=%22translate(78,166) rotate(15)%22%3E%3Cellipse cx=%220%22 cy=%220%22 rx=%226.25%22 ry=%2210.0%22 fill=%22%232A8B8D%22/%3E%3Ccircle cx=%22-3.75%22 cy=%22-13.75%22 r=%222.25%22 fill=%22%232A8B8D%22/%3E%3Ccircle cx=%220%22 cy=%22-15.0%22 r=%222.25%22 fill=%22%232A8B8D%22/%3E%3Ccircle cx=%223.75%22 cy=%22-13.75%22 r=%222.25%22 fill=%22%232A8B8D%22/%3E%3C/g%3E%3Cg transform=%22translate(52,166) rotate(-15)%22%3E%3Cellipse cx=%220%22 cy=%220%22 rx=%224.25%22 ry=%226.8%22 fill=%22%23D9822B%22/%3E%3Ccircle cx=%22-2.55%22 cy=%22-9.35%22 r=%221.53%22 fill=%22%23D9822B%22/%3E%3Ccircle cx=%220%22 cy=%22-10.2%22 r=%221.53%22 fill=%22%23D9822B%22/%3E%3Ccircle cx=%222.55%22 cy=%22-9.35%22 r=%221.53%22 fill=%22%23D9822B%22/%3E%3C/g%3E%3Cg transform=%22translate(64,148) rotate(15)%22%3E%3Cellipse cx=%220%22 cy=%220%22 rx=%224.25%22 ry=%226.8%22 fill=%22%23D9822B%22/%3E%3Ccircle cx=%22-2.55%22 cy=%22-9.35%22 r=%221.53%22 fill=%22%23D9822B%22/%3E%3Ccircle cx=%220%22 cy=%22-10.2%22 r=%221.53%22 fill=%22%23D9822B%22/%3E%3Ccircle cx=%222.55%22 cy=%22-9.35%22 r=%221.53%22 fill=%22%23D9822B%22/%3E%3C/g%3E%3Cg transform=%22translate(196,186) rotate(15)%22%3E%3Cellipse cx=%220%22 cy=%220%22 rx=%226.25%22 ry=%2210.0%22 fill=%22%237563B0%22/%3E%3Ccircle cx=%22-3.75%22 cy=%22-13.75%22 r=%222.25%22 fill=%22%237563B0%22/%3E%3Ccircle cx=%220%22 cy=%22-15.0%22 r=%222.25%22 fill=%22%237563B0%22/%3E%3Ccircle cx=%223.75%22 cy=%22-13.75%22 r=%222.25%22 fill=%22%237563B0%22/%3E%3C/g%3E%3Cg transform=%22translate(180,166) rotate(-15)%22%3E%3Cellipse cx=%220%22 cy=%220%22 rx=%226.25%22 ry=%2210.0%22 fill=%22%237563B0%22/%3E%3Ccircle cx=%22-3.75%22 cy=%22-13.75%22 r=%222.25%22 fill=%22%237563B0%22/%3E%3Ccircle cx=%220%22 cy=%22-15.0%22 r=%222.25%22 fill=%22%237563B0%22/%3E%3Ccircle cx=%223.75%22 cy=%22-13.75%22 r=%222.25%22 fill=%22%237563B0%22/%3E%3C/g%3E%3C/svg%3E",SMR_E2="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22%3E%3Ccircle cx=%22128%22 cy=%22128%22 r=%22118%22 fill=%22%23FFFFFF%22 stroke=%22%232A8B8D%22 stroke-width=%2216%22/%3E%3Ccircle cx=%22128%22 cy=%22128%22 r=%22104%22 fill=%22%23EAF7F7%22/%3E%3Cpath d=%22M174 54 L179 70 L195 75 L179 80 L174 96 L169 80 L153 75 L169 70 Z%22 fill=%22%23F4BE1A%22/%3E%3Cpath d=%22M200 92 L202 98 L208 100 L202 102 L200 108 L198 102 L192 100 L198 98 Z%22 fill=%22%23F4BE1A%22/%3E%3Crect x=%2244%22 y=%2296%22 width=%22168%22 height=%2286%22 rx=%2216%22 fill=%22%232A8B8D%22/%3E%3Crect x=%2244%22 y=%2296%22 width=%22168%22 height=%2216%22 rx=%228%22 fill=%22%231E6E70%22/%3E%3Crect x=%2258%22 y=%22120%22 width=%2240%22 height=%2234%22 rx=%226%22 fill=%22%23FFFFFF%22/%3E%3Ccircle cx=%2278%22 cy=%22136%22 r=%229%22 fill=%22%23D9822B%22/%3E%3Crect x=%2268%22 y=%22145%22 width=%2220%22 height=%229%22 rx=%224%22 fill=%22%23D9822B%22/%3E%3Crect x=%22106%22 y=%22120%22 width=%2240%22 height=%2234%22 rx=%226%22 fill=%22%23FFFFFF%22/%3E%3Ccircle cx=%22126%22 cy=%22136%22 r=%229%22 fill=%22%237563B0%22/%3E%3Crect x=%22116%22 y=%22145%22 width=%2220%22 height=%229%22 rx=%224%22 fill=%22%237563B0%22/%3E%3Crect x=%22154%22 y=%22120%22 width=%2240%22 height=%2234%22 rx=%226%22 fill=%22%23F4BE1A%22/%3E%3Cpath d=%22M174 150 C158 140 162 124 174 132 C186 124 190 140 174 150Z%22 fill=%22%23C9536A%22/%3E%3Crect x=%2242%22 y=%22196%22 width=%22172%22 height=%227%22 rx=%223.5%22 fill=%22%230B2545%22/%3E%3Crect x=%2254%22 y=%22203%22 width=%228%22 height=%2212%22 rx=%222%22 fill=%22%230B2545%22/%3E%3Crect x=%2278%22 y=%22203%22 width=%228%22 height=%2212%22 rx=%222%22 fill=%22%230B2545%22/%3E%3Crect x=%22102%22 y=%22203%22 width=%228%22 height=%2212%22 rx=%222%22 fill=%22%230B2545%22/%3E%3Crect x=%22126%22 y=%22203%22 width=%228%22 height=%2212%22 rx=%222%22 fill=%22%230B2545%22/%3E%3Crect x=%22150%22 y=%22203%22 width=%228%22 height=%2212%22 rx=%222%22 fill=%22%230B2545%22/%3E%3Crect x=%22174%22 y=%22203%22 width=%228%22 height=%2212%22 rx=%222%22 fill=%22%230B2545%22/%3E%3Crect x=%22198%22 y=%22203%22 width=%228%22 height=%2212%22 rx=%222%22 fill=%22%230B2545%22/%3E%3Ccircle cx=%2280%22 cy=%22186%22 r=%2213%22 fill=%22%230B2545%22/%3E%3Ccircle cx=%2280%22 cy=%22186%22 r=%225%22 fill=%22%23EAF7F7%22/%3E%3Ccircle cx=%22176%22 cy=%22186%22 r=%2213%22 fill=%22%230B2545%22/%3E%3Ccircle cx=%22176%22 cy=%22186%22 r=%225%22 fill=%22%23EAF7F7%22/%3E%3C/svg%3E",SMR_T1="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 14%22%3E%3Crect width=%2264%22 height=%2214%22 fill=%22%23FFF8E1%22/%3E%3Cg transform=%22translate(10,8) rotate(90)%22%3E%3Cellipse rx=%223%22 ry=%225%22 fill=%22%232A8B8D%22/%3E%3C/g%3E%3Cg transform=%22translate(22,6) rotate(90)%22%3E%3Cellipse rx=%222.3%22 ry=%223.8%22 fill=%22%23D9822B%22/%3E%3C/g%3E%3Cg transform=%22translate(42,8) rotate(90)%22%3E%3Cellipse rx=%223%22 ry=%225%22 fill=%22%237563B0%22/%3E%3C/g%3E%3Cg transform=%22translate(54,6) rotate(90)%22%3E%3Cellipse rx=%222.3%22 ry=%223.8%22 fill=%22%23D9822B%22/%3E%3C/g%3E%3C/svg%3E",SMR_T2="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 14%22%3E%3Crect width=%2224%22 height=%2214%22 fill=%22%23EAF7F7%22/%3E%3Crect y=%223%22 width=%2224%22 height=%222%22 fill=%22%230B2545%22/%3E%3Crect y=%229%22 width=%2224%22 height=%222%22 fill=%22%230B2545%22/%3E%3Crect x=%229%22 y=%221%22 width=%225%22 height=%2212%22 rx=%221%22 fill=%22%232A8B8D%22/%3E%3C/svg%3E";
-var RUTA1={"b1-guia-jornadas-puertas-abiertas":1,"b1-proto-transicion-2a3":1,"b1-cuest-doc-traspaso-2a3":1,"b1-guia-doc-adaptacion-3anos":1,"b1-guia-doc-adaptacion-septiembre":1,"b1-guia-fam-adaptacion-junio":1,"b1-guia-fam-adaptacion-septiembre":1,"b1-prog-fam-retirada-panal":1,"b1-entrev-fam-3anos":1,"b1-entrev-fam-acneae-3anos":1};
+var RUTA1={"b1-guia-doc-adaptacion-septiembre":1,"b1-guia-jornadas-puertas-abiertas":1,"b1-proto-transicion-2a3":1,"b1-cuest-doc-traspaso-2a3":1,"b1-guia-doc-adaptacion-3anos":1,"b1-guia-doc-adaptacion-septiembre":1,"b1-guia-fam-adaptacion-junio":1,"b1-guia-fam-adaptacion-septiembre":1,"b1-prog-fam-retirada-panal":1,"b1-entrev-fam-3anos":1,"b1-entrev-fam-acneae-3anos":1};
 var RUTA2={"b1-proto-incorporacion-curso":1};
 var RNOM={1:"Ruta 1 · Primeros pasos · Empezar el cole: Infantil 3 años",2:"Ruta 2 · ¡Súbete al tren! · Llegar con el curso empezado"};
+
+/* Ruta 1: el camino de las guías es siempre el sendero de arena con pasitos de colores (también donde había carretera) */
+var R1X={"b1-guia-doc-adaptacion-septiembre":1};
+function pasitos(){
+ if(!RUTA1[SELF]&&!R1X[SELF])return;document.documentElement.classList.add("smr-r1");
+ var NS="http://www.w3.org/2000/svg",COL=["#2A8B8D","#D9822B","#7563B0"];
+ [].forEach.call(document.querySelectorAll("svg.road"),function(svg){
+  var a=svg.querySelector("path.a");if(!a)return;var r=svg.getBoundingClientRect();if(!r.width||!r.height)return;
+  svg.classList.add("smr-sendero");
+  var vb=svg.viewBox.baseVal,sx=r.width/vb.width,sy=r.height/vb.height;
+  var key=Math.round(r.width)+"x"+Math.round(r.height);if(svg.getAttribute("data-smr-k")===key)return;svg.setAttribute("data-smr-k",key);
+  var old=svg.querySelector("g.smr-pies");if(old)old.remove();
+  var g=document.createElementNS(NS,"g");g.setAttribute("class","smr-pies");g.setAttribute("aria-hidden","true");
+  var L=a.getTotalLength(),wpx=parseFloat(getComputedStyle(a).strokeWidth)*Math.min(sx,sy),fs=Math.max(.55,Math.min(1.1,wpx/40));
+  var stepPx=24*fs,acc=0,prev=a.getPointAtLength(0),n=0;
+  for(var l=2;l<L;l+=2){var p=a.getPointAtLength(l);acc+=Math.hypot((p.x-prev.x)*sx,(p.y-prev.y)*sy);prev=p;if(acc<stepPx)continue;acc=0;
+   var q=a.getPointAtLength(Math.min(L,l+1)),dx=(q.x-p.x)*sx,dy=(q.y-p.y)*sy,ang=Math.atan2(dy,dx)*180/Math.PI,side=(n%2?1:-1)*5*fs;
+   var nx=-dy/Math.hypot(dx,dy)*side,ny=dx/Math.hypot(dx,dy)*side;
+   var f=document.createElementNS(NS,"g");f.setAttribute("fill",COL[Math.floor(n/2)%3]);
+   f.setAttribute("transform","translate("+(p.x+nx/sx).toFixed(1)+" "+(p.y+ny/sy).toFixed(1)+") scale("+(1/sx).toFixed(4)+" "+(1/sy).toFixed(4)+") rotate("+(ang+90).toFixed(1)+") scale("+(0.62*fs).toFixed(3)+")");
+   f.innerHTML='<ellipse cx="0" cy="-2" rx="5.6" ry="7"/><ellipse cx=".6" cy="9" rx="4.2" ry="4.6"/><circle cx="-4.6" cy="-11.5" r="1.9"/><circle cx="-1.6" cy="-13.2" r="2"/><circle cx="1.6" cy="-13" r="1.9"/><circle cx="4.4" cy="-11.2" r="1.7"/>';
+   g.appendChild(f);n++}
+  a.parentNode.insertBefore(g,a.nextSibling);
+ });
+}
+var pt0=null;function pasReq(){clearTimeout(pt0);pt0=setTimeout(pasitos,120)}
+window.addEventListener("resize",pasReq);window.addEventListener("load",pasReq);window.addEventListener("hashchange",pasReq);document.addEventListener("click",function(){setTimeout(pasitos,300)});
 function rutaSena(){
  var n=RUTA1[SELF]?1:RUTA2[SELF]?2:0;
  if(n){var wm=document.querySelector("[data-smc-wm]");
@@ -759,92 +872,11 @@ function rutaSena(){
 }
 /* ---------- arranque ---------- */
 var t=null;
-function run(){scan(document);floor(document.body);placeForms();wordmark();logoSize();rutaSena()}
+function run(){scan(document);floor(document.body);placeForms();wordmark();logoSize();rutaSena();pasReq()}
 function start(){run();aviso();b6req();
  try{new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,120)}).observe(document.body,{childList:true,subtree:true})}catch(e){}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 window.addEventListener("load",function(){setTimeout(run,300)});
-})();
-</script>
-<style id="lx-rutas">
-/* Línea de estaciones (10-12-2026): cada parada es un círculo con su nombre debajo, unidos por el camino (Ruta 1, huellas) o la vía (Ruta 2, con un tren que avanza). Sustituye a la vista del camino + fila de recuadros, que siguen en el documento ocultos */
-#s-r1 .pw,#s-r2 .pw{display:none!important}
-.bxs.lx{--cz:clamp(64px,12.5vh,108px);--top:62px;position:relative;flex:1;min-height:0;align-content:center;overflow:hidden;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding-top:var(--top);border-radius:22px;padding-bottom:14px}
-.bxs.lx-r1{background:linear-gradient(180deg,#FFF6D6,#FFFBEF)}
-.bxs.lx-r2{background:linear-gradient(180deg,#E3F3F3,#F2FAFA);--top:44px}
-.bxs.lx::before{content:"";position:absolute;left:0;right:0;top:calc(var(--lxy,var(--top)) + var(--cz)/2 - 13px);height:26px;z-index:0;pointer-events:none}
-.bxs.lx-r1::before{background:#F1E3CF url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 14%22%3E%3Crect width=%2264%22 height=%2214%22 fill=%22%23FFF8E1%22/%3E%3Cg transform=%22translate(10,8) rotate(90)%22%3E%3Cellipse rx=%223%22 ry=%225%22 fill=%22%232A8B8D%22/%3E%3C/g%3E%3Cg transform=%22translate(22,6) rotate(90)%22%3E%3Cellipse rx=%222.3%22 ry=%223.8%22 fill=%22%23D9822B%22/%3E%3C/g%3E%3Cg transform=%22translate(42,8) rotate(90)%22%3E%3Cellipse rx=%223%22 ry=%225%22 fill=%22%237563B0%22/%3E%3C/g%3E%3Cg transform=%22translate(54,6) rotate(90)%22%3E%3Cellipse rx=%222.3%22 ry=%223.8%22 fill=%22%23D9822B%22/%3E%3C/g%3E%3C/svg%3E") repeat-x center/auto 16px;border-radius:13px}
-.bxs.lx-r2::before{height:22px;top:calc(var(--lxy,var(--top)) + var(--cz)/2 - 11px);background:linear-gradient(#0B2545,#0B2545) top/100% 4px no-repeat,linear-gradient(#0B2545,#0B2545) bottom/100% 4px no-repeat,repeating-linear-gradient(90deg,#8A5A2B 0 8px,transparent 8px 20px) center/100% 22px no-repeat;box-shadow:0 0 0 6px #C9E2DD;background-color:#C9E2DD}
-.bxs.lx .bx{all:unset;cursor:pointer;box-sizing:border-box;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;--k2:color-mix(in srgb,var(--k) 14%,var(--card,#fff))}
-.bxs.lx .bx .lx-c{position:relative;width:var(--cz);height:var(--cz);flex:none;border-radius:50%;background:var(--card,#fff);border:5px solid var(--k);color:var(--k);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.14);transition:transform .2s,background .2s}
-.bxs.lx .bx .lx-c svg{width:44%;height:44%}
-.bxs.lx .bx .lx-n{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font:900 .85rem var(--f-display);border:2px solid #fff;line-height:1}
-.bxs.lx .bx .lx-s{position:relative;align-self:stretch;flex:1;display:flex;flex-direction:column;gap:3px;background:var(--card,#fff);border:3px solid var(--k);border-radius:16px;padding:10px 12px;text-align:center;box-shadow:0 3px 10px rgba(11,37,69,.07)}
-.bxs.lx .bx .lx-s::before{content:"";position:absolute;left:50%;top:-13px;width:4px;height:10px;margin-left:-2px;background:var(--k);border-radius:2px}
-.bxs.lx .bx .lx-s small{font:900 .74rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--k)}
-.bxs.lx .bx .lx-s b{font:900 clamp(.95rem,2.1vh,1.12rem)/1.18 var(--f-display);color:var(--navy)}
-.bxs.lx .bx .lx-s span{font-size:clamp(.78rem,1.7vh,.9rem);line-height:1.32;color:var(--muted);font-weight:600}
-.bxs.lx .bx:hover .lx-c,.bxs.lx .bx:focus-visible .lx-c{transform:scale(1.06)}
-.bxs.lx .bx:focus-visible .lx-s{outline:3px solid var(--navy);outline-offset:2px}
-.bxs.lx .bx.on .lx-c{background:var(--k);color:#fff;box-shadow:0 0 0 7px color-mix(in srgb,var(--k) 25%,transparent),0 6px 16px rgba(0,0,0,.2)}
-.bxs.lx .bx.on .lx-s{background:var(--k2);border-width:4px}
-.lx-m{position:absolute;z-index:3;pointer-events:none;transition:left .7s cubic-bezier(.4,.1,.2,1),top .4s;display:block}
-.lx-m svg{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.22))}
-.lx-m em{position:absolute;top:-4px;left:100%;margin-left:4px;white-space:nowrap;font:900 .72rem var(--f-display);font-style:normal;letter-spacing:.04em;background:var(--navy,#0B2545);color:#fff;border-radius:999px;padding:2px 9px}
-.lx-r2 .lx-m{width:clamp(110px,10.5vw,156px)}
-.lx-r2 .lx-m em{top:-20px;left:auto;right:0;margin:0}
-.lx-r1 .lx-m{width:clamp(40px,3.6vw,54px)}
-@media (prefers-reduced-motion:reduce){.lx-m{transition:none}}
-@media (max-width:900px){
- .bxs.lx{--cz:58px;--top:0px;grid-template-columns:1fr;gap:12px;padding:12px 10px 12px 18px}
- .bxs.lx::before{left:calc(18px + var(--cz)/2 - 13px);right:auto;width:26px;height:auto;top:12px;bottom:12px}
- .bxs.lx-r1::before{background:#F1E3CF url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 14%22%3E%3Crect width=%2264%22 height=%2214%22 fill=%22%23FFF8E1%22/%3E%3Cg transform=%22translate(10,8) rotate(90)%22%3E%3Cellipse rx=%223%22 ry=%225%22 fill=%22%232A8B8D%22/%3E%3C/g%3E%3Cg transform=%22translate(22,6) rotate(90)%22%3E%3Cellipse rx=%222.3%22 ry=%223.8%22 fill=%22%23D9822B%22/%3E%3C/g%3E%3Cg transform=%22translate(42,8) rotate(90)%22%3E%3Cellipse rx=%223%22 ry=%225%22 fill=%22%237563B0%22/%3E%3C/g%3E%3Cg transform=%22translate(54,6) rotate(90)%22%3E%3Cellipse rx=%222.3%22 ry=%223.8%22 fill=%22%23D9822B%22/%3E%3C/g%3E%3C/svg%3E") repeat-y center/16px auto}
- .bxs.lx-r2::before{left:calc(18px + var(--cz)/2 - 11px);width:22px;top:12px;bottom:12px;background:linear-gradient(#0B2545,#0B2545) left/4px 100% no-repeat,linear-gradient(#0B2545,#0B2545) right/4px 100% no-repeat,repeating-linear-gradient(180deg,#8A5A2B 0 8px,transparent 8px 20px) center/22px 100% no-repeat;background-color:#C9E2DD}
- .bxs.lx .bx{flex-direction:row;align-items:center;gap:12px}
- .bxs.lx .bx .lx-s{text-align:left}
- .bxs.lx .bx .lx-s::before{left:-13px;top:50%;width:10px;height:4px;margin:-2px 0 0}
- .lx-r2 .lx-m{width:74px}.lx-r1 .lx-m{width:30px}
- .lx-m em{display:none}
-}
-@media print{.lx-m{display:none}}
-</style>
-<script id="lx-rutas-js">
-(function(){
-  var TRAIN='<svg viewBox="0 0 120 62" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="88" y="10" width="28" height="36" rx="6" fill="#0B2545"/><rect x="93" y="15" width="17" height="13" rx="3" fill="#BFE6E6"/><rect x="100" y="0" width="10" height="13" rx="3" fill="#0B2545"/><circle cx="105" cy="-2" r="0" fill="#fff"/><rect x="2" y="8" width="88" height="40" rx="9" fill="#2A8B8D"/><rect x="2" y="8" width="88" height="8" rx="4" fill="#1D6466"/><rect x="9" y="20" width="17" height="16" rx="3" fill="#fff"/><circle cx="17.5" cy="26.5" r="4.6" fill="#D9822B"/><path d="M11.5 36a6 6 0 0 1 12 0z" fill="#D9822B"/><rect x="30" y="20" width="17" height="16" rx="3" fill="#fff"/><circle cx="38.5" cy="26.5" r="4.6" fill="#7563B0"/><path d="M32.5 36a6 6 0 0 1 12 0z" fill="#7563B0"/><rect x="51" y="20" width="17" height="16" rx="3" fill="#fff"/><circle cx="59.5" cy="26.5" r="4.6" fill="#2E9E5B"/><path d="M53.5 36a6 6 0 0 1 12 0z" fill="#2E9E5B"/><rect x="72" y="20" width="14" height="16" rx="3" fill="#F4BE1A"/><path d="M79 32.5c-3.4-2.3-5.2-4-5.2-6 0-1.3 1-2.3 2.3-2.3 1.2 0 2.1.6 2.9 1.6.8-1 1.7-1.6 2.9-1.6 1.3 0 2.3 1 2.3 2.3 0 2-1.8 3.7-5.2 6z" fill="#C9536A"/><rect x="0" y="46" width="118" height="5" rx="2" fill="#0B2545"/><circle cx="18" cy="53" r="8" fill="#0B2545"/><circle cx="18" cy="53" r="3" fill="#BFE6E6"/><circle cx="46" cy="53" r="8" fill="#0B2545"/><circle cx="46" cy="53" r="3" fill="#BFE6E6"/><circle cx="74" cy="53" r="8" fill="#0B2545"/><circle cx="74" cy="53" r="3" fill="#BFE6E6"/><circle cx="102" cy="53" r="8" fill="#0B2545"/><circle cx="102" cy="53" r="3" fill="#BFE6E6"/></svg>';
-  function build(r){
-    var sec=document.getElementById('s-'+r);if(!sec)return;var bxs=sec.querySelector('.bxs');if(!bxs||bxs.classList.contains('lx'))return;
-    var sts=sec.querySelectorAll('.st');
-    bxs.classList.add('lx','lx-'+r);
-    [].forEach.call(bxs.querySelectorAll('.bx'),function(bx,k){
-      var c=document.createElement('span');c.className='lx-c';c.setAttribute('aria-hidden','true');
-      var sc=sts[k]&&sts[k].querySelector('.st-c');c.innerHTML=(sc?sc.innerHTML:'')+'<span class="lx-n">'+(k+1)+'</span>';
-      var s=document.createElement('span');s.className='lx-s';
-      while(bx.firstChild)s.appendChild(bx.firstChild);
-      bx.appendChild(c);bx.appendChild(s);
-    });
-    var m=document.createElement('span');m.className='lx-m';m.setAttribute('aria-hidden','true');
-    if(r==='r2')m.innerHTML=TRAIN+'<em>Estás aquí</em>';
-    else{var pin=sec.querySelector('.pin svg');m.innerHTML=(pin?pin.outerHTML:'')+'<em>Estás aquí</em>'}
-    bxs.appendChild(m);
-    if(window.MutationObserver)new MutationObserver(function(){place(r)}).observe(bxs,{subtree:true,attributes:true,attributeFilter:['class']});
-    place(r);
-  }
-  function place(r){
-    var sec=document.getElementById('s-'+r),bxs=sec&&sec.querySelector('.bxs.lx');if(!bxs||sec.hidden)return;
-    var m=bxs.querySelector('.lx-m'),on=bxs.querySelector('.bx.on')||bxs.querySelector('.bx');if(!m||!on)return;
-    var B=bxs.getBoundingClientRect(),C=on.querySelector('.lx-c').getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
-    var mob=matchMedia('(max-width:900px)').matches,x,y;
-    if(mob){var S=on.querySelector('.lx-s').getBoundingClientRect();x=S.right-B.left-w-6;y=S.top-B.top-h*0.55}
-    else if(r==='r2'){x=C.left-B.left-w-10;if(x<0)x=C.right-B.left+10;y=C.top-B.top+C.height/2-h*0.86}
-    else{x=C.left-B.left+C.width/2-w/2;y=C.top-B.top-h+4}
-    m.style.left=Math.round(x)+'px';m.style.top=Math.round(y)+'px';
-    if(!mob)bxs.style.setProperty('--lxy',Math.round(C.top-B.top)+'px');else bxs.style.removeProperty('--lxy');
-  }
-  function all(){build('r1');build('r2');place('r1');place('r2')}
-  var tm;function later(){clearTimeout(tm);tm=setTimeout(function(){place('r1');place('r2')},80)}
-  function init(){all();addEventListener('resize',later);addEventListener('hashchange',later);
-    var obs=window.MutationObserver&&new MutationObserver(later);['s-r1','s-r2'].forEach(function(id){var s=document.getElementById(id);if(s&&obs)obs.observe(s,{attributes:true,attributeFilter:['hidden']})});setTimeout(all,500)}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 </body>
