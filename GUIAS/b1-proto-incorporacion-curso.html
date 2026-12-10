@@ -2453,4 +2453,54 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 window.addEventListener("load",function(){setTimeout(run,300)});
 })();
 </script>
+<style id="fit-inicio-inc">
+/* Inicio del protocolo en una sola pantalla (10-12-2026): si no cabe, se compactan el aviso de datos y la barra de herramienta y las tarjetas ceden alto (el icono grande es lo primero que se recoge). La letra no baja. */
+@media screen and (min-width:901px){
+ html.smfit1 .smc-datos{margin:0 auto 6px!important;padding:6px 12px!important;gap:6px 12px!important}
+ html.smfit1 .smc-datos p{font-size:.875rem!important;line-height:1.35!important}
+ html.smfit1 .smc-datos button{min-height:36px!important;padding:6px 14px!important;font-size:.875rem!important}
+ html.smfit1 .toolbar{margin-top:8px!important;padding:6px 14px!important;gap:10px!important}
+ html.smfit1 .toolbar .tb-i{display:none!important}
+ html.smfit1 .toolbar .btn{min-height:36px!important;padding-top:6px!important;padding-bottom:6px!important}
+ html.smfit2 #inicio .lc-grid{flex:0 0 var(--fh-g)!important;height:var(--fh-g)!important;min-height:0!important;max-height:var(--fh-g)!important}
+ html.smfit2 .lc-grid>*{min-height:0!important;max-height:100%}
+ html.smfit2 .lc-art .lc-ill{min-height:0!important;overflow:hidden}
+ html.smfit3 .lc-card .lc-ic{display:none!important}
+ html.smfit3 .lc-card{justify-content:space-between}
+ html.smfit4 #inicio{position:relative}
+ html.smfit4 #inicio .toolbar>div>span{display:none!important}
+ html.smfit4 #inicio .toolbar{position:absolute!important;top:-6px;right:0;margin:0!important;padding:0 0 0 8px!important;background:transparent!important;border:0!important;display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px!important;z-index:2}
+ html.smfit4 #inicio .toolbar>div{min-width:0!important;flex:none!important}
+ html.smfit4 #inicio .toolbar b{font-size:.95rem!important;white-space:nowrap}
+ html.smfit4 #inicio .toolbar .btn{min-height:32px!important;padding:4px 14px!important;white-space:nowrap}
+ html.smfit4 #inicio .lc-row{padding-right:var(--fh-tb,0px)}
+ html.smfit4 #inicio .lc-ch{padding:6px 12px!important}
+ html.smfit4 #inicio .lc-go{margin:6px 12px 7px!important;padding:5px 10px!important}
+ html.smfit4 #inicio .lc-art{display:none!important}
+ html.smfit4 #inicio .lc-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+</style>
+<script id="fit-inicio-inc-js">
+(function(){
+ var R=document.documentElement;
+ function fit(){
+  R.classList.remove('smfit1','smfit2','smfit3','smfit4');R.style.removeProperty('--fh-g');R.style.removeProperty('--fh-tb');
+  if(innerWidth<=900)return;
+  var ini=document.getElementById('inicio'),m=document.querySelector('main');if(!ini||!m||!ini.offsetParent)return;
+  var g=ini.querySelector('.lc-grid'),tb=ini.querySelector('.toolbar');if(!g)return;
+  var last=tb||g;
+  function over(){var M=m.getBoundingClientRect(),L=R.classList.contains('smfit4')?g:last;return L.getBoundingClientRect().bottom-M.top+m.scrollTop-m.clientHeight+6}
+  if(over()<=0)return;
+  R.classList.add('smfit1');var o=over();if(o<=0)return;
+  var gh=g.offsetHeight,target=Math.max(104,gh-o);
+  R.classList.add('smfit2');R.style.setProperty('--fh-g',target+'px');
+  if(target<150)R.classList.add('smfit3');
+  if(over()>1){R.classList.add('smfit4');if(tb)R.style.setProperty('--fh-tb',(tb.offsetWidth+12)+'px');var o2=over();var fg=Math.max(104,Math.min(gh,target-o2));R.style.setProperty('--fh-g',fg+'px');if(fg>=150)R.classList.remove('smfit3')}
+ }
+ var tm;function later(){clearTimeout(tm);tm=setTimeout(fit,90)}
+ addEventListener('resize',later);addEventListener('hashchange',later);addEventListener('load',function(){setTimeout(fit,300)});
+ document.addEventListener('click',function(){setTimeout(fit,250)});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fit);else fit();
+})();
+</script>
 </body></html>
