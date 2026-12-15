@@ -32,7 +32,7 @@
 :root{
   --bg:#F4F8F8; --surface:#FFFFFF; --surface2:#E8F2F2; --fg:#1C2A2E; --muted:#56666B; --line:#D2E2E3;
   --teal:#0E8C8F; --tealD:#0B696B; --tealL:#E1F1F1;
-  --nee:#B32E57; --neeL:#F8E3EA; --acn:#B94A00; --acnL:#FBEBDD; --green:#2E8A5F; --greenL:#E2F2EA; --sun:#E8A92E;
+  --nee:#B32E57; --neeL:#F8E3EA; --acn:#B94A00; --acnL:#FBEBDD; --green:#287A53; --greenL:#E2F2EA; --sun:#E8A92E;
   --shadow:0 1px 2px rgba(11,60,62,.06),0 4px 14px rgba(11,60,62,.07);
   --f-display:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif;
   --f-body:"Nunito Sans","Segoe UI",system-ui,-apple-system,sans-serif;
@@ -123,7 +123,7 @@ section.panel{display:grid;gap:28px}
 .step b{font-family:var(--f-display);font-weight:900;font-size:1.05rem}
 .step[aria-pressed="true"]{opacity:1;box-shadow:var(--shadow)}
 .step:hover{opacity:1}
-.step.s1{background:#0E8C8F;margin-right:0} .step.s2{background:#2E8A5F;margin-left:12%} .step.s3{background:#C0432F;margin-left:24%}
+.step.s1{background:#0E8C8F;margin-right:0} .step.s2{background:#287A53;margin-left:12%} .step.s3{background:#C0432F;margin-left:24%}
 .step-detail{padding:20px;display:grid;gap:12px;align-content:start}
 .kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 14px;font-size:.93rem}
 .kv dt{font-weight:700;color:var(--muted)} .kv dd{margin:0}
@@ -553,7 +553,7 @@ section.panel,.block{grid-template-columns:minmax(0,1fr)}
 .cmp-alert p{font-size:.98rem}
 .cmp-fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .cmp-fases button{border:0;border-radius:12px;padding:12px;text-align:left;color:#fff;display:grid;gap:2px;opacity:.62;font-family:var(--f-display);transition:opacity .15s,transform .15s}
-.cmp-fases button:nth-child(1){background:#6D4BB0}.cmp-fases button:nth-child(2){background:#2F6FB0}.cmp-fases button:nth-child(3){background:#0E8C8F}.cmp-fases button:nth-child(4){background:#2E8A5F}
+.cmp-fases button:nth-child(1){background:#6D4BB0}.cmp-fases button:nth-child(2){background:#2F6FB0}.cmp-fases button:nth-child(3){background:#0E8C8F}.cmp-fases button:nth-child(4){background:#287A53}
 .cmp-fases button small{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em}
 .cmp-fases button b{font-weight:900;font-size:1.02rem}
 .cmp-fases button[aria-pressed="true"],.cmp-fases button:hover{opacity:1}
@@ -572,7 +572,7 @@ section.panel,.block{grid-template-columns:minmax(0,1fr)}
 .cmp-pf{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
 .cmp-pf button{min-width:0}.cmp-pf button span{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 /* ===== v7: identidad SUMAMOS · Camino a la inclusión ===== */
-:root{--bg:#F0FAFA;--teal:#2A8B8D;--tealD:#296272;--tealL:#E3F6F6;--sm:#48C5C7;--navy:#0B2545}
+:root{--bg:#F0FAFA;--teal:#217B7D;--tealD:#296272;--tealL:#E3F6F6;--sm:#48C5C7;--navy:#0B2545}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--teal:#48C5C7;--sm:#48C5C7;--navy:#E4EFEF}}
 :root[data-theme="dark"]{--teal:#48C5C7;--sm:#48C5C7;--navy:#E4EFEF}
 header.sm-head{background:var(--surface);border-bottom:0}
@@ -789,9 +789,9 @@ footer{border-top:5px solid var(--sm)}
 .pf-ft .ft-lic a{color:#1D6466;font-weight:700}
 .pf-ft .ft-ar{display:none;direction:rtl}
 html[lang="ar"] .pf-ft .ft-ar{display:block}html[lang="ar"] .pf-ft .ft-es{display:none}
-.pf-ft .ft-bar{background:#2A8B8D;color:#fff;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;padding:8px 16px;font-size:.78rem;line-height:1.3}
+.pf-ft .ft-bar{background:#217B7D;color:#fff;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;padding:8px 16px;font-size:.78rem;line-height:1.3}
 @media print{.pf-ft,.pf-back{display:none!important}}
-.pf-back{display:inline-flex;align-items:center;gap:6px;margin-left:auto;border:2px solid #2A8B8D;background:#fff;color:#296272;border-radius:999px;padding:6px 14px;font:800 .88rem "Nunito",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.pf-back{display:inline-flex;align-items:center;gap:6px;margin-left:auto;border:2px solid #217B7D;background:#fff;color:#296272;border-radius:999px;padding:6px 14px;font:800 .88rem "Nunito",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
 .pf-back:hover{background:#E3F4F4}
 .pf-back.pf-fix{position:sticky;top:6px;z-index:50;margin:6px 12px}
 </style>
@@ -821,21 +821,21 @@ html[lang="ar"] .pf-ft .ft-ar{display:block}html[lang="ar"] .pf-ft .ft-es{displa
 .pg-s{font:900 clamp(1.3rem,3.4vh,1.9rem)/1 "Nunito",system-ui,sans-serif;color:#0B2545}
 .pg-eq{font:900 1.35rem/1 "Nunito",sans-serif;color:#F4BE1A}
 .pg-t5{display:flex;flex-direction:column;gap:2px;line-height:1.05;min-width:0}
-.pg-k{display:inline-flex;align-items:center;align-self:flex-start;color:#fff;border-radius:999px;padding:2px 12px;font:900 .78rem/1.3 "Nunito",sans-serif;letter-spacing:.08em;background:#2A8B8D}
+.pg-k{display:inline-flex;align-items:center;align-self:flex-start;color:#fff;border-radius:999px;padding:2px 12px;font:900 .78rem/1.3 "Nunito",sans-serif;letter-spacing:.08em;background:#217B7D}
 .pg-k.fam{background:#C2562E}
 .pg-t5 b{font:900 clamp(1.1rem,3vh,1.6rem)/1.05 "Nunito",sans-serif;color:var(--pgD,#7A5800);display:flex;align-items:center;gap:6px}
 .pg-t5 b svg{height:1.2em;width:auto}
 .pg-t5 small{font:800 .86rem/1.2 "Nunito",sans-serif;color:#1E6466;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
 .pg-hand{font:700 clamp(1.05rem,2.5vh,1.4rem) "Caveat",cursive;color:var(--pgD,#7A5800);transform:rotate(-1.5deg)}
 .pg-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pg-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:2px solid #2A8B8D;background:#fff;color:#296272;border-radius:999px;padding:5px 13px;font:800 .84rem "Nunito",sans-serif;white-space:nowrap}
+.pg-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:2px solid #217B7D;background:#fff;color:#296272;border-radius:999px;padding:5px 13px;font:800 .84rem "Nunito",sans-serif;white-space:nowrap}
 .pg-btn:hover,.pg-btn:focus-visible{background:#E3F4F4}
 .pg-acts #sr-fab{position:static!important;inset:auto!important;box-shadow:none!important;margin:0!important;padding:6px 14px!important;font-size:.84rem!important}
 /* ventana para los apartados */
 .pg-ov{position:fixed;inset:0;background:rgba(11,37,69,.45);display:flex;align-items:center;justify-content:center;padding:2vh 2vw;z-index:2147483000}
 .pg-ov[hidden]{display:none}
 .pg-win{background:#F4F8F8;border-radius:22px;width:min(1240px,100%);height:96vh;height:96dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.pg-wh{flex:none;display:flex;gap:12px;align-items:center;background:var(--k,#2A8B8D);color:#fff;padding:9px 16px}
+.pg-wh{flex:none;display:flex;gap:12px;align-items:center;background:var(--k,#217B7D);color:#fff;padding:9px 16px}
 .pg-wh .tx{flex:1;min-width:0}.pg-wh small{display:block;font:800 .74rem "Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .pg-wh h3{margin:0;font:900 clamp(1rem,2.6vh,1.3rem)/1.15 "Nunito",sans-serif;color:#fff}
 .pg-x{all:unset;cursor:pointer;background:#fff;color:#1D6466;border-radius:999px;padding:6px 14px;font:900 .84rem "Nunito",sans-serif}
@@ -843,7 +843,7 @@ html[lang="ar"] .pf-ft .ft-ar{display:block}html[lang="ar"] .pf-ft .ft-es{displa
 .pg-wb>.pg-in>.sec-h{pointer-events:none}
 .pg-wb>.pg-in>.sec-h .sec-ar{display:none}
 .pg-wf{flex:none;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:8px 16px;border-top:1px solid #D6E6E6;background:#fff}
-.pg-nb{all:unset;cursor:pointer;border:2px solid #2A8B8D;color:#1D6466;border-radius:999px;padding:5px 13px;font:800 .84rem "Nunito",sans-serif;background:#fff;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-nb{all:unset;cursor:pointer;border:2px solid #217B7D;color:#1D6466;border-radius:999px;padding:5px 13px;font:800 .84rem "Nunito",sans-serif;background:#fff;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pg-nb[disabled]{opacity:.35;cursor:default}
 body.pg-mopen{overflow:hidden!important}
 @media (max-width:900px){.pg-hand{display:none}.pg-t5 small{white-space:normal;max-width:none}.pg-hd-in{padding:4px 12px}.pg-ov{padding:0}.pg-win{border-radius:0;height:100dvh}}
@@ -899,18 +899,18 @@ body.pg-mopen{overflow:hidden!important}
 /* ===== ventanas B2 y B6 ===== */
 .pgw-bg{position:fixed;inset:0;background:rgba(11,37,69,.45);z-index:2147482000}
 .pgw-bg[hidden]{display:none}
-.pgw-bar{position:fixed;top:2vh;left:3vw;right:3vw;height:54px;box-sizing:border-box;display:flex;gap:12px;align-items:center;background:var(--k,#2A8B8D);color:#fff;border-radius:20px 20px 0 0;padding:8px 16px;z-index:2147482002}
+.pgw-bar{position:fixed;top:2vh;left:3vw;right:3vw;height:54px;box-sizing:border-box;display:flex;gap:12px;align-items:center;background:var(--k,#217B7D);color:#fff;border-radius:20px 20px 0 0;padding:8px 16px;z-index:2147482002}
 .pgw-bar .tx{flex:1;min-width:0}.pgw-bar small{display:block;font:800 .74rem "Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .pgw-bar b{display:block;font:900 1.15rem/1.15 "Nunito",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pgw-x{all:unset;cursor:pointer;background:#fff;color:#1D6466;border-radius:999px;padding:6px 14px;font:900 .84rem "Nunito",sans-serif}
 .pgw-foot{position:fixed;bottom:2vh;left:3vw;right:3vw;height:50px;box-sizing:border-box;display:flex;gap:8px;justify-content:space-between;align-items:center;background:#fff;border-radius:0 0 20px 20px;border-top:1px solid #D6E6E6;padding:8px 16px;z-index:2147482002}
-.pgw-nb{all:unset;cursor:pointer;border:2px solid #2A8B8D;color:#1D6466;border-radius:999px;padding:5px 13px;font:800 .84rem "Nunito",sans-serif;background:#fff;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgw-nb{all:unset;cursor:pointer;border:2px solid #217B7D;color:#1D6466;border-radius:999px;padding:5px 13px;font:800 .84rem "Nunito",sans-serif;background:#fff;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pgw-nb[hidden]{visibility:hidden;display:inline-block}
 .pgw-on{position:fixed!important;top:calc(2vh + 54px)!important;bottom:calc(2vh + 50px)!important;left:3vw!important;right:3vw!important;width:auto!important;height:auto!important;max-height:none!important;margin:0!important;overflow:auto!important;overscroll-behavior:contain;background:#F4F8F8!important;z-index:2147482001!important;padding:14px 18px!important;box-sizing:border-box;display:block!important;border-radius:0!important;transform:none!important}
 .pgw-on>.snav{display:none!important}
 body.pgw-open{overflow:hidden!important}
 .pgw-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
-.pgw-chip{all:unset;cursor:pointer;border:2px solid #2A8B8D;color:#1D6466;background:#fff;border-radius:999px;padding:6px 14px;font:800 .86rem "Nunito",sans-serif}
+.pgw-chip{all:unset;cursor:pointer;border:2px solid #217B7D;color:#1D6466;background:#fff;border-radius:999px;padding:6px 14px;font:800 .86rem "Nunito",sans-serif}
 .pgw-chip:hover{background:#E3F4F4}
 .pgw-pres{margin:0 0 10px}
 @media (min-width:901px){
@@ -935,7 +935,7 @@ body.pgw-open{overflow:hidden!important}
  /* B2: pestañas como paneles grandes */
  body.pgw-b2 #view>section.card .pgw-b2c:not(.pgw-on),body.pgw-b2 #view>.pgw-b2k:not(.pgw-on){display:none!important}
  body.pgw-b2 #view>section.card .tabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
- body.pgw-b2 #view>section.card .tabs a.tab{min-height:110px;display:flex!important;align-items:flex-end;padding:14px 16px!important;border-radius:16px!important;font-size:1.05rem!important;border:3px solid var(--k,#D9822B)!important;background:#fff!important;color:var(--kd,#9A5410)!important}
+ body.pgw-b2 #view>section.card .tabs a.tab{min-height:110px;display:flex!important;align-items:flex-end;padding:14px 16px!important;border-radius:16px!important;font-size:1.05rem!important;border:3px solid var(--k,#B5601A)!important;background:#fff!important;color:var(--kd,#9A5410)!important}
  body.pgw-b2 #view>section.card .tabs a.tab[aria-selected="true"]{background:#fff!important;color:var(--kd,#9A5410)!important}
  body.pgw-b2 #view>section.card .tabs a.tab::after{content:"Abrir ›";margin-left:auto;font-size:.8rem}
 }
@@ -1038,7 +1038,7 @@ body.pgw-open{overflow:hidden!important}
  .pgw-piece:not(.pgw-on){display:none!important}
  body.pgw-b2 #view>section.card .pgw-b2c:not(.pgw-on),body.pgw-b2 #view>.pgw-b2k:not(.pgw-on){display:none!important}
  body.pgw-b2 #view>section.card .tabs{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
- body.pgw-b2 #view>section.card .tabs a.tab{min-height:70px;display:flex!important;align-items:flex-end;padding:10px!important;border-radius:14px!important;border:3px solid var(--k,#D9822B)!important;background:#fff!important;color:var(--kd,#9A5410)!important;white-space:normal!important}
+ body.pgw-b2 #view>section.card .tabs a.tab{min-height:70px;display:flex!important;align-items:flex-end;padding:10px!important;border-radius:14px!important;border:3px solid var(--k,#B5601A)!important;background:#fff!important;color:var(--kd,#9A5410)!important;white-space:normal!important}
  .pgw-bar{top:0;left:0;right:0;border-radius:0}
  .pgw-foot{bottom:0;left:0;right:0;border-radius:0}
  .pgw-on{top:54px!important;bottom:50px!important;left:0!important;right:0!important;padding:10px 12px!important}
@@ -1285,7 +1285,7 @@ const AULA={
  zonas:[["A","Asamblea","Anticipar el día, rutinas de grupo, cuento. Sitio fijo marcado para cada alumno o alumna.",14.7,11.4],["B","Trabajo en equipo","Mesas en grupos para el cooperativo y estaciones con un adulto.",44.2,11.4],["C","Trabajo individual estructurado","Puestos con separadores, de cara a la pared, con bandejas «por hacer → terminado».",80.9,11.4],["D","Calma y regulación","Cabaña o cojín, caja de regulación, termómetro emocional. Se va a calmarse, no castigado.",14.7,51],["E","Comunicación y biblioteca","Tableros de comunicación, cuentos adaptados, juegos de turnos.",37.9,54.9],["F","Materiales y autoservicio","Cajas etiquetadas a la altura del alumnado: coger y devolver solo.",61.2,69.3]],
  visuales:[["La agenda visual del grupo","Se revisa en la asamblea y se tacha lo terminado: llegada, asamblea, trabajo, recreo, cuento, comedor, a casa."],["Temporizador visual","Hace visible cuánto falta. Reduce la ansiedad en las esperas y en las transiciones."],["Semáforo de ruido","Rojo, silencio · amarillo, voz baja · verde, voz normal. Regula el volumen del grupo."],["Primero → después","Tablero con dos imágenes: primero la tarea, después lo que me gusta."],["Señalética de espacios","Cartel con pictograma en puertas, aseos, rincones y cajas. El mismo sistema en todo el centro."],["Normas con imagen","Pocas normas (4-5), en positivo y con pictograma: «hablamos bajito», «levantamos la mano»."],["Termómetro emocional","Escala de colores para decir cómo estoy y elegir qué me ayuda a calmarme."]],
  sensorial:[["Luz","Evitar contraluz y fluorescentes que parpadean; aprovechar la luz natural con estores."],["Sonido","Tacos en las sillas, alfombras, avisar antes de timbres y simulacros; cascos disponibles."],["Estímulos visuales","Paredes frontales despejadas; murales en laterales y traseras; colores suaves."],["Movimiento","Permitir levantarse con una función (repartir, recoger) y alternar posturas de trabajo."]],
- sesion:[["Inicio",5,"Anticipar con la agenda: qué, cuánto, qué después.","Señala en la agenda y reparte el material.","Se sitúa junto a quien necesita anticipación extra.","#0E8C8F"],["Explicación",10,"Corta, con apoyo visual y modelo.","Explica con imagen y ejemplo.","Muestra el mismo ejemplo en el SAAC o con objetos.","#2E8A5F"],["Práctica por niveles",20,"Estaciones o multinivel con varios adultos.","Dirige una estación.","Dirige otra estación o apoya el trabajo autónomo.","#B94A00"],["Cierre",5,"¿Qué hemos aprendido? Tachar en la agenda.","Recoge ideas del grupo.","Ayuda a expresar con pictos o señalando.","#6F4BB8"],["Transición",5,"Aviso, temporizador y señal fija.","Da la señal.","Acompaña a quien le cuesta el cambio.","#B32E57"]],
+ sesion:[["Inicio",5,"Anticipar con la agenda: qué, cuánto, qué después.","Señala en la agenda y reparte el material.","Se sitúa junto a quien necesita anticipación extra.","#0E8C8F"],["Explicación",10,"Corta, con apoyo visual y modelo.","Explica con imagen y ejemplo.","Muestra el mismo ejemplo en el SAAC o con objetos.","#287A53"],["Práctica por niveles",20,"Estaciones o multinivel con varios adultos.","Dirige una estación.","Dirige otra estación o apoya el trabajo autónomo.","#B94A00"],["Cierre",5,"¿Qué hemos aprendido? Tachar en la agenda.","Recoge ideas del grupo.","Ayuda a expresar con pictos o señalando.","#6F4BB8"],["Transición",5,"Aviso, temporizador y señal fija.","Da la señal.","Acompaña a quien le cuesta el cambio.","#B32E57"]],
  tiempoClaves:[["Bloques cortos","10-15 minutos por actividad en Infantil y primer ciclo."],["Alternar","Actividad activa → tranquila → activa."],["Lo difícil, pronto","Tareas exigentes en las primeras horas."],["Pausas programadas","Están en la agenda: no hay que «ganárselas»."],["Transiciones sin sobresaltos","Avisar antes («en 5 minutos…»), temporizador visual a la vista, señal fija (canción, palmada, luz), objeto o tarjeta de transición, primero → después."],["Pocas rutinas, muy estables","Entrada · asamblea · trabajo · pausa · recreo · trabajo · cierre · salida. La misma secuencia cada día es un apoyo en sí misma."]],
  materiales:[["Etiquetado doble","Pictograma + palabra en cajas, estantes y rincones."],["Cajas de trabajo autónomo","Tareas cortas que ya domina: para practicar solo mientras el adulto atiende a otros."],["Kit de regulación","Cascos, objetos para manipular, temporizador: accesibles siempre, no solo en el rincón."],["Material compartido del equipo","Colores y pegamento por mesa: menos desplazamientos y conflictos."],["Material por niveles","La misma ficha en dos o tres niveles, con el mismo aspecto para todos."],["Rotación","Renovar las cajas de trabajo cada pocas semanas para mantener el interés."]],
  roles:[["Tutor/a","Coordina la respuesta del grupo, programa para todos y reparte roles con los apoyos.","Quien «tiene» a los ACNEE: son alumnado de todo el equipo."],["Pedagogía Terapéutica (PT)","Co-enseña en el aula, adapta materiales, dirige estaciones y enseña habilidades de aprendizaje.","Solo «sacar» al alumno a otra sala."],["Audición y Lenguaje (AL)","Crea oportunidades de comunicación, modela el SAAC y enseña a todo el grupo a usarlo.","Solo la sesión individual de logopedia."],["Técnico educativo (ATE)","Apoya autonomía, aseo, comida, desplazamientos y regulación, retirando la ayuda poco a poco.","Un profesor particular ni quien hace la tarea por el alumno."],["Fisioterapia","Ajusta postura, mobiliario y desplazamientos; orienta a Educación Física.","Solo tratamiento fuera del aula."],["Especialistas","EF, Música, Inglés o Religión aplican las mismas rutinas y apoyos visuales.","Sesiones «sin apoyo»: también necesitan planificarse."],["Orientadora EOEP","Asesora en la organización, las barreras, los PAP y el seguimiento.","Un recurso de intervención diaria en el aula."],["Compañeros y familia","Alumnado ayudante, tutoría entre iguales y coherencia casa-colegio.","Sustitutos del adulto: se les enseña y acompaña."]],
@@ -1293,10 +1293,10 @@ const AULA={
  plan20:[["5 min","¿Qué funcionó esta semana?","Un logro y una dificultad."],["10 min","La próxima semana","Objetivo, modelo de co-enseñanza, quién hace qué, qué adaptaciones."],["5 min","Materiales y observación","Quién prepara qué y a quién observamos."]],
  acuerdos:["Cómo nos presentamos al grupo: «las dos somos vuestras maestras».","Normas y consecuencias comunes para todo el alumnado.","Quién responde si hay una crisis y quién sigue con el grupo.","Una señal discreta entre nosotras para pedir ayuda o cambiar de plan.","Dónde se sitúa cada una y cómo nos movemos por el aula.","Cómo compartimos la información con la familia."],
  pasos5:[["Modelar","El adulto lo hace delante: «mira cómo lo hago»."],["Con ayuda","Lo hacemos juntos, con la ayuda justa."],["Solo","Lo hace solo, con el apoyo visual a la vista."],["En otros sitios","Lo usa en el recreo, el comedor, en casa."],["Mantener","Se practica a menudo para no perderlo."]],
- ayudas:[["Física total","le guío la mano","#8E2F4B"],["Física parcial","toco el codo","#B32E57"],["Modelado","lo hago yo antes","#B94A00"],["Gestual","señalo","#C98A12"],["Visual","pictos o foto","#2E8A5F"],["Verbal","una palabra","#0E8C8F"],["¡Solo!","sin ayuda","#0B4F6C"]],
+ ayudas:[["Física total","le guío la mano","#8E2F4B"],["Física parcial","toco el codo","#B32E57"],["Modelado","lo hago yo antes","#B94A00"],["Gestual","señalo","#C98A12"],["Visual","pictos o foto","#287A53"],["Verbal","una palabra","#0E8C8F"],["¡Solo!","sin ayuda","#0B4F6C"]],
  autonomia:{inf:["Colgar la mochila y el abrigo","Ir al aseo y lavarse las manos","Comer solo y recoger","Ponerse la chaqueta","Guardar su material"],pri:["Preparar el material de cada sesión","Usar la agenda y el horario","Organizar la mochila","Pedir ayuda cuando la necesita","Desplazarse solo por el centro"],tips:[["Encadenar hacia atrás","El adulto hace todos los pasos menos el último, que hace el alumno; luego los dos últimos…"],["Esperar antes de ayudar","Contar hasta cinco antes de intervenir. Muchas veces lo consigue solo."],["Encargados para todos","Un panel de responsabilidades con foto: repartir, regar, pasar lista. Todos tienen uno."],["Llegada y salida con rutina","Mismos pasos cada día, con secuencia visual en la entrada del aula."]]},
  comunicacion:{funciones:["Pedir","Rechazar","Elegir","Pedir ayuda","Saludar","Comentar"],oport:[["Lo quiere, pero no lo alcanza","Juguete a la vista en una caja transparente."],["Dar poquito","Tres piezas del puzle en vez de todas."],["Pausa en la rutina","Parar la canción y esperar a que pida «más»."],["Elegir entre dos","¿Plastilina o pinturas?"],["Olvidos a propósito","Dar la ficha sin el lápiz."]],adulto:[["Esperar","5 segundos en silencio tras preguntar."],["Modelar","Hablar señalando los pictos del SAAC."],["Expandir","Dice «agua» → «quiero agua»."],["Responder a todo","Cualquier intento comunicativo tiene respuesta."]]},
- ciclo:[["Calma","PREVENIR",["Anticipar cambios","Pausas programadas","Dar elección","Reforzar lo que hace bien"],"#2E8A5F"],["Activación","REDIRIGIR",["Ofrecer la zona de calma","Bajar exigencia y estímulos","Recordar la tarjeta de descanso","Pocas palabras"],"#C98A12"],["Crisis","PROTEGER",["Seguridad ante todo","Un solo adulto, voz calmada","Retirar público y objetos","No razonar ni negociar"],"#B32E57"],["Recuperación","REPARAR",["Tiempo para volver a la calma","Volver a la rutina poco a poco","Hablar después, con apoyo visual","Registrar qué pasó antes"],"#0E8C8F"]],
+ ciclo:[["Calma","PREVENIR",["Anticipar cambios","Pausas programadas","Dar elección","Reforzar lo que hace bien"],"#287A53"],["Activación","REDIRIGIR",["Ofrecer la zona de calma","Bajar exigencia y estímulos","Recordar la tarjeta de descanso","Pocas palabras"],"#C98A12"],["Crisis","PROTEGER",["Seguridad ante todo","Un solo adulto, voz calmada","Retirar público y objetos","No razonar ni negociar"],"#B32E57"],["Recuperación","REPARAR",["Tiempo para volver a la calma","Volver a la rutina poco a poco","Hablar después, con apoyo visual","Registrar qué pasó antes"],"#0E8C8F"]],
  regHerr:[["Termómetro emocional","Cómo estoy (1-5) y qué me ayuda en cada nivel."],["Tarjeta «necesito un descanso»","Pedir parar sin tener que desbordarse."],["Caja de regulación","Objetos elegidos por el alumno: se usa en cualquier momento."],["Co-regulación","Primero con el adulto (respirar juntos), después solo."]],
  atencion:{preg:[["¿Qué tengo que hacer?","La tarea en la bandeja, con una imagen."],["¿Cuánto?","Número de fichas o cuadros que se ven."],["¿Cuándo termino?","Cuando la bandeja de la izquierda está vacía."],["¿Qué viene después?","Algo que le gusta, en la agenda."]],hab:[["Atención conjunta","Mirar lo mismo que el adulto: juegos de señalar, cuentos, burbujas.","Llamar por su nombre y mostrar el objeto antes de hablar."],["Seguir instrucciones","De una orden a dos y a tres pasos, con apoyo visual.","«Primero coge el lápiz, después abre el cuaderno» + pictos."],["Planificar","Anticipar los pasos de una tarea y comprobarlos.","Lista de pasos que se tachan al terminar."],["Memoria de trabajo","Mantener la información mientras se hace la tarea.","Dejar la instrucción escrita o dibujada en la mesa."],["Flexibilidad","Aceptar cambios y errores.","Tarjeta «cambio» en la agenda; practicar pequeños cambios."],["Juego y turnos","Esperar, compartir, turnarse con los compañeros.","Tarjeta «mi turno / tu turno» en juegos de mesa sencillos."]]},
  pautas:[["Principios de partida",["Estructurar el entorno en tres planos: dónde (física), cuándo (temporal) y qué se espera (visual): metodología TEACCH aplicada a toda el aula.","Lo que se diseña para el alumnado con TEA beneficia a todo el grupo: diseño universal para el aprendizaje, no un aula paralela."]],["Distribución física del aula",["Islas heterogéneas de 4-5 alumnos y alumnas, no filas; pasillos de al menos 60 cm.","Alumnado con TEA: una isla distinta para cada uno, junto a pared, lejos de puerta y ventana, cerca de la instrucción directa.","Alumnado con discapacidad intelectual: cerca de la mesa docente, para apoyo directo frecuente.","Zonificación: asamblea · islas de trabajo · rincón de trabajo estructurado · rincón de la calma · biblioteca.","Topes de fieltro en sillas y mesas y alfombra en asamblea y rincón de la calma: reducen el ruido de fondo."]],["Señalización y apoyos visuales",["Horario visual con pictogramas (ARASAAC), revisado cada mañana en la asamblea.","Máximo 5 normas de aula, en positivo, con pictograma + palabra.","Semáforo del volumen de voz: 0 silencio · 1 susurro · 2 conversación · 3 patio.","Tarjetas de comunicación individuales (verde / ayuda / rincón de la calma) para no verbalizar en voz alta.","Anticipador de cambios de rutina: «hoy no hay… / en su lugar hay…»."]],["Rincón de la calma",["Esquina más alejada de la puerta y del tránsito, delimitada con alfombra o cojines; luz regulable.","Materiales: cojines, botella de la calma, cascos antirruido, fidgets, reloj de arena, tarjetas de respiración.","Normas de uso con pictogramas: pedir con tarjeta · usar el reloj de arena · máximo 1-2 personas · volver con la tarjeta «tranquilo/a».","Se enseña antes de que haga falta, con modelado y práctica grupal; nunca se presenta como castigo."]],["Rincón de trabajo estructurado",["Mesa con separadores laterales + bandejas de izquierda a derecha y caja «terminado» a la derecha (TEACCH).","Útil en los momentos de mayor ruido ambiental: permite mantenerse en tarea con menor estimulación.","Otros rincones: biblioteca o lectura tranquila junto a la ventana; rincón sensorial tras el recreo."]],["Trabajo por grupos",["Agrupamientos heterogéneos y estables (islas fijas, revisión trimestral), no aleatorios cada día.","Estructuras cooperativas con tiempo individual previo: 1-2-4 · lápices al centro · folio giratorio.","Roles con tarjeta visual, rotativos y anticipados: reparte material · guarda el volumen · controla el tiempo · portavoz.","Compañero o compañera de apoyo entrenado en pautas básicas para cada alumno o alumna con TEA."]],["Silencio y control del ruido",["Señal de atención no verbal (mano + cuenta atrás, o sonido breve fijo) en lugar de pedir silencio a gritos.","Modelar el volumen bajo: el adulto baja la voz en vez de subirla.","Semáforo del volumen con comprobaciones breves cada 10-15 minutos.","Transiciones con aviso a 2 minutos + temporizador visual.","Refuerzo positivo grupal («tarro de las canicas»).","Pausas de movimiento programadas cada 20-25 minutos (2-3 min).","Música instrumental suave durante el trabajo individual."]],["Regulación emocional y conductas disruptivas",["Termómetro emocional individual (verde-amarillo-rojo) revisado en momentos clave del día.","Anticipación sistemática de cualquier cambio de rutina.","Acceso autónomo al rincón de la calma, sin pedir permiso verbal; nunca como tiempo fuera punitivo.","Ante desregulación: bajar estímulos, dar espacio, frases cortas y predecibles, ofrecer solo 2 opciones concretas."]],["Adaptaciones específicas · discapacidad intelectual",["Instrucciones desglosadas en pasos, siempre con apoyo visual.","Mismo contenido que el grupo, formato adaptado: menos ítems, tipografía mayor, más espacio.","Material manipulativo de apoyo; comprobaciones de apoyo directo cada 5-10 minutos.","Refuerzo positivo frecuente e inmediato ante cada pequeño logro."]],["Ejemplo de mañana tipo",["9:00–9:15 · Entrada y asamblea · horario visual y termómetro emocional.","9:15–9:45 · Trabajo instrumental · semáforo 0-1 y música de fondo.","9:45–10:20 · Trabajo por grupos · estructura 1-2-4 y roles visuales.","10:20–10:25 · Pausa de movimiento · estiramientos guiados.","10:25–10:50 · Trabajo individual / TEACCH · bandejas y acceso libre al rincón de la calma."]]],
@@ -1496,8 +1496,8 @@ const SN={inf:"Infantil",pri:"Primaria"};
 
 /* ---------- 1. Nueva organización del catálogo (cuatro grupos del dossier) ---------- */
 const GR={
- A:{t:"Estructurar el entorno",d:"Espacio, tiempo, entorno sensorial y comunicación.",c:"#3A7FC1"},
- B:{t:"Metodologías que incluyen",d:"Formas de enseñar en las que todo el alumnado participa.",c:"#2E8A5F"},
+ A:{t:"Estructurar el entorno",d:"Espacio, tiempo, entorno sensorial y comunicación.",c:"#3274B0"},
+ B:{t:"Metodologías que incluyen",d:"Formas de enseñar en las que todo el alumnado participa.",c:"#287A53"},
  C:{t:"Ajustar actividades y materiales",d:"El mismo objetivo con distintos caminos para llegar.",c:"#C8582B"},
  D:{t:"Organizar apoyos y agrupamientos",d:"Más docentes y más formas de agrupar, dentro del aula.",c:"#0E8C8F"}};
 const CLAVES={
@@ -1562,9 +1562,9 @@ function fEsencial(B){
  const law=[["art. 2.j","Inclusión","Proceso o estado irrenunciable que asegura la presencia, la participación y el progreso plenos de todas las personas; es incompatible con cualquier forma de segregación."],["art. 2.k","Accesibilidad universal y cognitiva","Entornos, procesos y servicios comprensibles y utilizables por todas las personas. Incluye la accesibilidad cognitiva: lectura fácil, pictogramas y sistemas aumentativos y alternativos de comunicación."],["art. 2.m","Ajustes razonables","Modificaciones y adaptaciones necesarias del entorno físico, cognitivo, comunicativo, social y actitudinal. No realizar un ajuste razonable supone discriminación por razón de discapacidad."],["art. 2.p","Capacitismo","Valorar y admitir socialmente a las personas por un único patrón de funcionamiento; genera prejuicios y discriminación."],["art. 18","Educación inclusiva","Derecho a una educación inclusiva y universalmente accesible, en los mismos espacios que el resto del alumnado, con los apoyos necesarios (18.1), mediante apoyos y ajustes razonables individualizados y con diseño para todas las personas (18.2)."],["art. 21.1","Servicios de orientación","Apoyan a los centros en el proceso hacia la inclusión: identifican las barreras a la participación, proponen medidas para eliminarlas y garantizan que las familias sean escuchadas."]];
  const items=[
  {t:"¿Qué son las medidas ordinarias?",s:"Definición y rasgos",c:"#0E8C8F",h:()=>`<div class="box t"><p>Son las estrategias organizativas y metodológicas que adecúan el currículo al contexto del centro y a las características del alumnado para ofrecer una atención individualizada, <b>sin modificar los objetivos</b> del curso, ciclo o etapa.</p><p class="muted">Decreto 359/2009, art. 6.1 · Orden de 4 de junio de 2010, art. 4.5.b</p></div><div class="b6m-3">${[["Para todo el alumnado","No hace falta informe ni diagnóstico."],["Sin modificar objetivos","Cambia el camino, no la meta."],["Dentro del aula","En la programación y en la tarea del grupo."]].map(x=>`<div class="box"><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join("")}</div>`},
- {t:"Tres niveles de respuesta",s:"Centro, aula y ACNEAE",c:"#3A7FC1",h:()=>`<div class="b6m-lv">${[["Centro","Actuaciones generales","Organización, espacios, coordinación y accesibilidad del centro.","Decreto 359/2009, art. 5 · Orden, art. 4.5.a","#3A7FC1"],["Aula","Medidas ordinarias","Estrategias organizativas y metodológicas, sin modificar objetivos.","Decreto 359/2009, art. 6 · Orden, art. 4.5.b","#2E8A5F"],["ACNEAE","Medidas específicas","Solo tras agotar las ordinarias: programas personalizados.","Decreto 359/2009, art. 7 · Orden, art. 4.5.c","#C9536A"]].map((x,i)=>`<div class="b6m-lvi" style="--gc:${x[4]};margin-left:${i*18}px"><span class="kicker">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p><small>${x[3]}</small></div>`).join("")}</div><p class="note">No se desarrollan aquí las medidas ligadas a la organización por materias de Secundaria (Decreto 359/2009, art. 6.6.c, d y e; Orden, b.23).</p>`},
- {t:"¿Para quién, cuándo, quién decide y dónde se recogen?",s:"Las cuatro preguntas clave",c:"#2E8A5F",h:()=>`<div class="b6m-4">${[["¿Para quién?","Para todo el alumnado del grupo.","Decreto 359/2009, art. 6.7"],["¿Cuándo?","En cuanto se detectan dificultades de aprendizaje.","Decreto 359/2009, art. 6.2"],["¿Quién decide?","El tutor o la tutora con la jefatura de estudios, con el asesoramiento del EOEP.","Decreto 359/2009, art. 6.8"],["¿Dónde se recogen?","En la programación de aula y en el Plan de Atención a la Diversidad.","Decreto 359/2009, art. 6.10 · Orden, art. 4.5.b"]].map(x=>`<div class="box"><h4>${x[0]}</h4><p>${x[1]}</p><p class="muted" style="font-size:.8rem">${x[2]}</p></div>`).join("")}</div><p class="note"><b>Si no están escritas y registradas, a efectos formales no están adoptadas.</b> Registrar qué se hace, desde cuándo y con qué resultado es la mejor información que puede recibir el EOEP.</p>`},
- {t:"Lo que dice la ley, llevado al aula",s:"Ley 4/2026 · LOE-LOMLOE · normativa de la Región de Murcia",c:"#C9536A",h:()=>`<div class="b6m-3">${[["Mismos espacios, con los apoyos necesarios","La respuesta empieza en el aula ordinaria.","Ley 4/2026 · art. 18.1"],["Los pictogramas son accesibilidad","Pictogramas, SAAC y lectura fácil hacen comprensible el entorno.","Ley 4/2026 · art. 2.k"],["Un ajuste razonable no es opcional","No realizarlo supone discriminación por razón de discapacidad.","Ley 4/2026 · art. 2.m"]].map(x=>`<div class="box n"><h4>${x[0]}</h4><p>${x[1]}</p><p class="muted" style="font-size:.8rem">${x[2]}</p></div>`).join("")}</div>
+ {t:"Tres niveles de respuesta",s:"Centro, aula y ACNEAE",c:"#3274B0",h:()=>`<div class="b6m-lv">${[["Centro","Actuaciones generales","Organización, espacios, coordinación y accesibilidad del centro.","Decreto 359/2009, art. 5 · Orden, art. 4.5.a","#3274B0"],["Aula","Medidas ordinarias","Estrategias organizativas y metodológicas, sin modificar objetivos.","Decreto 359/2009, art. 6 · Orden, art. 4.5.b","#287A53"],["ACNEAE","Medidas específicas","Solo tras agotar las ordinarias: programas personalizados.","Decreto 359/2009, art. 7 · Orden, art. 4.5.c","#B8475E"]].map((x,i)=>`<div class="b6m-lvi" style="--gc:${x[4]};margin-left:${i*18}px"><span class="kicker">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p><small>${x[3]}</small></div>`).join("")}</div><p class="note">No se desarrollan aquí las medidas ligadas a la organización por materias de Secundaria (Decreto 359/2009, art. 6.6.c, d y e; Orden, b.23).</p>`},
+ {t:"¿Para quién, cuándo, quién decide y dónde se recogen?",s:"Las cuatro preguntas clave",c:"#287A53",h:()=>`<div class="b6m-4">${[["¿Para quién?","Para todo el alumnado del grupo.","Decreto 359/2009, art. 6.7"],["¿Cuándo?","En cuanto se detectan dificultades de aprendizaje.","Decreto 359/2009, art. 6.2"],["¿Quién decide?","El tutor o la tutora con la jefatura de estudios, con el asesoramiento del EOEP.","Decreto 359/2009, art. 6.8"],["¿Dónde se recogen?","En la programación de aula y en el Plan de Atención a la Diversidad.","Decreto 359/2009, art. 6.10 · Orden, art. 4.5.b"]].map(x=>`<div class="box"><h4>${x[0]}</h4><p>${x[1]}</p><p class="muted" style="font-size:.8rem">${x[2]}</p></div>`).join("")}</div><p class="note"><b>Si no están escritas y registradas, a efectos formales no están adoptadas.</b> Registrar qué se hace, desde cuándo y con qué resultado es la mejor información que puede recibir el EOEP.</p>`},
+ {t:"Lo que dice la ley, llevado al aula",s:"Ley 4/2026 · LOE-LOMLOE · normativa de la Región de Murcia",c:"#B8475E",h:()=>`<div class="b6m-3">${[["Mismos espacios, con los apoyos necesarios","La respuesta empieza en el aula ordinaria.","Ley 4/2026 · art. 18.1"],["Los pictogramas son accesibilidad","Pictogramas, SAAC y lectura fácil hacen comprensible el entorno.","Ley 4/2026 · art. 2.k"],["Un ajuste razonable no es opcional","No realizarlo supone discriminación por razón de discapacidad.","Ley 4/2026 · art. 2.m"]].map(x=>`<div class="box n"><h4>${x[0]}</h4><p>${x[1]}</p><p class="muted" style="font-size:.8rem">${x[2]}</p></div>`).join("")}</div>
   <details class="b6m-art"><summary>Leer los artículos de la Ley 4/2026, de 1 de octubre</summary><p class="muted">Modifica el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social (Real Decreto Legislativo 1/2013). BOE n.º 246, de 3 de octubre de 2026; en vigor desde el 23 de octubre de 2026.</p><dl class="b6m-dl">${law.map(x=>`<dt>${x[0]} · ${x[1]}</dt><dd>${x[2]}</dd>`).join("")}</dl></details>
   <details class="b6m-art"><summary>Leer la LOE-LOMLOE y la normativa de la Región de Murcia</summary><dl class="b6m-dl">
    <dt>LOE, art. 4.3 (redacción LOMLOE)</dt><dd>Medidas organizativas, metodológicas y curriculares conforme a los principios del Diseño Universal para el Aprendizaje.</dd>
@@ -1585,7 +1585,7 @@ function toolBody(k,s){const t=TL[k];return `<p class="ag-ind">${esc(t.sub)}</p>
  if(x[0]==="err")return`<div class="box n"><h4>${esc(x[1])}</h4><ul>${x[2].map(y=>`<li>${esc(y)}</li>`).join("")}</ul></div>`;
  if(x[0]==="list"){const tag=x[3]==="ol"?"ol":"ul";return`<div class="box t"><h4>${esc(x[1])}</h4><${tag} class="${tag==="ol"?"b6m-steps":""}">${x[2].map(y=>`<li>${esc(y)}</li>`).join("")}</${tag}></div>`}
  return""}).join("")}${legal(t.legal)}<div class="row b6m-rel"><span class="muted">Se relaciona con:</span>${t.rel.map(c=>`<button type="button" class="chipbtn" data-b6go="${c}">${c} · ver la medida</button>`).join("")}</div>`}
-function fHerr(B){let s=stage();const keys=Object.keys(TL);const cols=["#3A7FC1","#7563B0","#7563B0","#C8582B","#C8582B","#2E8A5F","#0E8C8F","#C9536A"];
+function fHerr(B){let s=stage();const keys=Object.keys(TL);const cols=["#3274B0","#7563B0","#7563B0","#C8582B","#C8582B","#287A53","#0E8C8F","#B8475E"];
  const items=keys.map((k,i)=>({t:TL[k].t,c:cols[i%cols.length],h:()=>`<div class="b6m-tb">${toolBody(k,s)}</div>`}));
  B.innerHTML=head("Caja de herramientas visuales","Ocho pautas paso a paso para elaborar y usar los apoyos visuales del aula: plano, agenda, temporizadores, primero-después, secuencias y fichas. Elige la etapa y abre una herramienta.",pdfBtns())+stSw(s)+panelMap(items)+`<div class="b6m-acc"></div><p class="b6m-src">Del dossier «Medidas ordinarias en el aula» del EOEP General Cehegín. ${ARA}</p>`;
  const acc=accordion(B,items);bindMap(B,acc);
@@ -1721,10 +1721,10 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .b6m-asum .si{background:#DCF3E3;color:#14632F}.b6m-asum .proc{background:#FDF0D2;color:#7A4B00}.b6m-asum .no{background:#FBE0E0;color:#9B1C1C}
 .b6m-alist{display:grid;gap:8px}
 .b6m-ai{border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr);gap:8px 12px;align-items:center}
-.b6m-ai.si{border-left-color:#16A34A}.b6m-ai.proc{border-left-color:#F59E0B}.b6m-ai.no{border-left-color:#DC2626}
+.b6m-ai.si{border-left-color:#15803D}.b6m-ai.proc{border-left-color:#F59E0B}.b6m-ai.no{border-left-color:#DC2626}
 .b6m-aq{display:flex;gap:10px;align-items:center}.b6m-aq p{margin:0;font-size:.93rem;font-weight:600}
 .b6m-sc{display:flex;gap:4px}.b6m-sc button{border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 9px;font:800 .76rem var(--f-display);cursor:pointer;color:var(--fg);white-space:nowrap}
-.b6m-sc button[data-e="si"][aria-pressed="true"]{background:#16A34A;border-color:#16A34A;color:#fff}
+.b6m-sc button[data-e="si"][aria-pressed="true"]{background:#15803D;border-color:#15803D;color:#fff}
 .b6m-sc button[data-e="proc"][aria-pressed="true"]{background:#F59E0B;border-color:#F59E0B;color:#1C1300}
 .b6m-sc button[data-e="no"][aria-pressed="true"]{background:#DC2626;border-color:#DC2626;color:#fff}
 .b6m-ar{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}.b6m-ar .chipbtn,.b6m-rel .chipbtn{font-size:.76rem;padding:3px 9px}
@@ -1960,7 +1960,7 @@ const B_pap=[
   c.bind(ck=>{const n=PAP.requisitos.filter((_,i)=>ck[i]).length;$("#rqres").innerHTML=n===4?`<div class="result sig"><h4>Procede valorar la ACSI en esa área</h4><p>Cada docente elabora la de su área en el anexo III del PAP (solo Primaria). Asterisco solo en las áreas adaptadas. Se revisa cada trimestre.</p></div>`:`<div class="result warn"><h4>No procede todavía (${n} de 4)</h4><p>La respuesta son las medidas ordinarias, las adaptaciones de acceso y las no significativas.</p></div>`})}],
  ["anexo3","La adaptación significativa (anexo III)",B=>{B.innerHTML=H("La adaptación curricular significativa (anexo III)",pg("pap",4),"Es significativa cuando la respuesta se aparta de los criterios de evaluación y los saberes básicos del curso, de modo que el referente de la calificación deja de ser el del curso. Si el alumno o la alumna sigue midiéndose con los criterios de su curso, no es significativa.")+
   `<div class="grid2"><div class="box n"><h4>SÍ es significativa</h4><ul><li>Se seleccionan unos criterios del curso y se dejan fuera otros.</li><li>Se incorporan criterios y saberes de cursos o etapas anteriores y con ellos se califica.</li><li>Se incorporan aprendizajes que no están en el currículo: comunicación alternativa, autonomía personal, movilidad.</li></ul></div><div class="box g"><h4>NO es significativa</h4><ul><li>Dar más tiempo o repartir el contenido de otra forma.</li><li>Cambiar la metodología, las tareas o los materiales; adaptar el examen.</li><li>Recibir apoyo de PT o de AL, o tener PAP.</li><li>Trabajar fichas de cursos anteriores si se sigue calificando con los criterios del curso.</li></ul></div></div>
-  ${H4("La escalera: hasta dónde llega cada medida")}<div class="ladder">${AD.escalera.map((e,i)=>`<div class="lstep" style="background:${e[2]==="nos"?"#2E8A5F":"#B32E57"};min-height:${54+i*14}px"><b>${i+1} · ${esc(e[0])}</b><small>${esc(e[1])}</small><small>${e[2]==="nos"?"NO SIGNIFICATIVA":"SIGNIFICATIVA"}</small></div>`).join("")}</div><p class="note">Primero se agotan los escalones 1 y 2: la adaptación significativa es la última respuesta, no la primera.</p>
+  ${H4("La escalera: hasta dónde llega cada medida")}<div class="ladder">${AD.escalera.map((e,i)=>`<div class="lstep" style="background:${e[2]==="nos"?"#287A53":"#B32E57"};min-height:${54+i*14}px"><b>${i+1} · ${esc(e[0])}</b><small>${esc(e[1])}</small><small>${e[2]==="nos"?"NO SIGNIFICATIVA":"SIGNIFICATIVA"}</small></div>`).join("")}</div><p class="note">Primero se agotan los escalones 1 y 2: la adaptación significativa es la última respuesta, no la primera.</p>
   ${H4("¿Cómo se hace? Seis pasos")}<div class="steps6">${AD.acsPasos.map((p,i)=>`<div class="box"><b class="n">${i+1}</b><h4>${esc(p[0])}</h4><p class="muted">${esc(p[1])}</p></div>`).join("")}</div>`}],
  ["quienacsi","ACSI: quién hace qué",B=>{B.innerHTML=H("ACSI: ¿quién hace qué?",pg("pap",4),"")+`<div class="grid3">${[["Equipo docente","La elabora cada docente, la de su área. No es competencia del orientador ni de PT (art. 11.2, Decreto 359/2009)."],["Tutor/a","Coordina, reúne la documentación e informa a la familia."],["Orientador/a","Evaluación psicopedagógica y asesoramiento."],["PT · AL","Intervienen en su desarrollo y en los programas."],["Jefatura","Organiza los apoyos."],["Familia","Informada de qué cambia, qué no y sus efectos."]].map(r=>`<div class="box"><h4>${r[0]}</h4><p>${r[1]}</p></div>`).join("")}</div>
   <p class="note">Anexo III: competencias, criterios por trimestre y saberes. No lleva NC / EP / C (eso es del anexo IV). Puede hacerse con aNota. Se informa a la familia de sus avances.</p>`}],
@@ -2236,13 +2236,13 @@ const DV={
  ],
  links:[
   {t:"Decidida",c:"#0E8C8F",s:"Tutor/a y jefatura, con asesoramiento del EOEP",q:"La decisión de aplicar la medida a este alumno o alumna se toma de forma conjunta entre el tutor o tutora y la jefatura de estudios, con el asesoramiento del EOEP.",ev:"Acuerdo de equipo docente o de reunión con jefatura de estudios, con fecha.",n:"Decreto 359/2009, art. 6.8"},
-  {t:"Programada",c:"#2E8A5F",s:"En la programación y la unidad didáctica",q:"La medida figura por escrito en la programación docente y en la unidad didáctica. Si no está escrita, a efectos formales no está adoptada.",ev:"Programación de aula o unidad didáctica donde aparece la medida.",n:"Resolución de 30/05/2024, cuarto, ap. 5 · Orden de 4/06/2010, art. 4.5.b"},
+  {t:"Programada",c:"#287A53",s:"En la programación y la unidad didáctica",q:"La medida figura por escrito en la programación docente y en la unidad didáctica. Si no está escrita, a efectos formales no está adoptada.",ev:"Programación de aula o unidad didáctica donde aparece la medida.",n:"Resolución de 30/05/2024, cuarto, ap. 5 · Orden de 4/06/2010, art. 4.5.b"},
   {t:"Aplicada",c:"#D9962A",s:"De forma sistemática y continuada",q:"Se aplica de forma sistemática y continuada, no de manera puntual. En el Anexo I solo se marcan las medidas implementadas así.",ev:"Horario, sesiones semanales y profesional que la aplica.",n:"Anexo I, apartado 6, instrucción 1"},
   {t:"Registrada",c:"#C0432F",s:"Qué, desde cuándo, quién y con qué frecuencia",q:"Queda constancia de qué medida se aplica, desde qué mes, quién la lleva a cabo y con qué frecuencia.",ev:"Registro de seguimiento o diario de aula; mes de inicio en el apartado 6 del Anexo I.",n:"Anexo I, apartado 6, instrucción 2"},
   {t:"Evaluada",c:"#7B5FCF",s:"Valoramos la mejora y ajustamos",q:"Se valora si se ha producido la mejora esperada (SÍ / NO) y se ajusta la medida. La solicitud procede cuando, aplicadas, no han tenido efecto.",ev:"Datos antes y después: registros, producciones, observaciones. Se resumen en el apartado 7.",n:"Anexo I, apartados 6 y 7 · Resolución de 30/05/2024, cuarto, ap. 9"}
  ],
  phases:[
-  {n:0,t:"Respuesta ordinaria",w:"Tutor/a y jefatura",c:"#2E8A5F",z:"En el aula",q:"Medidas ordinarias decididas, programadas, aplicadas, registradas y evaluadas.",doc:"Programación docente y registro de medidas",nr:"Decreto 359/2009, art. 6.8",tip:"Sin este paso, la solicitud no se admite a trámite (salida A)."},
+  {n:0,t:"Respuesta ordinaria",w:"Tutor/a y jefatura",c:"#287A53",z:"En el aula",q:"Medidas ordinarias decididas, programadas, aplicadas, registradas y evaluadas.",doc:"Programación docente y registro de medidas",nr:"Decreto 359/2009, art. 6.8",tip:"Sin este paso, la solicitud no se admite a trámite (salida A)."},
   {n:1,t:"Solicitud",w:"Docente y tutor/a",c:"#0E8C8F",z:"Solicitud",q:"El tutor o tutora cumplimenta el Anexo I en todos sus apartados y lo entrega a la jefatura de estudios para su tramitación.",doc:"Anexo I completo e informes externos adjuntos",nr:"Resolución de 30/05/2024, quinto, ap. 2",tip:"Mismo camino siempre: docente → tutor/a → jefatura de estudios."},
   {n:2,t:"Admisión",w:"Jefatura + EOEP",c:"#3D7FC1",z:"Con el EOEP",q:"Se valora la idoneidad y la oportunidad de la demanda y qué profesional del EOEP la atiende.",doc:"Apartado 9 del Anexo I: fecha de recepción y firmas",nr:"Resolución de 30/05/2024, quinto, ap. 3",tip:"Si no se acreditan medidas ordinarias, o no es idónea u oportuna, no se admite: el EOEP explica los motivos y asesora (quinto, ap. 4)."},
   {n:3,t:"Intervención",w:"EOEP",c:"#7B5FCF",z:"Con el EOEP",q:"Revisión de la documentación, entrevista, observación y ajuste de la respuesta educativa con el equipo docente.",doc:"Notas de coordinación y acuerdos con el tutor/a",nr:"Resolución de 30/05/2024, quinto, ap. 5",tip:"Muchas demandas se resuelven aquí, ajustando la respuesta sin identificar NEAE (salida B)."},
@@ -2376,7 +2376,7 @@ const B_der=[
  ["recorrido","El recorrido de una demanda",B=>{let cur=0;
   B.innerHTML=H("El recorrido de una demanda",pg("der",1,"infografía"),"Seis fases, de la respuesta ordinaria del aula a la derivación. La evaluación psicopedagógica solo se decide en la fase 4. Pulsa cada fase.")+
   `<div class="dv-road" id="dvrd">${DV.phases.map((p,i)=>`<button type="button" data-i="${i}" style="--c:${p.c}" aria-pressed="${i===0}"><i>${p.n}</i><b>${esc(p.t)}</b><small>${esc(p.w)}</small></button>`).join("")}</div>
-  <div class="dv-zones" aria-hidden="true"><span style="--c:#2E8A5F;flex:1">En el aula</span><span style="--c:#0E8C8F;flex:1">Solicitud</span><span style="--c:#3D7FC1;flex:4">Con el EOEP</span></div>
+  <div class="dv-zones" aria-hidden="true"><span style="--c:#287A53;flex:1">En el aula</span><span style="--c:#0E8C8F;flex:1">Solicitud</span><span style="--c:#3D7FC1;flex:4">Con el EOEP</span></div>
   <div class="card dv-pdet" id="dvpd" aria-live="polite"></div>
   <div class="grid2"><div class="note"><b>Mismo camino siempre:</b> docente → tutor/a → jefatura de estudios. El Anexo I nunca se envía directamente al EOEP.</div><div class="note"><b>Equipos Específicos:</b> la derivación la hace el EOEP de sector, no el centro (Resolución de 30/05/2024, quinto, ap. 8).</div></div>`;
   const d=()=>{const p=DV.phases[cur];$$("#dvrd button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===cur?"true":"false"));
@@ -2687,7 +2687,7 @@ renderInicio();
 /* ===== v12: bloque 2 = medidas generales y ordinarias · bloque 5 = respuesta específica ===== */
 (()=>{const src=GD.medidas;const by=Object.fromEntries(src.blocks.map(b=>[b[0],b]));
  const mk=groups=>groups.flatMap(G=>G.b.map(([k,l])=>[k,l,by[k][2]]));
- const gMed=[{t:"Medidas generales y ordinarias",d:"Para todo el alumnado y para quien lo necesite, sin informe previo.",c:"#2A8B8D",b:[["generales","Actuaciones generales"],["m25","Medidas ordinarias"],["caja","Caja de herramientas"]]}];
+ const gMed=[{t:"Medidas generales y ordinarias",d:"Para todo el alumnado y para quien lo necesite, sin informe previo.",c:"#217B7D",b:[["generales","Actuaciones generales"],["m25","Medidas ordinarias"],["caja","Caja de herramientas"]]}];
  const gEsp=[
   {t:"Respuesta específica a ACNEAE",d:"Cuando las ordinarias no bastan: quién es ACNEAE y ACNEE y qué medidas específicas hay.",c:"#C0432F",b:[["perfiles","ACNEAE y ACNEE"],["esp","Mapa de medidas específicas"],["acceso","Adaptaciones de acceso"],["acs","Adaptación curricular significativa"]]},
   {t:"Otros ACNEAE",d:"Altas capacidades, apoyos especializados, compensación educativa y SAD, y consulta rápida por perfil.",c:"#6D4BB0",b:[["aacc","Altas capacidades y permanencia"],["apoyos","Apoyos especializados"],["compid","Compensación educativa y SAD"],["chuleta","Chuleta por perfiles"]]},
@@ -2814,7 +2814,7 @@ const PASOS=[
    ["perfil","Respuesta educativa por perfil","Los veinte perfiles, uno a uno",bPerfil],["aacc","Altas capacidades","Identificación y respuesta",bAacc],
    ["comp-perfiles","Tres perfiles","Integración tardía, español, desventaja",SRC("comp","perfiles")],["comp-orient","Orientaciones por perfil","Cómo trabajar, evaluar y con la familia",SRC("comp","orient")],["comp-areas","Adaptaciones por área","Con ejemplos de aula",SRC("comp","areas")],["comp-espanol","Aprender español","Fases e interferencias",SRC("comp","espanol")],["comp-casos","Casos prácticos","Ocho situaciones",SRC("comp","casos")],
    ["compid","Programas, SAD y aulas hospitalarias","c.10 a c.20",SRC("medidas","compid")],["comp-pasos","Procedimiento en 8 pasos","",SRC("comp","pasos")],["comp-calendario","Calendario de dirección","",SRC("comp","calendario")],["comp-escalones","Escalones de respuesta","",SRC("comp","escalones")],["comp-errores","Errores frecuentes","",SRC("comp","errores")]]},
-  {t:"El PAP",d:"Qué es, para quién y cuándo; cómo se elabora y orientaciones por perfil.",c:"#2A8B8D",cl:"#E3F4F4",sep:{"pap-roles":"Guía rápida para elaborar el PAP","fichas-buscar":"Orientaciones PAP por perfiles ACNEAE"},b:[
+  {t:"El PAP",d:"Qué es, para quién y cuándo; cómo se elabora y orientaciones por perfil.",c:"#217B7D",cl:"#E3F4F4",sep:{"pap-roles":"Guía rápida para elaborar el PAP","fichas-buscar":"Orientaciones PAP por perfiles ACNEAE"},b:[
    ["pap-intro","Qué es, para quién y cuándo","",bPapIntro],
    ["pap-roles","Quién hace qué","",SRC("pap","roles")],["pap-proceso","El proceso en seis pasos","De septiembre a junio",SRC("pap","proceso")],["pap-apartados","Apartado por apartado","Anexo II",SRC("pap","apartados")],["pap-anexos","Los anexos","Qué lleva cada alumno",SRC("pap","anexos")],["pap-seguimiento","Seguimiento, familias y custodia","",SRC("pap","seguimiento")],
    ["fichas-buscar","Orientaciones PAP por perfiles ACNEAE","Buscador de las veinte fichas",bFichas],["comp-generador","Texto de partida · compensación","Generador para el PAP",SRC("comp","generador")],["errores","Errores frecuentes y normativa","",bErr]]}];
@@ -4459,7 +4459,7 @@ const AI={
  thermo:'<path class="f" d="M19 9a5 5 0 0 1 10 0v19a9 9 0 1 1-10 0Z"/><path d="M24 16v17"/><circle cx="24" cy="35" r="3"/>',
  flag:'<path d="M10 44V5"/><path class="f" d="M10 7h26l-5 8 5 8H10Z"/>'
 };
-const AC=[["#1F8A8C","#D7F2F2"],["#D9822B","#FBE9D4"],["#7B5BC4","#ECE5F8"],["#2F6FB0","#DDEAF7"],["#C0432F","#F8E0DA"],["#3E8E4F","#E2F2E5"]];
+const AC=[["#1A7A7C","#D7F2F2"],["#B5601A","#FBE9D4"],["#7B5BC4","#ECE5F8"],["#2F6FB0","#DDEAF7"],["#C0432F","#F8E0DA"],["#3E8E4F","#E2F2E5"]];
 const ai=(n,c,cls)=>`<svg class="${cls||"aai"}" viewBox="0 0 48 48" aria-hidden="true" style="--ac:${(c||AC[0])[0]};--acl:${(c||AC[0])[1]}">${AI[n]||AI.star}</svg>`;
 const nrm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 const EX={"previsible":"clock","visual":"picture","flexible":"stairs","compartida":"people","explicita":"speech","luz":"sun","sonido":"sound","estimulos visuales":"eye","movimiento":"move","familia":"home","fisioterapia":"move","orientacion":"school","orientadora eoep":"school","equipo directivo":"school","ate":"hand","tecnico educativo (ate)":"hand","pt":"puzzle","al":"speech","tutor/a":"people","pap":"doc","centro":"school","aula":"house","alumno/a":"star","conocer":"eye","barrera":"barrier","se reduce con":"hand","resultado":"check","por hacer":"box","terminado":"check","despues":"clock","trabajo":"box","cuando":"calendar","cuidado":"heart","co-planificar":"calendar","co-ensenar":"people","co-evaluar":"check","modelar":"eye","con ayuda":"hand","solo":"star","en otros sitios":"house","mantener":"cycle","rotacion":"cycle","estaciones":"cycle"};
@@ -4553,7 +4553,7 @@ const _rgA=renderGuide;
 renderGuide=function(k){_rgA(k);if(AAK.has(k)){try{deco(k)}catch(e){}const P=$("#p-"+k);if(k==="aula"&&S.blk.aula==="empiezo"&&P){const bb=$(".bban",P);if(bb)bb.remove()}}};
 
 document.head.insertAdjacentHTML("beforeend",`<style>
-.aai{width:30px;height:30px;flex:0 0 auto;fill:none;stroke:var(--ac,#1F8A8C);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.aai{width:30px;height:30px;flex:0 0 auto;fill:none;stroke:var(--ac,#1A7A7C);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .aai .f{fill:var(--acl,#D7F2F2)}
 .aai.aa-big{width:46px;height:46px}
 .aa-deco .sechead h3{display:flex;align-items:center;gap:12px}
@@ -4594,7 +4594,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .aa-dim b{font-family:var(--f-display);font-size:1.02rem}
 .aa-bar{display:flex;width:100%;height:12px;border-radius:99px;background:#EDF1F1;overflow:hidden}
 .aa-bar i{display:block;height:100%}
-.aa-bar .s,.aa-leg .s{background:#2E8A5F}.aa-bar .p,.aa-leg .p{background:#E8A92E}.aa-bar .n,.aa-leg .n{background:#C0432F}
+.aa-bar .s,.aa-leg .s{background:#287A53}.aa-bar .p,.aa-leg .p{background:#E8A92E}.aa-bar .n,.aa-leg .n{background:#C0432F}
 .aa-cnt{display:flex;gap:6px;flex-wrap:wrap}
 .aa-cnt em{font-style:normal;font-size:.72rem;font-weight:800;padding:2px 7px;border-radius:99px}
 .aa-cnt .s{background:#E2F2EA;color:#1E6B47}.aa-cnt .p{background:#FDF0D2;color:#8A5B06}.aa-cnt .n{background:#F8E0DA;color:#9B2F1E}
@@ -4783,7 +4783,7 @@ main.with-guion>.panel{grid-column:2;grid-row:1;min-width:0}
 </style>`);
 
 /* --- CAMINO A LA INCLUSIÓN: carretera interactiva (compacta en la barra y grande en Inicio) --- */
-const COLS=["#D9822B","#7B5BC4","#1F8A8C","#2F6FB0","#C0432F"];
+const COLS=["#B5601A","#7B5BC4","#1A7A7C","#2F6FB0","#C0432F"];
 const CL=["#FBE9D4","#ECE5F8","#D7F2F2","#DDEAF7","#F8E0DA"];
 /* iconos duotono (diseño generado en Canva, redibujado en vectorial) */
 const ICO=[
@@ -5010,7 +5010,7 @@ show(location.hash.slice(1)||"inicio",false);
  var a=document.createElement("a");a.href="b3-guia-doc-detecta-lectoescritura.html#"+encodeURIComponent(v).replace(/%2F/g,"/");a.className="sm-back-detecta";
  a.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><span>‹ Volver a SUMAMOS DETECTA</span>';
  a.setAttribute("aria-label","Volver a SUMAMOS DETECTA, donde estabas");
- var st=document.createElement("style");st.textContent=".sm-back-detecta{position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#3A7FC1;color:#fff!important;text-decoration:none;font:900 .95rem Nunito,'Segoe UI',sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 0 0 3px #fff,0 6px 18px rgba(0,0,0,.3)}.sm-back-detecta:hover{background:#235B92}@media print{.sm-back-detecta{display:none}}";
+ var st=document.createElement("style");st.textContent=".sm-back-detecta{position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#3274B0;color:#fff!important;text-decoration:none;font:900 .95rem Nunito,'Segoe UI',sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 0 0 3px #fff,0 6px 18px rgba(0,0,0,.3)}.sm-back-detecta:hover{background:#235B92}@media print{.sm-back-detecta{display:none}}";
  document.head.appendChild(st);document.body.appendChild(a);
 }catch(e){}})();
 </script>
@@ -5021,7 +5021,7 @@ show(location.hash.slice(1)||"inicio",false);
    - Si se llega desde otro material SUMAMOS, muestra «‹ Volver a …» y devuelve al sitio exacto. */
 (function(CFG){try{
 var K="sm-volver",here=function(){return location.href.split("?")[0].split("#")[0]};
-var css=".sm-link{display:inline-flex;align-items:center;gap:6px;margin:4px 0 2px 6px;padding:4px 11px;border-radius:999px;background:#3A7FC1;color:#fff!important;font:800 .78rem/1.3 Nunito,'Segoe UI',sans-serif;text-decoration:none;vertical-align:middle;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.2)}.sm-link:hover{background:#235B92}.sm-link svg{width:14px;height:14px}"+
+var css=".sm-link{display:inline-flex;align-items:center;gap:6px;margin:4px 0 2px 6px;padding:4px 11px;border-radius:999px;background:#3274B0;color:#fff!important;font:800 .78rem/1.3 Nunito,'Segoe UI',sans-serif;text-decoration:none;vertical-align:middle;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.2)}.sm-link:hover{background:#235B92}.sm-link svg{width:14px;height:14px}"+
 ".sm-back{position:fixed;left:16px;bottom:16px;z-index:9998;display:inline-flex;align-items:center;gap:8px;background:#296272;color:#fff!important;text-decoration:none;font:900 .92rem Nunito,'Segoe UI',sans-serif;padding:11px 17px;border-radius:999px;box-shadow:0 0 0 3px #fff,0 6px 18px rgba(0,0,0,.3);max-width:calc(100vw - 110px)}.sm-back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sm-back:hover{background:#1D4E5C}@media print{.sm-link,.sm-back{display:none!important}}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var LUPA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>';
@@ -5046,33 +5046,33 @@ var tm=0;var mo=new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(s
 }catch(e){}})
 ({nombre:"SUMAMOS: Camino a la inclusión",chips:[]});
 </script>
-<style>/* SUMAMOS · apartados como paneles de colores (accesibilidad cognitiva) */.bnav button:nth-child(7n+1),.gsubnav button:nth-of-type(7n+1){--k:#2A8B8D;--kd:#1D6466;--kl:#E4F6F7}.bnav button:nth-child(7n+2),.gsubnav button:nth-of-type(7n+2){--k:#D0573E;--kd:#9A3420;--kl:#FCE9E4}.bnav button:nth-child(7n+3),.gsubnav button:nth-of-type(7n+3){--k:#3B7DD8;--kd:#1F4F95;--kl:#E3EEFB}.bnav button:nth-child(7n+4),.gsubnav button:nth-of-type(7n+4){--k:#7B5CC4;--kd:#4C3391;--kl:#EFE9FB}.bnav button:nth-child(7n+5),.gsubnav button:nth-of-type(7n+5){--k:#B07A00;--kd:#6E4C00;--kl:#FFF4CC}.bnav button:nth-child(7n+6),.gsubnav button:nth-of-type(7n+6){--k:#2E9E5B;--kd:#1D6B3E;--kl:#E3F5EA}.bnav button:nth-child(7n+7),.gsubnav button:nth-of-type(7n+7){--k:#C2457A;--kd:#8A2652;--kl:#FBE6EF}.dmap-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:14px 0 8px}.dmap-h b{font-weight:900;font-size:1.2rem;color:var(--tealD,#1B4652)}.dmap-h span{opacity:.85}.bnav{position:static!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px!important;overflow:visible!important;background:none!important;padding:0!important;margin:0 0 16px!important}.bnav button{white-space:normal!important;text-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--kl)!important;color:var(--kd)!important;border:2px solid color-mix(in srgb,var(--k) 45%,transparent)!important;border-top:7px solid var(--k)!important;border-radius:14px!important;padding:10px 12px!important;font-size:.95rem!important;line-height:1.25;font-weight:800;transition:transform .15s,box-shadow .15s}.bnav button:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.1)}.bnav button span{width:30px;height:30px;border-radius:50%;background:var(--kd);color:#fff!important;display:grid;place-items:center;margin:0!important;font-size:.85rem}.bnav button[aria-current="true"]{background:var(--kd)!important;color:#fff!important;border-color:var(--kd)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 40%,transparent)}.bnav button[aria-current="true"] span{background:#fff;color:var(--kd)!important}.gsubnav{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px!important;margin-top:0!important;border-left-width:6px}.gsubnav .gsl{grid-column:1/-1}.gsubnav button{text-align:start;align-items:flex-start!important;white-space:normal;line-height:1.25;border-top-width:7px!important;border-top-color:var(--k)!important;border-radius:14px!important;min-height:58px;border:2px solid color-mix(in srgb,var(--k) 45%,transparent)!important;background:var(--kl)!important;color:var(--kd)!important;padding:8px 12px 8px 8px!important;font-size:.92rem!important}.gsubnav button i{background:var(--kd)!important;color:#fff!important}.gsubnav button[aria-current="true"]{background:var(--kd)!important;color:#fff!important;border-color:var(--kd)!important}.gsubnav button[aria-current="true"] i{background:#fff!important;color:var(--kd)!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bnav button:not([aria-current="true"]),:root:not([data-theme="light"]) .gsubnav button:not([aria-current="true"]){background:var(--surface2)!important;color:color-mix(in srgb,var(--k) 60%,#fff)!important}}:root[data-theme="dark"] .bnav button:not([aria-current="true"]),:root[data-theme="dark"] .gsubnav button:not([aria-current="true"]){background:var(--surface2)!important;color:color-mix(in srgb,var(--k) 60%,#fff)!important}@media (max-width:640px){.bnav{grid-template-columns:1fr 1fr}}@media print{.dmap-h{display:none}}</style><script>(function(){function add(){[].forEach.call(document.querySelectorAll('section.panel .bnav, section.panel .gnav, section.panel .gsubnav.solo'),function(n){var pv=n.previousElementSibling;if(pv&&pv.classList.contains('dmap-h'))return;var h=document.createElement('div');h.className='dmap-h';
+<style>/* SUMAMOS · apartados como paneles de colores (accesibilidad cognitiva) */.bnav button:nth-child(7n+1),.gsubnav button:nth-of-type(7n+1){--k:#217B7D;--kd:#1D6466;--kl:#E4F6F7}.bnav button:nth-child(7n+2),.gsubnav button:nth-of-type(7n+2){--k:#D0573E;--kd:#9A3420;--kl:#FCE9E4}.bnav button:nth-child(7n+3),.gsubnav button:nth-of-type(7n+3){--k:#3B7DD8;--kd:#1F4F95;--kl:#E3EEFB}.bnav button:nth-child(7n+4),.gsubnav button:nth-of-type(7n+4){--k:#7B5CC4;--kd:#4C3391;--kl:#EFE9FB}.bnav button:nth-child(7n+5),.gsubnav button:nth-of-type(7n+5){--k:#B07A00;--kd:#6E4C00;--kl:#FFF4CC}.bnav button:nth-child(7n+6),.gsubnav button:nth-of-type(7n+6){--k:#1F7542;--kd:#1D6B3E;--kl:#E3F5EA}.bnav button:nth-child(7n+7),.gsubnav button:nth-of-type(7n+7){--k:#C2457A;--kd:#8A2652;--kl:#FBE6EF}.dmap-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:14px 0 8px}.dmap-h b{font-weight:900;font-size:1.2rem;color:var(--tealD,#1B4652)}.dmap-h span{opacity:.85}.bnav{position:static!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px!important;overflow:visible!important;background:none!important;padding:0!important;margin:0 0 16px!important}.bnav button{white-space:normal!important;text-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--kl)!important;color:var(--kd)!important;border:2px solid color-mix(in srgb,var(--k) 45%,transparent)!important;border-top:7px solid var(--k)!important;border-radius:14px!important;padding:10px 12px!important;font-size:.95rem!important;line-height:1.25;font-weight:800;transition:transform .15s,box-shadow .15s}.bnav button:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.1)}.bnav button span{width:30px;height:30px;border-radius:50%;background:var(--kd);color:#fff!important;display:grid;place-items:center;margin:0!important;font-size:.85rem}.bnav button[aria-current="true"]{background:var(--kd)!important;color:#fff!important;border-color:var(--kd)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 40%,transparent)}.bnav button[aria-current="true"] span{background:#fff;color:var(--kd)!important}.gsubnav{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px!important;margin-top:0!important;border-left-width:6px}.gsubnav .gsl{grid-column:1/-1}.gsubnav button{text-align:start;align-items:flex-start!important;white-space:normal;line-height:1.25;border-top-width:7px!important;border-top-color:var(--k)!important;border-radius:14px!important;min-height:58px;border:2px solid color-mix(in srgb,var(--k) 45%,transparent)!important;background:var(--kl)!important;color:var(--kd)!important;padding:8px 12px 8px 8px!important;font-size:.92rem!important}.gsubnav button i{background:var(--kd)!important;color:#fff!important}.gsubnav button[aria-current="true"]{background:var(--kd)!important;color:#fff!important;border-color:var(--kd)!important}.gsubnav button[aria-current="true"] i{background:#fff!important;color:var(--kd)!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bnav button:not([aria-current="true"]),:root:not([data-theme="light"]) .gsubnav button:not([aria-current="true"]){background:var(--surface2)!important;color:color-mix(in srgb,var(--k) 60%,#fff)!important}}:root[data-theme="dark"] .bnav button:not([aria-current="true"]),:root[data-theme="dark"] .gsubnav button:not([aria-current="true"]){background:var(--surface2)!important;color:color-mix(in srgb,var(--k) 60%,#fff)!important}@media (max-width:640px){.bnav{grid-template-columns:1fr 1fr}}@media print{.dmap-h{display:none}}</style><script>(function(){function add(){[].forEach.call(document.querySelectorAll('section.panel .bnav, section.panel .gnav, section.panel .gsubnav.solo'),function(n){var pv=n.previousElementSibling;if(pv&&pv.classList.contains('dmap-h'))return;var h=document.createElement('div');h.className='dmap-h';
  h.innerHTML=n.classList.contains('gnav')?'<b>¿Qué encuentras en esta guía?</b><span>Pulsa una sección y después el apartado que necesites.</span>':'<b>¿Qué encuentras en esta guía?</b><span>Pulsa un panel para ver su contenido.</span>';n.parentNode.insertBefore(h,n)})}
 var mo=new MutationObserver(function(){add()});function go(){add();mo.observe(document.querySelector('main')||document.body,{childList:true,subtree:true})}
 if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go)})();</script><!-- ===== SUMAMOS · Ruta rápida del tutor (acceso directo siempre visible) ===== -->
 <style>
-#sr-fab{position:fixed;right:14px;bottom:14px;z-index:9990;border:0;border-radius:999px;background:#C9536A;color:#fff;font:900 .92rem "Nunito",system-ui,sans-serif;padding:11px 18px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+#sr-fab{position:fixed;right:14px;bottom:14px;z-index:9990;border:0;border-radius:999px;background:#B8475E;color:#fff;font:900 .92rem "Nunito",system-ui,sans-serif;padding:11px 18px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
 #sr-fab:hover{filter:brightness(.95)}#sr-fab:focus-visible{outline:3px solid #48C5C7;outline-offset:3px}
 #sr-dlg{border:0;border-radius:18px;padding:0;width:min(94vw,640px);background:#fff;color:#1D2B2A;font-family:"Nunito Sans",system-ui,sans-serif}
 #sr-dlg::backdrop{background:rgba(10,25,30,.55)}
-#sr-dlg .sr-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:5px solid #C9536A}
+#sr-dlg .sr-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:5px solid #B8475E}
 #sr-dlg .sr-h h3{margin:0;font:900 1.15rem "Nunito",system-ui,sans-serif;color:#173B45}
 #sr-dlg .sr-h small{display:block;font:800 .72rem "Nunito",sans-serif;letter-spacing:.08em;color:#93344A}
 #sr-dlg .sr-x{border:0;background:none;font-size:1.7rem;line-height:1;color:#5A6B69;cursor:pointer}
 #sr-dlg .sr-b{padding:12px 16px 16px;max-height:76vh;overflow:auto}
 #sr-dlg .sr-b>p{margin:0 0 8px}
 #sr-dlg ol{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
-#sr-dlg ol a{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;text-decoration:none;color:inherit;border:1px solid #DCE8E3;border-left:6px solid #C9536A;border-radius:12px;padding:9px 12px}
+#sr-dlg ol a{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;text-decoration:none;color:inherit;border:1px solid #DCE8E3;border-left:6px solid #B8475E;border-radius:12px;padding:9px 12px}
 #sr-dlg ol a:hover,#sr-dlg ol a:focus-visible{background:#F7F3EA;outline:none}
-#sr-dlg ol i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#C9536A;color:#fff;display:grid;place-items:center;font:900 .95rem "Nunito",sans-serif}
+#sr-dlg ol i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#B8475E;color:#fff;display:grid;place-items:center;font:900 .95rem "Nunito",sans-serif}
 #sr-dlg ol b{display:block;font-family:"Nunito",sans-serif}#sr-dlg ol small{color:#5A6B69}
 #sr-dlg ol em{font-style:normal;font:800 .78rem "Nunito",sans-serif;color:#93344A;white-space:nowrap}
 #sr-dlg ol a.sr-on{background:#F7F3EA}
 #sr-dlg .sr-full{margin-top:10px;border-top:1px dashed #DCE8E3;padding-top:10px}
 #sr-dlg .sr-full b{font:900 .8rem "Nunito",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#93344A}
 #sr-dlg .sr-full div{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-#sr-dlg .sr-full a{display:inline-block;border:2px solid #C9536A;border-radius:999px;padding:6px 13px;font:800 .85rem "Nunito",sans-serif;color:#173B45;text-decoration:none}
-#sr-dlg .sr-full a:first-child{background:#C9536A;color:#fff}
+#sr-dlg .sr-full a{display:inline-block;border:2px solid #B8475E;border-radius:999px;padding:6px 13px;font:800 .85rem "Nunito",sans-serif;color:#173B45;text-decoration:none}
+#sr-dlg .sr-full a:first-child{background:#B8475E;color:#fff}
 @media (max-width:600px){#sr-fab{font-size:.8rem;padding:9px 13px;right:10px;bottom:72px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #sr-dlg{background:#1A2421;color:#E7F0EC}:root:not([data-theme="light"]) #sr-dlg .sr-h h3,:root:not([data-theme="light"]) #sr-dlg .sr-full a{color:#E7F0EC}:root:not([data-theme="light"]) #sr-dlg ol a:hover,:root:not([data-theme="light"]) #sr-dlg ol a.sr-on{background:#24302D}}
 :root[data-theme="dark"] #sr-dlg{background:#1A2421;color:#E7F0EC}:root[data-theme="dark"] #sr-dlg .sr-h h3,:root[data-theme="dark"] #sr-dlg .sr-full a{color:#E7F0EC}:root[data-theme="dark"] #sr-dlg ol a:hover{background:#24302D}
@@ -5150,7 +5150,7 @@ if(C.win){
  function open(s){if(!wide()||busy)return;if(CUR===s)return;if(CUR)restore(true);
   const list=$$(C.win,s.parentNode);const i=list.indexOf(s);
   PH=document.createComment("pg");s.parentNode.insertBefore(PH,s);wb.innerHTML="";wb.appendChild(s);s.classList.add("pg-in");CUR={s,list,i};
-  const k=getComputedStyle(s).getPropertyValue(C.winColor||"--sc").trim()||"#2A8B8D";$(".pg-win",ov).style.setProperty("--k",k);
+  const k=getComputedStyle(s).getPropertyValue(C.winColor||"--sc").trim()||"#217B7D";$(".pg-win",ov).style.setProperty("--k",k);
   const h=head(s);$("#pgE").textContent=txt($(C.winEyebrow||"#__none"))||document.title.split("·")[0];$("#pgT").textContent=txt(h&&$(C.winTitle||"b",h))||txt(h);
   const pv=list[i-1],nx=list[i+1],pb=$("#pgP"),nb=$("#pgN");
   pb.disabled=!pv;nb.disabled=!nx;pb.textContent="‹ "+(pv?txt($(C.winTitle||"b",head(pv))):"Anterior");nb.textContent=(nx?txt($(C.winTitle||"b",head(nx))):"Siguiente")+" ›";
@@ -5204,7 +5204,7 @@ const bg=document.createElement("div");bg.className="pgw-bg";bg.hidden=true;
 bg.innerHTML='<div class="pgw-bar"><div class="tx"><small id="pgwE"></small><b id="pgwT"></b></div><button type="button" class="pgw-x">Cerrar ✕</button></div><div class="pgw-foot"><button type="button" class="pgw-nb" id="pgwP"></button><button type="button" class="pgw-nb pgw-x2">Volver a la pantalla</button><button type="button" class="pgw-nb" id="pgwN"></button></div>';
 document.body.appendChild(bg);
 let T=null,pend=null,lastClick=0;
-function setT(el,eb,ti,prev,next,k){if(T&&T!==el)T.classList.remove("pgw-on");T=el;el.classList.add("pgw-on");bg.style.setProperty("--k",k||"#2A8B8D");
+function setT(el,eb,ti,prev,next,k){if(T&&T!==el)T.classList.remove("pgw-on");T=el;el.classList.add("pgw-on");bg.style.setProperty("--k",k||"#217B7D");
  $("#pgwE").textContent=eb||"";$("#pgwT").textContent=ti||"";
  const pb=$("#pgwP"),nb=$("#pgwN");pb.hidden=!prev;nb.hidden=!next;if(prev){pb.textContent="‹ "+prev.t;pb.onclick=prev.go}if(next){nb.textContent=next.t+" ›";nb.onclick=next.go}
  bg.hidden=false;document.body.classList.add("pgw-open");el.scrollTop=0}
@@ -5236,18 +5236,18 @@ function b2prep(){const v=$("#view");if(!v)return;const sc=$(":scope > section.c
  }else{/* inicio: los bloques que no son el camino pasan a botones */
    const items=[...v.children].filter(c=>!$(".road-card",c)&&!c.classList.contains("pager"));
    if(items.length){const row=document.createElement("div");row.className="pgw-row";row.innerHTML="<b>Más información:</b>";
-     items.forEach(c=>{c.classList.add("pgw-piece");const b=document.createElement("button");b.type="button";b.className="pgw-chip";b.textContent=txt($("h2,.bt",c))||"Ver";b.onclick=()=>setT(c,"Cada día cuenta",b.textContent,null,null,"#D9822B");row.appendChild(b)});
+     items.forEach(c=>{c.classList.add("pgw-piece");const b=document.createElement("button");b.type="button";b.className="pgw-chip";b.textContent=txt($("h2,.bt",c))||"Ver";b.onclick=()=>setT(c,"Cada día cuenta",b.textContent,null,null,"#B5601A");row.appendChild(b)});
      v.insertBefore(row,v.firstChild)}}
  if(pend){const k=pend;pend=null;setTimeout(()=>b2show(k),20)}}
 function b2show(k){const v=$("#view");const sc=$(":scope > section.card",v);if(!sc)return;const tabs=$$(".tabs a.tab:not(.pgw-tabk)",sc);const cur=tabs.findIndex(a=>a.getAttribute("aria-selected")==="true");
- const eb=txt($(".stop-head h2",sc));const chk=$(".pgw-b2k",v);const col=getComputedStyle(sc).getPropertyValue("--k").trim()||"#D9822B";
+ const eb=txt($(".stop-head h2",sc));const chk=$(".pgw-b2k",v);const col=getComputedStyle(sc).getPropertyValue("--k").trim()||"#B5601A";
  const goTab=a=>()=>{pend="tab";lastClick=Date.now();a.click()};
  if(k==="chk"&&chk){const last=tabs[tabs.length-1];setT(chk,eb,"Comprobación de la parada",last&&{t:txt(last),go:goTab(last)},null,col);return}
  const c=$(".pgw-b2c",sc);if(!c)return;const nx=tabs[cur+1];
  setT(c,eb,txt(tabs[cur]),tabs[cur-1]&&{t:txt(tabs[cur-1]),go:goTab(tabs[cur-1])},nx?{t:txt(nx),go:goTab(nx)}:(chk&&{t:"Comprobación de la parada",go:()=>b2show("chk")}),col)}
 /* ---------- B6 familias: presentación ---------- */
 function b6famHome(){const p=$("#p-0");if(!p||p.dataset.pgw)return;p.dataset.pgw=1;const w=$(":scope > .card.fm-welcome",p);if(!w)return;w.classList.add("pgw-piece");
- const b=document.createElement("button");b.type="button";b.className="pgw-chip pgw-pres";b.textContent="Querida familia · presentación de la guía";b.onclick=()=>setT(w,"Camino a la inclusión","Querida familia",null,null,"#2A8B8D");
+ const b=document.createElement("button");b.type="button";b.className="pgw-chip pgw-pres";b.textContent="Querida familia · presentación de la guía";b.onclick=()=>setT(w,"Camino a la inclusión","Querida familia",null,null,"#217B7D");
  const lb=$(".lang-big",p);(lb||p.firstChild)&&p.insertBefore(b,lb?lb.nextSibling:p.firstChild)}
 /* ---------- disparadores ---------- */
 const TRIG={b6doc:".bnav button, .gsubnav button, .g-it, .p5s > :first-child, .snav button",b6fam:".fmc, .g-it, .p5s > :first-child",b2:".tabs a.tab:not(.pgw-tabk)"};
@@ -5603,7 +5603,7 @@ var RNOM={5:"Cambio de etapa · El puente de bloques",1:"Ruta 1 · Primeros paso
 var R1X={"b1-guia-doc-adaptacion-septiembre":1};
 function pasitos(){
  if(!RUTA1[SELF]&&!R1X[SELF])return;document.documentElement.classList.add("smr-r1");
- var NS="http://www.w3.org/2000/svg",COL=["#2A8B8D","#D9822B","#7563B0"];
+ var NS="http://www.w3.org/2000/svg",COL=["#217B7D","#B5601A","#7563B0"];
  [].forEach.call(document.querySelectorAll("svg.road"),function(svg){
   var a=svg.querySelector("path.a");if(!a)return;var r=svg.getBoundingClientRect();if(!r.width||!r.height)return;
   svg.classList.add("smr-sendero");
@@ -5652,7 +5652,7 @@ window.addEventListener("load",function(){setTimeout(run,300)});
    hasta convertirse en una rampa con barandilla. Mismo lenguaje visual que Cambio de etapa. */
 .hr-land.rp{background:linear-gradient(180deg,#E1F5F5 0%,#EEF9F8 70%,#F4FBFA 100%)!important;border:2px solid #CFE9E8!important;border-radius:26px!important;box-shadow:0 6px 18px rgba(11,37,69,.06)}
 .hr-land.rp svg.bg,.hr-land.rp .hr-deco.rp-tree{display:none!important}
-html .hr-land.rp .hr-sign.s,html.smb6 .hr-land.rp .hr-sign.s{top:10px!important;bottom:auto!important;left:10px!important;background:#2E9E5B!important;border-radius:10px!important;box-shadow:0 3px 0 #22784A;z-index:3}
+html .hr-land.rp .hr-sign.s,html.smb6 .hr-land.rp .hr-sign.s{top:10px!important;bottom:auto!important;left:10px!important;background:#1F7542!important;border-radius:10px!important;box-shadow:0 3px 0 #22784A;z-index:3}
 html .hr-land.rp .hr-sign.m,html.smb6 .hr-land.rp .hr-sign.m{display:block!important;top:auto!important;bottom:10px!important;right:10px!important;left:auto!important;background:#0B2545!important;border-radius:10px!important;box-shadow:0 3px 0 #000;z-index:3}
 .rp-mlab,.rp-meta{display:none!important}
 svg.road.rp2 polyline{fill:none;stroke-linejoin:miter;stroke-linecap:butt}
@@ -5687,7 +5687,7 @@ svg.road.rp2 .rp-off{opacity:.3;transition:opacity .3s}
  .hr .hr-head .hr-tip{margin:0!important}
 }
 .hr-cards.rp-v::before{background:
-  linear-gradient(180deg,#D9822B 0%,#7B5BC4 25%,#1F8A8C 50%,#2F6FB0 75%,#C0432F 100%) center/6px 100% no-repeat,
+  linear-gradient(180deg,#B5601A 0%,#7B5BC4 25%,#1A7A7C 50%,#2F6FB0 75%,#C0432F 100%) center/6px 100% no-repeat,
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 170'%3E%3Cg fill='%23fff'%3E%3Crect x='0' y='14' width='30' height='5' rx='2'/%3E%3Crect x='0' y='34' width='30' height='5' rx='2'/%3E%3Crect x='0' y='54' width='30' height='5' rx='2'/%3E%3Crect x='0' y='84' width='30' height='4' rx='2'/%3E%3Crect x='0' y='118' width='30' height='3' rx='1.5'/%3E%3C/g%3E%3C/svg%3E") top center/30px 170px no-repeat,
   #EBD3A6!important}
 section.panel>.fmap{zoom:1!important}
@@ -5699,7 +5699,7 @@ section.panel>.fmap{zoom:1!important}
 /* Bloque 6 · «La rampa que nos abre paso» v2 (10-12-2026): dibujo en píxeles reales (sin deformar),
    escalones con volumen que bajan parada a parada hasta ser rampa con barandilla; plaza de META. */
 const FOLLOW=document.currentScript&&document.currentScript.dataset.follow==="1";
-const NS="http://www.w3.org/2000/svg",TQ="#2A8B8D";
+const NS="http://www.w3.org/2000/svg",TQ="#217B7D";
 const AR=()=>document.documentElement.getAttribute("dir")==="rtl"||document.documentElement.lang==="ar";
 const num=v=>parseFloat(String(v||"").replace(",","."))||0;
 const P=a=>a.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
@@ -5843,14 +5843,14 @@ new MutationObserver(()=>{if(document.querySelector(".cam,.hr-land")){document.q
 .fmap .fmc.b6c{position:relative;overflow:hidden}
 .fmap .fmc .b6-ill{display:none}
 body section.panel .fmap .fmc.b6w{padding-left:calc(38% + 14px)!important;min-height:112px}
-.fmap .fmc.b6w .b6-ill{display:block;position:absolute;left:0;top:0;bottom:0;width:38%;background:var(--b6img) center/contain no-repeat,color-mix(in srgb,var(--k,#2A8B8D) 10%,#fff);box-shadow:inset -5px 0 0 color-mix(in srgb,var(--k,#2A8B8D) 22%,transparent)}
+.fmap .fmc.b6w .b6-ill{display:block;position:absolute;left:0;top:0;bottom:0;width:38%;background:var(--b6img) center/contain no-repeat,color-mix(in srgb,var(--k,#217B7D) 10%,#fff);box-shadow:inset -5px 0 0 color-mix(in srgb,var(--k,#217B7D) 22%,transparent)}
 [dir="rtl"] body section.panel .fmap .fmc.b6w{padding-left:14px!important;padding-right:calc(38% + 14px)!important}
-[dir="rtl"] .fmap .fmc.b6w .b6-ill{left:auto;right:0;box-shadow:inset 5px 0 0 color-mix(in srgb,var(--k,#2A8B8D) 22%,transparent)}
+[dir="rtl"] .fmap .fmc.b6w .b6-ill{left:auto;right:0;box-shadow:inset 5px 0 0 color-mix(in srgb,var(--k,#217B7D) 22%,transparent)}
 .fmap .fmc.b6c{border-width:3px!important;border-radius:16px!important}
-@media (max-width:900px){.fmap .fmc.b6c:not(.b6w) .b6-ill{display:block;height:84px;margin:-2px -2px 4px;border-radius:10px;background:var(--b6img) center/contain no-repeat,color-mix(in srgb,var(--k,#2A8B8D) 10%,#fff)}}
+@media (max-width:900px){.fmap .fmc.b6c:not(.b6w) .b6-ill{display:block;height:84px;margin:-2px -2px 4px;border-radius:10px;background:var(--b6img) center/contain no-repeat,color-mix(in srgb,var(--k,#217B7D) 10%,#fff)}}
 /* cabecera de la ventana: franja de la rampa (escalones que se vuelven rampa) */
 .pgw-bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;pointer-events:none;
- background:linear-gradient(90deg,#D9822B 0 16%,#7B5BC4 16% 32%,#F4BE1A 32% 50%,#2F6FB0 50% 66%,#C0432F 66% 83%,#2E9E5B 83% 100%)}
+ background:linear-gradient(90deg,#B5601A 0 16%,#7B5BC4 16% 32%,#F4BE1A 32% 50%,#2F6FB0 50% 66%,#C0432F 66% 83%,#1F7542 83% 100%)}
 .pgw-bar{position:fixed}
 .b6t{display:flex;gap:6px;align-items:center;flex:none}
 .b6t .b6b{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:4px;height:32px;min-width:36px;justify-content:center;padding:0 10px;border-radius:999px;background:#fff;color:var(--k,#1D6466);font:900 .82rem "Nunito",sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.18)}
@@ -5867,7 +5867,7 @@ html.b6-big .pgw-on{top:calc(.6vh + 54px)!important;bottom:calc(.6vh + 50px)!imp
 .pgw-on .p5s-h .n,.p5s-h .n{border-radius:12px!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
 .p5i-h{align-items:center}
 .p5i-h>i{border-radius:9px!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
-.p5i-h .b6-i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c,#2A8B8D) 14%,#fff);color:var(--cd,var(--c,#1D6466));margin-inline-end:2px}
+.p5i-h .b6-i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c,#217B7D) 14%,#fff);color:var(--cd,var(--c,#1D6466));margin-inline-end:2px}
 .p5i-h .b6-i svg{width:20px;height:20px}
 .p5i.open>.p5i-h .b6-i{background:rgba(255,255,255,.22);color:#fff}
 .pgw-on .p5i{border-radius:14px!important;overflow:hidden;box-shadow:0 2px 0 rgba(11,37,69,.06)}
@@ -5875,7 +5875,7 @@ html.b6-big .pgw-on{top:calc(.6vh + 54px)!important;bottom:calc(.6vh + 50px)!imp
 body.pgw-b6fam .pgw-on .p5i-c{font-size:1.06rem;line-height:1.7}
 body.pgw-b6fam .pgw-on .p5i-c p{max-width:76ch}
 body.pgw-b6fam .pgw-on .p5i-c li{margin-block:4px}
-body.pgw-b6fam .pgw-on .p5i-c ul>li::marker{color:var(--c,#2A8B8D);font-size:1.15em}
+body.pgw-b6fam .pgw-on .p5i-c ul>li::marker{color:var(--c,#217B7D);font-size:1.15em}
 body.pgw-b6fam .pgw-on .box{border-radius:14px!important;border-left-width:6px!important}
 @media print{.b6t,.pgw-bar::after,.fmap .fmc .b6-ill,.p5i-h .b6-i{display:none!important}}
 </style>
@@ -5945,6 +5945,189 @@ var q=0;function run(){if(q)return;q=requestAnimationFrame(function(){q=0;ills()
 if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);
 addEventListener("load",run);addEventListener("resize",run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["dir","hidden"]});
+})();
+</script>
+<style id="sumamos-pantallas">/* SUMAMOS · capa común "pantallas" (dic. 2026) — pantallas interactivas y táctiles */
+
+/* ---- Modo pantalla baja: la página se desplaza y nada se recorta ---- */
+html.sm-baja{scroll-behavior:auto}
+html.sm-baja body{overflow-x:hidden}
+
+/* ---- Táctil: zonas de pulsación cómodas (pantallas interactivas, tabletas) ---- */
+@media (pointer:coarse){
+  .v8-m-x button,.v8-m-x a{width:40px!important;height:40px!important}
+  .v8-m-x{transform:none!important}
+}
+
+/* ---- PANEL PRINCIPAL (index.html) ---- */
+/* Bloques: el título nunca pasa por debajo de la ilustración */
+@media (min-width:700px){
+  .v8-bk b,.v8-bk small{position:relative;z-index:1;text-wrap:balance;
+    padding-right:calc(clamp(48px,10.5vh,124px) + 14px)!important}
+}
+/* Camino de cabecera: etiquetas en dos líneas como máximo, sin salirse */
+.v8-st{min-width:0}
+.v8-st .l{max-width:calc(100% + 22px)!important;text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none}
+.v8-stops{padding-inline:4px}
+/* Fichas de material: copiar y WhatsApp no tapan el texto */
+.v9r-ini .v9-b{padding-right:76px}
+.v9-m .v9-b>.v9-t{padding-right:4px}
+/* "ABRIR" siempre en horizontal */
+.v9r-ini .v9-go{writing-mode:horizontal-tb!important;padding:8px 14px!important;white-space:nowrap}
+/* Cabecera compacta con camino: en anchos medios, el camino pasa a su propia fila */
+@media (max-width:1100px) and (min-width:700px){
+  body.m8-aud .v8-hin,body.m8-blk .v8-hin{grid-template-columns:1fr!important;gap:6px!important}
+}
+/* GUÍAS: el lema manuscrito de la cabecera no tapa el título en anchos medios */
+@media (max-width:1100px){ header .lema{display:none!important} }
+/* Pantallas anchas y bajas: textos del panel con tamaño mínimo legible */
+@media (min-width:900px) and (max-height:760px){
+  .v8-st .l{font-size:.68rem!important;padding:2px 6px!important}
+  .v8-bk b{font-size:clamp(1.05rem,1.35vw,1.4rem)!important}
+  .v8-bk small{font-size:.7rem!important}
+}
+</style>
+<script id="sumamos-pantallas-js">/* SUMAMOS · capa común "pantallas" (dic. 2026)
+   1) Modo PANTALLA BAJA: en pantallas anchas pero bajas (pantallas interactivas
+      de aula con Chrome, favoritos y barra de Windows), las guías dejan de
+      recortar paneles y pasan a desplazarse como una página normal.
+   2) Etiquetas de formularios: asocia cada <label> visible con su campo.
+   No modifica el contenido. En pantallas normales y en móvil no cambia nada. */
+(function () {
+  if (window.__smPantallas) return; window.__smPantallas = 1;
+  var H = document.documentElement;
+  var UMBRAL = 760;            // alto útil por debajo del cual se activa
+  var SKIP = /^(IMG|SVG|CANVAS|VIDEO|AUDIO|IFRAME|INPUT|SELECT|TEXTAREA|BUTTON|OPTION|PICTURE|svg)$/;
+
+  function esBaja() {
+    try { if (localStorage.getItem('sm-pantalla') === 'normal') return false;
+          if (localStorage.getItem('sm-pantalla') === 'baja') return true; } catch (e) {}
+    return innerWidth >= 700 && innerHeight < UMBRAL;
+  }
+  function guarda(el) { if (!el.hasAttribute('data-smb')) el.setAttribute('data-smb', el.style.cssText); }
+  function pon(el, p, v) { el.style.setProperty(p, v, 'important'); }
+
+  function dentroDeCapa(el) {        /* ventanas emergentes: se dejan como están */
+    for (var n = el; n && n !== document.body; n = n.parentElement) {
+      var cs = getComputedStyle(n);
+      if (cs.position === 'fixed') return true;
+      if (n.getAttribute && (n.getAttribute('role') === 'dialog' || n.tagName === 'DIALOG')) return true;
+    }
+    return false;
+  }
+
+  function libera(el) {
+    guarda(el);
+    pon(el, 'height', 'auto'); pon(el, 'max-height', 'none');
+    pon(el, 'overflow-y', 'visible');
+    var cs = getComputedStyle(el);
+    if (cs.overflowX === 'hidden' || cs.overflowX === 'auto') pon(el, 'overflow-x', 'clip');
+    if (cs.position === 'sticky') pon(el, 'position', 'static');
+  }
+
+  function pasada() {
+    var cambios = 0, todos = document.body.querySelectorAll('*');
+    for (var i = 0; i < todos.length; i++) {
+      var el = todos[i];
+      if (SKIP.test(el.tagName) || el.hasAttribute('data-smb')) continue;
+      if (el.closest('svg')) continue;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.position === 'absolute' || cs.position === 'fixed') continue;
+      var oy = cs.overflowY;
+      /* solo lo que está RECORTADO (oculto sin poder desplazarse) */
+      if (oy !== 'hidden' && oy !== 'clip') continue;
+      if (cs.whiteSpace === 'nowrap' || (cs.webkitLineClamp && cs.webkitLineClamp !== 'none')) continue;
+      if (el.clientHeight < 40 || el.scrollHeight <= el.clientHeight + 4) continue;
+      if (dentroDeCapa(el)) continue;
+      var antes = el.clientHeight;
+      libera(el);
+      /* si al liberarlo se encoge (dibujos montados por capas), se deja como estaba */
+      if (el.offsetHeight < antes) { el.style.cssText = el.getAttribute('data-smb'); el.setAttribute('data-smb-no', ''); continue; }
+      cambios++;
+      for (var p = el.parentElement; p && p !== H; p = p.parentElement) {
+        if (p.hasAttribute('data-smb')) continue;
+        var pc = getComputedStyle(p);
+        if (pc.overflowY !== 'visible' || /px/.test(p.style.height) || pc.height === innerHeight + 'px' ||
+            parseFloat(pc.height) >= innerHeight - 2 || pc.position === 'sticky') { libera(p); cambios++; }
+      }
+    }
+    /* barras pegajosas altas: que se vayan al desplazar */
+    var st = document.body.querySelectorAll('*');
+    for (var j = 0; j < st.length; j++) {
+      var s = st[j]; if (s.hasAttribute('data-smb') || SKIP.test(s.tagName)) continue;
+      var c = getComputedStyle(s);
+      if (c.position === 'sticky' && s.offsetHeight > innerHeight * 0.3) { guarda(s); pon(s, 'position', 'static'); cambios++; }
+    }
+    return cambios;
+  }
+
+  function restaura() {
+    var l = document.querySelectorAll('[data-smb]');
+    for (var i = 0; i < l.length; i++) { l[i].style.cssText = l[i].getAttribute('data-smb'); l[i].removeAttribute('data-smb'); }
+  }
+
+  var trabajando = false;
+  function aplica() {
+    if (trabajando || !document.body) return; trabajando = true;
+    try {
+      if (!esBaja()) { if (H.classList.contains('sm-baja')) restaura(); H.classList.remove('sm-baja'); }
+      else {
+        H.classList.add('sm-baja');
+        guarda(H); guarda(document.body);
+        pon(H, 'height', 'auto'); pon(H, 'overflow-y', 'auto');
+        pon(document.body, 'height', 'auto'); pon(document.body, 'overflow-y', 'visible');
+        for (var k = 0; k < 4 && pasada(); k++) {}
+      }
+    } finally { setTimeout(function () { trabajando = false; }, 30); }
+  }
+
+  var t; function pronto(ms) { clearTimeout(t); t = setTimeout(aplica, ms || 180); }
+
+  /* ---------- etiquetas de formulario ---------- */
+  var nid = 0;
+  function etiquetas(raiz) {
+    var ls = (raiz || document).querySelectorAll('label:not([for])');
+    for (var i = 0; i < ls.length; i++) {
+      var lb = ls[i];
+      if (lb.querySelector('input,select,textarea')) continue;
+      var c = lb.nextElementSibling;
+      while (c && c.tagName === 'BR') c = c.nextElementSibling;
+      if (c && !/^(INPUT|SELECT|TEXTAREA)$/.test(c.tagName)) c = c.querySelector && c.querySelector(':scope > input,:scope > select,:scope > textarea');
+      if (!c || !/^(INPUT|SELECT|TEXTAREA)$/.test(c.tagName) || /hidden|checkbox|radio/.test(c.type)) continue;
+      if (!c.id) c.id = 'sm-campo-' + (++nid);
+      lb.htmlFor = c.id;
+    }
+    var cs = (raiz || document).querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea');
+    for (var j = 0; j < cs.length; j++) {
+      var f = cs[j];
+      if (f.labels && f.labels.length) continue;
+      if (f.getAttribute('aria-label') || f.getAttribute('aria-labelledby') || f.title || f.placeholder) continue;
+      var txt = '', celda = f.closest('td,th,.form-group,.field-group,.campo-linea,li,p');
+      if (celda) {
+        var tr = f.closest('tr');
+        if (tr && tr.cells && tr.cells[0] && tr.cells[0] !== celda) txt = tr.cells[0].textContent;
+        if (!txt) txt = celda.textContent;
+      }
+      txt = (txt || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+      f.setAttribute('aria-label', txt || 'Campo de texto');
+    }
+  }
+
+  function inicio() {
+    etiquetas(); aplica();
+    addEventListener('resize', function () { pronto(250); });
+    addEventListener('hashchange', function () { pronto(120); });
+    document.addEventListener('click', function () { pronto(350); }, true);
+    addEventListener('load', function () { pronto(300); etiquetas(); });
+    try {
+      new MutationObserver(function (m) {
+        if (trabajando) return;
+        for (var i = 0; i < m.length; i++) if (m[i].type === 'childList' && m[i].addedNodes.length) { etiquetas(); break; }
+        if (H.classList.contains('sm-baja')) pronto(220);
+      }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'open'] });
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicio); else inicio();
 })();
 </script>
 </body>

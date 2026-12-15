@@ -45,7 +45,7 @@
     --blanco: #FFFFFF;
     --rojo: #C0392B;
     --ambar: #E67E22;
-    --verde: #27AE60;
+    --verde: #1E8449;
   }
   .orig *{ box-sizing: border-box; margin: 0; padding: 0; }
   .orig{
@@ -111,7 +111,7 @@
   .orig .final-actions .fa-title{ font-size: 15px; font-weight: bold; color: var(--azul-oscuro); margin-bottom: 14px; }
   .orig .final-actions .fa-buttons{ display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
   .orig .final-actions .fa-hint{ font-size: 11px; color: #667; margin-top: 12px; line-height: 1.5; }
-  .orig .btn-save{ background: #27ae60; color: #fff; }
+  .orig .btn-save{ background: #1E8449; color: #fff; }
   .orig .btn-save:hover{ background: #219150; }
   .orig .btn-load{ background: #5b7a8c; color: #fff; }
   .orig .btn-load:hover{ background: #4a6675; }
@@ -262,10 +262,10 @@
   }
   .orig .tri-radio label:hover{ border-color: var(--turquesa); }
   .orig .tri-radio input[type="radio"]{ accent-color: var(--turquesa); }
-  .orig .tri-radio label.si{ border-color: #27ae60; }
+  .orig .tri-radio label.si{ border-color: #1E8449; }
   .orig .tri-radio label.ep{ border-color: #e67e22; }
   .orig .tri-radio label.no{ border-color: #c0392b; }
-  .orig .tri-radio input[type="radio"]:checked + span.si-txt{ color: #27ae60; font-weight: bold; }
+  .orig .tri-radio input[type="radio"]:checked + span.si-txt{ color: #1E8449; font-weight: bold; }
   .orig .tri-radio.resp3{ justify-content: flex-start; gap: 6px; flex-wrap: wrap; }
   .orig .otra-input{ flex: 1 1 110px; min-width: 90px; font-size: 11px; padding: 3px 6px; border: 1px solid #ddd; border-radius: 4px; font-family: Arial; }
   .orig .otra-input:focus{ border-color: var(--turquesa); outline: none; }
@@ -304,12 +304,12 @@
     cursor: pointer; transition: all 0.2s;
     border: 2px solid transparent;
   }
-  .orig .semaforo-card.verde{ background: #eafaf1; border-color: #27ae60; }
+  .orig .semaforo-card.verde{ background: #eafaf1; border-color: #1E8449; }
   .orig .semaforo-card.ambar{ background: #fef9e7; border-color: #e67e22; }
   .orig .semaforo-card.rojo{ background: #fdf0ee; border-color: #c0392b; }
   .orig .semaforo-card.selected{ box-shadow: 0 0 0 3px rgba(0,0,0,0.15); transform: scale(1.02); }
   .orig .semaforo-card h4{ font-size: 13px; font-weight: bold; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
-  .orig .semaforo-card.verde h4{ color: #27ae60; }
+  .orig .semaforo-card.verde h4{ color: #1E8449; }
   .orig .semaforo-card.ambar h4{ color: #e67e22; }
   .orig .semaforo-card.rojo h4{ color: #c0392b; }
   .orig .semaforo-card p{ font-size: 11px; color: #555; line-height: 1.4; margin-bottom: 6px; }
@@ -421,15 +421,15 @@ body.lang-ar .orig .subsection{border-left:none;border-right:3px solid var(--tur
 
 :root{
   --bg:#F7F8F4; --surface:#FFFFFF; --surface2:#F3F1E6; --fg:#1C2A2E; --muted:#4F6166; --line:#E3DFCB;
-  --teal:#2A8B8D; --tealD:#1E6466; --tealL:#E1F1F1; --tq:#48C5C7; --navy:#0B2545;
+  --teal:#217B7D; --tealD:#1E6466; --tealL:#E1F1F1; --tq:#48C5C7; --navy:#0B2545;
   --acc:#F4BE1A; --accL:#FFF4CC; --accD:#7A5800; --accDD:#E39B00; --accT:#9A6E00;
-  --or:#D9822B; --orD:#9A5410; --orL:#FBEBD9;
+  --or:#B5601A; --orD:#9A5410; --orL:#FBEBD9;
   --c1:#F4BE1A; --c1d:#7A5800; --c1l:#FFF4CC; --c1t:#3B2A00;
-  --c2:#D9822B; --c2d:#8A4A0E; --c2l:#FBEBD9;
-  --c3:#2A8B8D; --c3d:#1E6466; --c3l:#DDF3F3;
-  --c4:#3A7FC1; --c4d:#235B92; --c4l:#E0ECF8;
-  --c5:#C9536A; --c5d:#93344A; --c5l:#F9E3E8;
-  --green:#16A34A; --amber:#F59E0B; --red:#DC2626;
+  --c2:#B5601A; --c2d:#8A4A0E; --c2l:#FBEBD9;
+  --c3:#217B7D; --c3d:#1E6466; --c3l:#DDF3F3;
+  --c4:#3274B0; --c4d:#235B92; --c4l:#E0ECF8;
+  --c5:#B8475E; --c5d:#93344A; --c5l:#F9E3E8;
+  --green:#15803D; --amber:#F59E0B; --red:#DC2626;
   --shadow:0 1px 2px rgba(60,50,10,.06),0 6px 18px rgba(60,50,10,.08);
   --f-display:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif;
   --f-body:"Nunito Sans","Segoe UI",system-ui,-apple-system,sans-serif;
@@ -836,7 +836,7 @@ svg.road .e{stroke:#fff}svg.road .a{stroke:#4E6470}svg.road .t{stroke:var(--acc)
 
 .orig .toolbar{top:var(--qbar,120px)!important;z-index:25}
 .orig .doc-footer{display:none}
-.orig #lang-bar{background:linear-gradient(90deg,#296272,#2A8B8D)!important}
+.orig #lang-bar{background:linear-gradient(90deg,#296272,#217B7D)!important}
 @media (max-width:640px){.orig .toolbar{position:static!important}}
 
 </style>
@@ -891,9 +891,9 @@ svg.road .t{stroke:var(--acc);opacity:.6}
 .pf-ft .ft-lic a{color:#1D6466;font-weight:700}
 .pf-ft .ft-ar{display:none;direction:rtl}
 html[lang="ar"] .pf-ft .ft-ar{display:block}html[lang="ar"] .pf-ft .ft-es{display:none}
-.pf-ft .ft-bar{background:#2A8B8D;color:#fff;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;padding:8px 16px;font-size:.78rem;line-height:1.3}
+.pf-ft .ft-bar{background:#217B7D;color:#fff;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;padding:8px 16px;font-size:.78rem;line-height:1.3}
 @media print{.pf-ft,.pf-back{display:none!important}}
-.pf-back{display:inline-flex;align-items:center;gap:6px;margin-left:auto;border:2px solid #2A8B8D;background:#fff;color:#296272;border-radius:999px;padding:6px 14px;font:800 .88rem "Nunito",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.pf-back{display:inline-flex;align-items:center;gap:6px;margin-left:auto;border:2px solid #217B7D;background:#fff;color:#296272;border-radius:999px;padding:6px 14px;font:800 .88rem "Nunito",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
 .pf-back:hover{background:#E3F4F4}
 .pf-back.pf-fix{position:sticky;top:6px;z-index:50;margin:6px 12px}
 </style>
@@ -909,12 +909,12 @@ body.pq #hero,body.pq #volver,body.pq .idx-fab,body.pq .idx-veil{display:none!im
 .pq-s{font:900 clamp(1.3rem,3.4vh,1.9rem)/1 "Nunito",system-ui,sans-serif;color:#0B2545}
 .pq-eq{font:900 1.35rem/1 "Nunito",sans-serif;color:#F4BE1A}
 .pq-t5{display:flex;flex-direction:column;gap:2px;line-height:1.05;min-width:0}
-.pq-k{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;color:#fff;border-radius:999px;padding:2px 12px;font:900 .8rem/1.3 "Nunito",sans-serif;letter-spacing:.08em;background:#2A8B8D}
+.pq-k{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;color:#fff;border-radius:999px;padding:2px 12px;font:900 .8rem/1.3 "Nunito",sans-serif;letter-spacing:.08em;background:#217B7D}
 .pq-k.fam{background:#C2562E}
 .pq-t5 b{font:900 clamp(1.1rem,3vh,1.6rem)/1.05 "Nunito",sans-serif;color:var(--pqD,#7A5800)}
 .pq-t5 small{font:800 .88rem/1.2 "Nunito",sans-serif;color:#1E6466}
 .pq-hand{font:700 clamp(1.05rem,2.5vh,1.4rem) "Caveat",cursive;color:var(--pqD,#7A5800);transform:rotate(-1.5deg)}
-.pq-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:2px solid #2A8B8D;background:#fff;color:#296272;border-radius:999px;padding:5px 13px;font:800 .84rem "Nunito",sans-serif;white-space:nowrap}
+.pq-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:2px solid #217B7D;background:#fff;color:#296272;border-radius:999px;padding:5px 13px;font:800 .84rem "Nunito",sans-serif;white-space:nowrap}
 .pq-btn:hover,.pq-btn:focus-visible{background:#E3F4F4}
 .pq-btn.mob{display:none}
 #pqApp>.wrap.layout{flex:1;min-height:0;display:grid!important;grid-template-columns:230px minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:16px!important;padding-top:10px!important;padding-bottom:8px!important;margin:0 auto!important;max-width:1480px;width:100%;box-sizing:border-box}
@@ -926,7 +926,7 @@ body.pq #hero,body.pq #volver,body.pq .idx-fab,body.pq .idx-veil{display:none!im
 #pqApp main#view>#content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0!important}
 .pq-nav{flex:none;display:flex;gap:8px;justify-content:space-between;align-items:center;background:#fff;border:1px solid #D6E6E6;border-radius:14px;padding:6px 10px}
 .pq-nav span{font:800 .84rem "Nunito",sans-serif;color:#1E6466}
-.pq-nb{all:unset;cursor:pointer;border:2px solid #2A8B8D;color:#1D6466;border-radius:999px;padding:4px 12px;font:800 .82rem "Nunito",sans-serif;background:#fff;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pq-nb{all:unset;cursor:pointer;border:2px solid #217B7D;color:#1D6466;border-radius:999px;padding:4px 12px;font:800 .82rem "Nunito",sans-serif;background:#fff;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pq-nb[disabled]{opacity:.35;cursor:default}
 body.pq.pq-sec #content .pq-off{display:none!important}
 #pqApp>.pf-ft{flex:none;margin:0!important}
@@ -968,7 +968,7 @@ p.ft-ara a{color:#1D6466}
   <div class="h-sum">SUMAMOS</div><div class="h-name">ADAPTACIÓN 3 AÑOS</div><p class="h-sub">Entrevista de acogida con la familia</p>
   <span class="qtype fam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Entrevista con familias</span>
   <div class="h-back"><a class="btn" href="../index.html#acogida">← Volver al panel de materiales</a></div>
- </div><div class="hero-art"><div class="ilus" style="border:0;background:none"><svg class="ill-svg" viewBox="0 0 400 260" role="img" aria-label="Tutora conversando con una madre y su hijo" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="260" rx="18" fill="#FBEBD9"/><rect y="205" width="400" height="55" fill="#F3E8D2"/><rect x="115" y="170" width="170" height="7" rx="3" fill="#D9822B"/><rect x="123" y="177" width="5" height="45" fill="#2C3440"/><rect x="272" y="177" width="5" height="45" fill="#2C3440"/><rect x="80" y="40" width="60" height="32" rx="10" fill="#fff" stroke="#2C3440" stroke-width="2"/><path d="M92,71 l-4,10 l12,-10" fill="#fff" stroke="#2C3440" stroke-width="2" stroke-linejoin="round"/><rect x="91" y="69.5" width="10" height="3" fill="#fff"/><circle cx="100" cy="56" r="3" fill="#E8735A"/><circle cx="110" cy="56" r="3" fill="#F4BE1A"/><circle cx="120" cy="56" r="3" fill="#48C5C7"/><rect x="255" y="44" width="60" height="32" rx="10" fill="#fff" stroke="#2C3440" stroke-width="2"/><path d="M297,75 l-4,10 l12,-10" fill="#fff" stroke="#2C3440" stroke-width="2" stroke-linejoin="round"/><rect x="296" y="73.5" width="10" height="3" fill="#fff"/><circle cx="275" cy="60" r="3" fill="#E8735A"/><circle cx="285" cy="60" r="3" fill="#F4BE1A"/><circle cx="295" cy="60" r="3" fill="#48C5C7"/><g transform="translate(105 222) scale(1)"><rect x="-8" y="-38" width="6.5" height="38" rx="2.5" fill="#2C3440"/><rect x="1.5" y="-38" width="6.5" height="38" rx="2.5" fill="#2C3440"/><rect x="-17" y="-70" width="5.5" height="30" rx="2.7" fill="#2A8B8D"/><rect x="11.5" y="-70" width="5.5" height="26" rx="2.7" fill="#2A8B8D" transform="rotate(-70 14 -68)"/><rect x="-12" y="-74" width="24" height="40" rx="9" fill="#2A8B8D"/><circle cx="0" cy="-86" r="11" fill="#E0A97E"/><path d="M-11.5,-85 A11.5,11.5 0 0 1 11.5,-85 L11.5,-83 Q0,-91 -11.5,-83 Z" fill="#2B2B2B"/><circle cx="0" cy="-99" r="5.5" fill="#2B2B2B"/><circle cx="-3.6" cy="-84" r="1.4" fill="#2C3440"/><circle cx="3.6" cy="-84" r="1.4" fill="#2C3440"/><path d="M-3,-80.5 Q0,-77.5 3,-80.5" fill="none" stroke="#2C3440" stroke-width="1.3" stroke-linecap="round"/></g><g transform="translate(285 222) scale(1)"><rect x="-8" y="-38" width="6.5" height="38" rx="2.5" fill="#2C3440"/><rect x="1.5" y="-38" width="6.5" height="38" rx="2.5" fill="#2C3440"/><rect x="-17" y="-70" width="5.5" height="30" rx="2.7" fill="#7563B0"/><rect x="11.5" y="-70" width="5.5" height="26" rx="2.7" fill="#7563B0" transform="rotate(-70 14 -68)"/><rect x="-12" y="-74" width="24" height="40" rx="9" fill="#7563B0"/><path d="M-15,-86 a15,15 0 0 1 30,0 L15,-66 Q0,-60 -15,-66 Z" fill="#7563B0"/><circle cx="0" cy="-85" r="8.5" fill="#B57A52"/><circle cx="-3.6" cy="-84" r="1.4" fill="#2C3440"/><circle cx="3.6" cy="-84" r="1.4" fill="#2C3440"/><path d="M-3,-80.5 Q0,-77.5 3,-80.5" fill="none" stroke="#2C3440" stroke-width="1.3" stroke-linecap="round"/></g><g transform="translate(320 222) scale(0.68)"><rect x="-8" y="-38" width="6.5" height="38" rx="2.5" fill="#2C3440"/><rect x="1.5" y="-38" width="6.5" height="38" rx="2.5" fill="#2C3440"/><rect x="-17" y="-70" width="5.5" height="30" rx="2.7" fill="#F4BE1A"/><rect x="11.5" y="-70" width="5.5" height="30" rx="2.7" fill="#F4BE1A"/><rect x="-12" y="-74" width="24" height="40" rx="9" fill="#F4BE1A"/><circle cx="0" cy="-86" r="11" fill="#B57A52"/><circle cx="-9" cy="-92" r="5" fill="#1E1E1E"/><circle cx="-4" cy="-97" r="5" fill="#1E1E1E"/><circle cx="3" cy="-97" r="5" fill="#1E1E1E"/><circle cx="9" cy="-92" r="5" fill="#1E1E1E"/><circle cx="11" cy="-86" r="5" fill="#1E1E1E"/><circle cx="-11" cy="-86" r="5" fill="#1E1E1E"/><circle cx="-3.6" cy="-84" r="1.4" fill="#2C3440"/><circle cx="3.6" cy="-84" r="1.4" fill="#2C3440"/><path d="M-3,-80.5 Q0,-77.5 3,-80.5" fill="none" stroke="#2C3440" stroke-width="1.3" stroke-linecap="round"/></g><rect x="180" y="140" width="40" height="30" rx="8" fill="#fff" stroke="#2C3440" stroke-width="3"/><rect x="188.0" y="135" width="24" height="10" rx="3" fill="#2C3440"/><path d="M189,160 l3,3 l6,-7" fill="none" stroke="#4C9A5A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="202" y="158" width="8" height="4" rx="2" fill="#C9D3D6"/><path d="M189,162 l3,3 l6,-7" fill="none" stroke="#F4BE1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="202" y="160" width="8" height="4" rx="2" fill="#C9D3D6"/><path d="M200,31 C201.1,38.9 201.1,40 209,40 C201.1,41.1 201.1,41.1 200,49 C198.9,41.1 198.9,41.1 191,40 C198.9,40 198.9,38.9 200,31Z" fill="#E8A92E"/></svg></div><div class="lema">¡nadie le conoce mejor que su familia!</div></div></div></section>
+ </div><div class="hero-art"><div class="ilus" style="border:0;background:none"><svg class="ill-svg" viewBox="0 0 400 260" role="img" aria-label="Tutora conversando con una madre y su hijo" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="260" rx="18" fill="#FBEBD9"/><rect y="205" width="400" height="55" fill="#F3E8D2"/><rect x="115" y="170" width="170" height="7" rx="3" fill="#B5601A"/><rect x="123" y="177" width="5" height="45" fill="#2C3440"/><rect x="272" y="177" width="5" height="45" fill="#2C3440"/><rect x="80" y="40" width="60" height="32" rx="10" fill="#fff" stroke="#2C3440" stroke-width="2"/><path d="M92,71 l-4,10 l12,-10" fill="#fff" stroke="#2C3440" stroke-width="2" stroke-linejoin="round"/><rect x="91" y="69.5" width="10" height="3" fill="#fff"/><circle cx="100" cy="56" r="3" fill="#E8735A"/><circle cx="110" cy="56" r="3" fill="#F4BE1A"/><circle cx="120" cy="56" r="3" fill="#48C5C7"/><rect x="255" y="44" width="60" height="32" rx="10" fill="#fff" stroke="#2C3440" stroke-width="2"/><path d="M297,75 l-4,10 l12,-10" fill="#fff" stroke="#2C3440" stroke-width="2" stroke-linejoin="round"/><rect x="296" y="73.5" width="10" height="3" fill="#fff"/><circle cx="275" cy="60" r="3" fill="#E8735A"/><circle cx="285" cy="60" r="3" fill="#F4BE1A"/><circle cx="295" cy="60" r="3" fill="#48C5C7"/><g transform="translate(105 222) scale(1)"><rect x="-8" y="-38" width="6.5" height="38" rx="2.5" fill="#2C3440"/><rect x="1.5" y="-38" width="6.5" height="38" rx="2.5" fill="#2C3440"/><rect x="-17" y="-70" width="5.5" height="30" rx="2.7" fill="#217B7D"/><rect x="11.5" y="-70" width="5.5" height="26" rx="2.7" fill="#217B7D" transform="rotate(-70 14 -68)"/><rect x="-12" y="-74" width="24" height="40" rx="9" fill="#217B7D"/><circle cx="0" cy="-86" r="11" fill="#E0A97E"/><path d="M-11.5,-85 A11.5,11.5 0 0 1 11.5,-85 L11.5,-83 Q0,-91 -11.5,-83 Z" fill="#2B2B2B"/><circle cx="0" cy="-99" r="5.5" fill="#2B2B2B"/><circle cx="-3.6" cy="-84" r="1.4" fill="#2C3440"/><circle cx="3.6" cy="-84" r="1.4" fill="#2C3440"/><path d="M-3,-80.5 Q0,-77.5 3,-80.5" fill="none" stroke="#2C3440" stroke-width="1.3" stroke-linecap="round"/></g><g transform="translate(285 222) scale(1)"><rect x="-8" y="-38" width="6.5" height="38" rx="2.5" fill="#2C3440"/><rect x="1.5" y="-38" width="6.5" height="38" rx="2.5" fill="#2C3440"/><rect x="-17" y="-70" width="5.5" height="30" rx="2.7" fill="#7563B0"/><rect x="11.5" y="-70" width="5.5" height="26" rx="2.7" fill="#7563B0" transform="rotate(-70 14 -68)"/><rect x="-12" y="-74" width="24" height="40" rx="9" fill="#7563B0"/><path d="M-15,-86 a15,15 0 0 1 30,0 L15,-66 Q0,-60 -15,-66 Z" fill="#7563B0"/><circle cx="0" cy="-85" r="8.5" fill="#B57A52"/><circle cx="-3.6" cy="-84" r="1.4" fill="#2C3440"/><circle cx="3.6" cy="-84" r="1.4" fill="#2C3440"/><path d="M-3,-80.5 Q0,-77.5 3,-80.5" fill="none" stroke="#2C3440" stroke-width="1.3" stroke-linecap="round"/></g><g transform="translate(320 222) scale(0.68)"><rect x="-8" y="-38" width="6.5" height="38" rx="2.5" fill="#2C3440"/><rect x="1.5" y="-38" width="6.5" height="38" rx="2.5" fill="#2C3440"/><rect x="-17" y="-70" width="5.5" height="30" rx="2.7" fill="#F4BE1A"/><rect x="11.5" y="-70" width="5.5" height="30" rx="2.7" fill="#F4BE1A"/><rect x="-12" y="-74" width="24" height="40" rx="9" fill="#F4BE1A"/><circle cx="0" cy="-86" r="11" fill="#B57A52"/><circle cx="-9" cy="-92" r="5" fill="#1E1E1E"/><circle cx="-4" cy="-97" r="5" fill="#1E1E1E"/><circle cx="3" cy="-97" r="5" fill="#1E1E1E"/><circle cx="9" cy="-92" r="5" fill="#1E1E1E"/><circle cx="11" cy="-86" r="5" fill="#1E1E1E"/><circle cx="-11" cy="-86" r="5" fill="#1E1E1E"/><circle cx="-3.6" cy="-84" r="1.4" fill="#2C3440"/><circle cx="3.6" cy="-84" r="1.4" fill="#2C3440"/><path d="M-3,-80.5 Q0,-77.5 3,-80.5" fill="none" stroke="#2C3440" stroke-width="1.3" stroke-linecap="round"/></g><rect x="180" y="140" width="40" height="30" rx="8" fill="#fff" stroke="#2C3440" stroke-width="3"/><rect x="188.0" y="135" width="24" height="10" rx="3" fill="#2C3440"/><path d="M189,160 l3,3 l6,-7" fill="none" stroke="#3D7F49" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="202" y="158" width="8" height="4" rx="2" fill="#C9D3D6"/><path d="M189,162 l3,3 l6,-7" fill="none" stroke="#F4BE1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="202" y="160" width="8" height="4" rx="2" fill="#C9D3D6"/><path d="M200,31 C201.1,38.9 201.1,40 209,40 C201.1,41.1 201.1,41.1 200,49 C198.9,41.1 198.9,41.1 191,40 C198.9,40 198.9,38.9 200,31Z" fill="#E8A92E"/></svg></div><div class="lema">¡nadie le conoce mejor que su familia!</div></div></div></section>
 <div class="wrap layout">
   <aside class="idx sh" aria-label="Índice"><div class="idx-h"><div><b>Índice</b><span class="s">Seis apartados</span></div><button class="idx-x" type="button" aria-label="Cerrar índice">×</button></div><ul id="idx"></ul></aside>
   <div class="idx-veil"></div>
@@ -1035,17 +1035,17 @@ p.ft-ara a{color:#1D6466}
 <div class="section-body" id="s1">
 <div class="form-row">
 <div class="form-group">
-<label class="field-label"><span data-es="">Nombre completo del alumno/a</span><span data-ar="">الاسم الكامل للطالب/ة</span><span data-bg="">Пълно име на ученика/чката</span></label>
+<label class="field-label" for="nombre"><span data-es="">Nombre completo del alumno/a</span><span data-ar="">الاسم الكامل للطالب/ة</span><span data-bg="">Пълно име на ученика/чката</span></label>
 <input data-ph-ar="الاسم" data-ph-bg="Имена" data-ph-es="Nombre y apellidos" id="nombre" oninput="updateProgress()" placeholder="Nombre y apellidos" type="text"/>
 </div>
 <div class="form-group">
-<label class="field-label"><span data-es="">Fecha de nacimiento</span><span data-ar="">تاريخ الميلاد</span><span data-bg="">Дата на раждане</span></label>
+<label class="field-label" for="fecNac"><span data-es="">Fecha de nacimiento</span><span data-ar="">تاريخ الميلاد</span><span data-bg="">Дата на раждане</span></label>
 <input id="fecNac" oninput="updateProgress()" type="date"/>
 </div>
 </div>
 <div class="form-row">
 <div class="form-group">
-<label class="field-label"><span data-es="">Centro educativo</span><span data-ar="">المدرسة</span><span data-bg="">Учебно заведение</span></label>
+<label class="field-label" for="centro"><span data-es="">Centro educativo</span><span data-ar="">المدرسة</span><span data-bg="">Учебно заведение</span></label>
 <select id="centro" onchange="onCentroChange()">
 <option value="">— Seleccionar —</option>
 <optgroup label="Moratalla">
@@ -1087,27 +1087,27 @@ p.ft-ara a{color:#1D6466}
 <input id="centroOtro" oninput="updateProgress()" placeholder="Escriba el nombre completo del centro y la localidad" style="display:none;margin-top:8px;" type="text"/>
 </div>
 <div class="form-group">
-<label class="field-label"><span data-es="">Aula / Curso</span><span data-ar="">الفصل / المستوى</span><span data-bg="">Клас / Ниво</span></label>
+<label class="field-label" for="aula"><span data-es="">Aula / Curso</span><span data-ar="">الفصل / المستوى</span><span data-bg="">Клас / Ниво</span></label>
 <input id="aula" oninput="updateProgress()" placeholder="Ej. Infantil 3A" type="text"/>
 </div>
 </div>
 <div class="form-row">
 <div class="form-group">
-<label class="field-label"><span data-es="">Tutor/a entrevistador/a</span><span data-ar="">المعلم/ة المجري/ة للمقابلة</span><span data-bg="">Учител/ка провеждащ/а интервюто</span></label>
+<label class="field-label" for="tutor"><span data-es="">Tutor/a entrevistador/a</span><span data-ar="">المعلم/ة المجري/ة للمقابلة</span><span data-bg="">Учител/ка провеждащ/а интервюто</span></label>
 <input data-ph-ar="الاسم" data-ph-bg="Имена" data-ph-es="Nombre y apellidos" id="tutor" oninput="updateProgress()" placeholder="Nombre y apellidos" type="text"/>
 </div>
 <div class="form-group">
-<label class="field-label"><span data-es="">Fecha de la entrevista</span><span data-ar="">تاريخ المقابلة</span><span data-bg="">Дата на интервюто</span></label>
+<label class="field-label" for="fecEntrevista"><span data-es="">Fecha de la entrevista</span><span data-ar="">تاريخ المقابلة</span><span data-bg="">Дата на интервюто</span></label>
 <input id="fecEntrevista" oninput="updateProgress()" type="date"/>
 </div>
 </div>
 <div class="form-row">
 <div class="form-group">
-<label class="field-label"><span data-es="">Personas entrevistadas</span><span data-ar="">الأشخاص المقابَلون</span><span data-bg="">Интервюирани лица</span></label>
+<label class="field-label" for="entrevistados"><span data-es="">Personas entrevistadas</span><span data-ar="">الأشخاص المقابَلون</span><span data-bg="">Интервюирани лица</span></label>
 <input data-ph-ar="الأسماء" data-ph-bg="Имена" data-ph-es="Nombres" id="entrevistados" oninput="updateProgress()" placeholder="Nombres" type="text"/>
 </div>
 <div class="form-group">
-<label class="field-label"><span data-es="">Relación con el alumno/a</span><span data-ar="">العلاقة بالطالب/ة</span><span data-bg="">Връзка с ученика/чката</span></label>
+<label class="field-label" for="relacion"><span data-es="">Relación con el alumno/a</span><span data-ar="">العلاقة بالطالب/ة</span><span data-bg="">Връзка с ученика/чката</span></label>
 <input id="relacion" oninput="updateProgress()" placeholder="Ej. Madre, padre, tutor legal" type="text"/>
 </div>
 </div>
@@ -1120,7 +1120,7 @@ p.ft-ara a{color:#1D6466}
 <label class="check-item"><input name="escPrev" onchange="updateProgress()" type="checkbox" value="Escuela Infantil 0-3"/> <span><span data-es="">Escuela Infantil (0-3 años)</span><span data-ar="">روضة أطفال (0-3 سنوات)</span><span data-bg="">Детска ясла (0-3 години)</span></span></label>
 </div>
 <div class="form-group" style="margin-top:10px;">
-<label class="field-label"><span data-es="">Si ha asistido — Nombre del centro y tiempo de asistencia</span><span data-ar="">إذا التحق/ت — اسم المركز ومدة الحضور</span><span data-bg="">Ако е посещавал/а — Име на центъра и период</span></label>
+<label class="field-label" for="centroAnterior"><span data-es="">Si ha asistido — Nombre del centro y tiempo de asistencia</span><span data-ar="">إذا التحق/ت — اسم المركز ومدة الحضور</span><span data-bg="">Ако е посещавал/а — Име на центъра и период</span></label>
 <input id="centroAnterior" oninput="updateProgress()" placeholder="Centro y tiempo de asistencia" type="text"/>
 </div>
 </div>
@@ -1133,14 +1133,14 @@ p.ft-ara a{color:#1D6466}
 <label class="check-item"><input name="hermanos" onchange="updateProgress()" type="radio" value="3.º o más"/> <span><span data-es="">3.º o más</span><span data-ar="">3.º أو أكثر</span><span data-bg="">3-то или повече</span></span></label>
 </div>
 <div class="form-group" style="margin-top:10px;">
-<label class="field-label"><span data-es="">Nº total de hermanos/as</span><span data-ar="">العدد الإجمالي للأشقاء</span><span data-bg="">Общ брой братя и сестри</span></label>
+<label class="field-label" for="numHermanos"><span data-es="">Nº total de hermanos/as</span><span data-ar="">العدد الإجمالي للأشقاء</span><span data-bg="">Общ брой братя и сестри</span></label>
 <input id="numHermanos" oninput="updateProgress()" placeholder="Número" style="max-width:120px;" type="text"/>
 </div>
 </div>
 <div class="subsection">
 <h4><span data-es="">🗣️ Idioma principal en el hogar</span><span data-ar="">🗣️ اللغة الرئيسية في المنزل</span><span data-bg="">🗣️ Основен език в дома</span></h4>
 <div class="form-group">
-<label class="field-label"><span data-es="">Idioma principal que se habla en casa</span><span data-ar="">اللغة الرئيسية المستخدمة في المنزل</span><span data-bg="">Основен език, говорен в дома</span></label>
+<label class="field-label" for="idiomaCasa"><span data-es="">Idioma principal que se habla en casa</span><span data-ar="">اللغة الرئيسية المستخدمة في المنزل</span><span data-bg="">Основен език, говорен в дома</span></label>
 <input data-ph-ar="اللغة" data-ph-bg="Език" data-ph-es="Idioma(s)" id="idiomaCasa" oninput="updateProgress()" placeholder="Idioma(s)" type="text"/>
 </div>
 <div class="form-group">
@@ -1153,7 +1153,7 @@ p.ft-ara a{color:#1D6466}
 </div>
 </div>
 <div class="form-group">
-<label class="field-label"><span data-es="">Zona / región de procedencia</span><span data-ar="">المنطقة / الإقليم الأصلي</span><span data-bg="">Зона / регион на произход</span></label>
+<label class="field-label" for="zonaProc"><span data-es="">Zona / región de procedencia</span><span data-ar="">المنطقة / الإقليم الأصلي</span><span data-bg="">Зона / регион на произход</span></label>
 <input data-ph-ar="المنطقة" data-ph-bg="Регион" data-ph-es="Región" id="zonaProc" oninput="updateProgress()" placeholder="Región" type="text"/>
 </div>
 <div class="form-group">
@@ -1165,7 +1165,7 @@ p.ft-ara a{color:#1D6466}
 <td><span data-es="">¿Comprende su idioma materno?</span><span data-ar="">هل يفهم/تفهم لغته/ها الأم؟</span><span data-bg="">Разбира ли майчиния си език?</span></td>
 <td colspan="3"><div class="tri-radio resp3">
 <label class="si"><input name="comp_materno" type="radio" value="SI"/> SÍ</label>
-<label class="no"><input name="comp_materno" type="radio" value="NO"/> NO</label>
+<label class="no" for="comp_materno_otra"><input name="comp_materno" type="radio" value="NO"/> NO</label>
 <input class="otra-input" data-ph-ar="حالة أخرى" data-ph-bg="Друга ситуация" data-ph-es="Otra situación" id="comp_materno_otra" placeholder="Otra situación" type="text"/>
 </div></td>
 </tr>
@@ -1173,7 +1173,7 @@ p.ft-ara a{color:#1D6466}
 <td><span data-es="">¿Habla su idioma materno?</span><span data-ar="">هل يتحدث/تتحدث لغته/ها الأم؟</span><span data-bg="">Говори ли майчиния си език?</span></td>
 <td colspan="3"><div class="tri-radio resp3">
 <label class="si"><input name="habla_materno" type="radio" value="SI"/> SÍ</label>
-<label class="no"><input name="habla_materno" type="radio" value="NO"/> NO</label>
+<label class="no" for="habla_materno_otra"><input name="habla_materno" type="radio" value="NO"/> NO</label>
 <input class="otra-input" data-ph-ar="حالة أخرى" data-ph-bg="Друга ситуация" data-ph-es="Otra situación" id="habla_materno_otra" placeholder="Otra situación" type="text"/>
 </div></td>
 </tr>
@@ -1181,7 +1181,7 @@ p.ft-ara a{color:#1D6466}
 <td><span data-es="">¿Comprende el castellano?</span><span data-ar="">هل يفهم/تفهم الإسبانية؟</span><span data-bg="">Разбира ли испански?</span></td>
 <td colspan="3"><div class="tri-radio resp3">
 <label class="si"><input name="comp_cast" type="radio" value="SI"/> SÍ</label>
-<label class="no"><input name="comp_cast" type="radio" value="NO"/> NO</label>
+<label class="no" for="comp_cast_otra"><input name="comp_cast" type="radio" value="NO"/> NO</label>
 <input class="otra-input" data-ph-ar="حالة أخرى" data-ph-bg="Друга ситуация" data-ph-es="Otra situación" id="comp_cast_otra" placeholder="Otra situación" type="text"/>
 </div></td>
 </tr>
@@ -1265,7 +1265,7 @@ p.ft-ara a{color:#1D6466}
 </div>
 </div>
 <div class="form-group">
-<label class="field-label"><span data-es="">Observaciones (régimen de visitas, comunicaciones, restricciones…)</span><span data-ar="">ملاحظات (نظام الزيارات، التواصل، القيود...)</span><span data-bg="">Забележки (режим на посещения, комуникации...)</span></label>
+<label class="field-label" for="obsLegal"><span data-es="">Observaciones (régimen de visitas, comunicaciones, restricciones…)</span><span data-ar="">ملاحظات (نظام الزيارات، التواصل، القيود...)</span><span data-bg="">Забележки (режим на посещения, комуникации...)</span></label>
 <textarea data-ph-ar="تفاصيل" data-ph-bg="Детайли..." data-ph-es="Detalles" id="obsLegal" placeholder="Detalles"></textarea>
 </div>
 </div>
@@ -1304,11 +1304,11 @@ p.ft-ara a{color:#1D6466}
 </div>
 </div>
 <div class="form-group">
-<label class="field-label"><span data-es="">Cambios recientes relevantes (mudanza, duelo, nuevo hermano/a, desempleo, separación, enfermedad…)</span><span data-ar="">تغييرات حديثة مهمة (انتقال، حداد، مولود جديد، بطالة، انفصال، مرض...)</span><span data-bg="">Скорошни значими промени (преместване, траур, ново бебе, безработица, раздяла, болест...)</span></label>
+<label class="field-label" for="cambiosRec"><span data-es="">Cambios recientes relevantes (mudanza, duelo, nuevo hermano/a, desempleo, separación, enfermedad…)</span><span data-ar="">تغييرات حديثة مهمة (انتقال، حداد، مولود جديد، بطالة، انفصال، مرض...)</span><span data-bg="">Скорошни значими промени (преместване, траур, ново бебе, безработица, раздяла, болест...)</span></label>
 <textarea data-ph-ar="وصف موجز" data-ph-bg="Кратко описание..." data-ph-es="Breve descripción" id="cambiosRec" placeholder="Breve descripción"></textarea>
 </div>
 <div class="form-group">
-<label class="field-label"><span data-es="">Gestión de la conducta — ¿Qué hacen ante una rabieta, desobediencia o conflicto?</span><span data-ar="">إدارة السلوك — ماذا يفعلون عند نوبة غضب أو عدم طاعة؟</span><span data-bg="">Управление на поведението — Какво правят при избухвания или неподчинение?</span></label>
+<label class="field-label" for="gestConducta"><span data-es="">Gestión de la conducta — ¿Qué hacen ante una rabieta, desobediencia o conflicto?</span><span data-ar="">إدارة السلوك — ماذا يفعلون عند نوبة غضب أو عدم طاعة؟</span><span data-bg="">Управление на поведението — Какво правят при избухвания или неподчинение?</span></label>
 <textarea data-ph-ar="الإجابة" data-ph-bg="Отговор..." data-ph-es="Respuesta" id="gestConducta" placeholder="Respuesta"></textarea>
 </div>
 </div>
@@ -1342,7 +1342,7 @@ p.ft-ara a{color:#1D6466}
 </div>
 </div>
 <div class="form-group">
-<label class="field-label"><span data-es="">Observaciones (avisa para ir al baño / uso autónomo / pañal de día o noche)</span><span data-ar="">ملاحظات (يُعلم للذهاب للحمام / الاستقلالية / الحفاض نهاراً أو ليلاً)</span><span data-bg="">Забележки (уведомява за баня / самостоятелно ползване / пелена)</span></label>
+<label class="field-label" for="obsEsf"><span data-es="">Observaciones (avisa para ir al baño / uso autónomo / pañal de día o noche)</span><span data-ar="">ملاحظات (يُعلم للذهاب للحمام / الاستقلالية / الحفاض نهاراً أو ليلاً)</span><span data-bg="">Забележки (уведомява за баня / самостоятелно ползване / пелена)</span></label>
 <textarea data-ph-ar="تفاصيل" data-ph-bg="Детайли..." data-ph-es="Detalles" id="obsEsf" placeholder="Detalles"></textarea>
 </div>
 </div>
@@ -1357,15 +1357,15 @@ p.ft-ara a{color:#1D6466}
 <div class="subsection">
 <h4><span data-es="">🏥 Salud y antecedentes</span><span data-ar="">🏥 الصحة والسوابق</span><span data-bg="">🏥 Здраве и анамнеза</span></h4>
 <div class="form-group">
-<label class="field-label"><span data-es="">Embarazo y parto — Complicaciones, prematuridad, incubadora, sufrimiento fetal</span><span data-ar="">الحمل والولادة — مضاعفات، خداج، حاضنة، ضائقة جنينية</span><span data-bg="">Бременност и раждане — усложнения, недоносеност, инкубатор</span></label>
+<label class="field-label" for="embarazo"><span data-es="">Embarazo y parto — Complicaciones, prematuridad, incubadora, sufrimiento fetal</span><span data-ar="">الحمل والولادة — مضاعفات، خداج، حاضنة، ضائقة جنينية</span><span data-bg="">Бременност и раждане — усложнения, недоносеност, инкубатор</span></label>
 <textarea data-ph-ar="تفاصيل" data-ph-bg="Детайли..." data-ph-es="Detalles" id="embarazo" placeholder="Detalles"></textarea>
 </div>
 <div class="form-group">
-<label class="field-label"><span data-es="">Salud, alergias, audición y visión — Enfermedades / medicación / otitis de repetición / gafas o audífono</span><span data-ar="">الصحة والحساسية والسمع والبصر — أمراض / أدوية / التهاب أذن متكرر / نظارات أو سماعة</span><span data-bg="">Здраве, алергии, слух и зрение — болести / лекарства / очила или слухов апарат</span></label>
+<label class="field-label" for="salud"><span data-es="">Salud, alergias, audición y visión — Enfermedades / medicación / otitis de repetición / gafas o audífono</span><span data-ar="">الصحة والحساسية والسمع والبصر — أمراض / أدوية / التهاب أذن متكرر / نظارات أو سماعة</span><span data-bg="">Здраве, алергии, слух и зрение — болести / лекарства / очила или слухов апарат</span></label>
 <textarea data-ph-ar="تفاصيل" data-ph-bg="Детайли..." data-ph-es="Detalles" id="salud" placeholder="Detalles"></textarea>
 </div>
 <div class="form-group">
-<label class="field-label"><span data-es="">Antecedentes familiares — Familiares directos con ACNEAE (dificultades de habla, lectura, aprendizaje, TDAH, TEA u otras)</span><span data-ar="">السوابق الأسرية — أقارب مباشرون لديهم صعوبات (كلام، قراءة، تعلم، TDAH، TEA)</span><span data-bg="">Фамилна анамнеза — преки роднини с ACNEAE (трудности в говора, четенето, ученето)</span></label>
+<label class="field-label" for="antecedentes"><span data-es="">Antecedentes familiares — Familiares directos con ACNEAE (dificultades de habla, lectura, aprendizaje, TDAH, TEA u otras)</span><span data-ar="">السوابق الأسرية — أقارب مباشرون لديهم صعوبات (كلام، قراءة، تعلم، TDAH، TEA)</span><span data-bg="">Фамилна анамнеза — преки роднини с ACNEAE (трудности в говора, четенето, ученето)</span></label>
 <textarea data-ph-ar="تفاصيل" data-ph-bg="Детайли..." data-ph-es="Detalles" id="antecedentes" placeholder="Detalles"></textarea>
 </div>
 </div>
@@ -1383,7 +1383,7 @@ p.ft-ara a{color:#1D6466}
 </div>
 </div>
 <div class="form-group">
-<label class="field-label"><span data-es="">Profesional / centro y motivo</span><span data-ar="">المتخصص / المركز والسبب</span><span data-bg="">Специалист / център и причина</span></label>
+<label class="field-label" for="profesional"><span data-es="">Profesional / centro y motivo</span><span data-ar="">المتخصص / المركز والسبب</span><span data-bg="">Специалист / център и причина</span></label>
 <textarea data-ph-ar="تحديد" data-ph-bg="Уточнете..." data-ph-es="Especificar" id="profesional" placeholder="Especificar"></textarea>
 </div>
 <div class="form-row">
@@ -1396,7 +1396,7 @@ p.ft-ara a{color:#1D6466}
 </div>
 </div>
 <div class="form-group">
-<label class="field-label"><span data-es="">Fecha del último informe</span><span data-ar="">تاريخ آخر تقرير</span><span data-bg="">Дата на последния доклад</span></label>
+<label class="field-label" for="fecInforme"><span data-es="">Fecha del último informe</span><span data-ar="">تاريخ آخر تقرير</span><span data-bg="">Дата на последния доклад</span></label>
 <input id="fecInforme" type="date"/>
 </div>
 </div>
@@ -1408,7 +1408,7 @@ p.ft-ara a{color:#1D6466}
 <tbody>
 <tr>
 <td>
-<div class="form-group"><label class="field-label"><span data-es="">Horas/día</span><span data-ar="">ساعات/يوم</span><span data-bg="">Часове/ден</span></label><input id="horasPantalla" placeholder="Ej. 2h" style="max-width:80px" type="text"/></div>
+<div class="form-group"><label class="field-label" for="horasPantalla"><span data-es="">Horas/día</span><span data-ar="">ساعات/يوم</span><span data-bg="">Часове/ден</span></label><input id="horasPantalla" placeholder="Ej. 2h" style="max-width:80px" type="text"/></div>
 <div class="check-group">
 <label class="check-item"><input name="controlPant" type="checkbox" value="Con control parental"/> <span><span data-es="">Con control parental</span><span data-ar="">مع رقابة أبوية</span><span data-bg="">С родителски контрол</span></span></label>
 <label class="check-item"><input name="controlPant" type="checkbox" value="Sin control parental"/> <span><span data-es="">Sin control parental</span><span data-ar="">بدون رقابة أبوية</span><span data-bg="">Без родителски контрол</span></span></label>
@@ -1463,7 +1463,7 @@ p.ft-ara a{color:#1D6466}
 <tbody id="obsDirectaBody"></tbody>
 </table>
 <div class="form-group" style="margin-top:14px;">
-<label class="field-label"><span data-es="">Observaciones cualitativas del/la tutor/a durante la sesión</span><span data-ar="">ملاحظات نوعية من المعلم/ة خلال الجلسة</span><span data-bg="">Качествени наблюдения на учителя по време на сесията</span></label>
+<label class="field-label" for="obsSession"><span data-es="">Observaciones cualitativas del/la tutor/a durante la sesión</span><span data-ar="">ملاحظات نوعية من المعلم/ة خلال الجلسة</span><span data-bg="">Качествени наблюдения на учителя по време на сесията</span></label>
 <textarea data-ph-ar="ملاحظات" data-ph-bg="Наблюдения..." data-ph-es="Observaciones" id="obsSession" placeholder="Observaciones" rows="4"></textarea>
 </div>
 </div>
@@ -1498,11 +1498,11 @@ p.ft-ara a{color:#1D6466}
 </div>
 </div>
 <div class="form-group" style="margin-top:16px;">
-<label class="field-label"><span data-es="">Acuerdos con la familia</span><span data-ar="">الاتفاقيات مع الأسرة</span><span data-bg="">Споразумения със семейството</span></label>
+<label class="field-label" for="acuerdos"><span data-es="">Acuerdos con la familia</span><span data-ar="">الاتفاقيات مع الأسرة</span><span data-bg="">Споразумения със семейството</span></label>
 <textarea data-ph-ar="الاتفاقيات" data-ph-bg="Споразумения..." data-ph-es="Acuerdos" id="acuerdos" placeholder="Acuerdos" rows="4"></textarea>
 </div>
 <div class="form-group">
-<label class="field-label"><span data-es="">Próxima actuación prevista y fecha</span><span data-ar="">الإجراء القادم المخطط والتاريخ</span><span data-bg="">Следващо планирано действие и дата</span></label>
+<label class="field-label" for="proximaActuacion"><span data-es="">Próxima actuación prevista y fecha</span><span data-ar="">الإجراء القادم المخطط والتاريخ</span><span data-bg="">Следващо планирано действие и дата</span></label>
 <input data-ph-ar="الإجراء" data-ph-bg="Действие" data-ph-es="Actuación" id="proximaActuacion" placeholder="Actuación" type="text"/>
 </div>
 <div class="section-divider"></div>
@@ -1700,7 +1700,7 @@ function buildDevTable() {
         <td>${item.ind}</td>
         <td colspan="3"><div class="tri-radio resp3">
           <label class="si"><input type="radio" name="dev${item.idx}" value="SI"> SÍ</label>
-          <label class="no"><input type="radio" name="dev${item.idx}" value="NO"> NO</label>
+          <label class="no" for="dev${item.idx}_otra"><input type="radio" name="dev${item.idx}" value="NO"> NO</label>
           <input type="text" id="dev${item.idx}_otra" class="otra-input" placeholder="${otraPH}" data-ph-es="Otra situación" data-ph-ar="حالة أخرى" data-ph-bg="Друга ситуация">
         </div></td>
       </tr>`;
@@ -1730,7 +1730,7 @@ function buildObsDirectaTable() {
       <td>${item}</td>
       <td colspan="3"><div class="tri-radio resp3">
         <label class="si"><input type="radio" name="obs${i}" value="SI"> SÍ</label>
-        <label class="no"><input type="radio" name="obs${i}" value="NO"> NO</label>
+        <label class="no" for="obs${i}_otra"><input type="radio" name="obs${i}" value="NO"> NO</label>
         <input type="text" id="obs${i}_otra" class="otra-input" placeholder="${obsOtraPH}" data-ph-es="Otra situación" data-ph-ar="حالة أخرى" data-ph-bg="Друга ситуация">
       </div></td>
     </tr>`;
@@ -2358,7 +2358,7 @@ setTimeout(()=>{show(i0);window.dispatchEvent(new Event("resize"))},450);
    - Si se llega desde otro material SUMAMOS, muestra «‹ Volver a …» y devuelve al sitio exacto. */
 (function(CFG){try{
 var K="sm-volver",here=function(){return location.href.split("?")[0].split("#")[0]};
-var css=".sm-link{display:inline-flex;align-items:center;gap:6px;margin:4px 0 2px 6px;padding:4px 11px;border-radius:999px;background:#3A7FC1;color:#fff!important;font:800 .78rem/1.3 Nunito,'Segoe UI',sans-serif;text-decoration:none;vertical-align:middle;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.2)}.sm-link:hover{background:#235B92}.sm-link svg{width:14px;height:14px}"+
+var css=".sm-link{display:inline-flex;align-items:center;gap:6px;margin:4px 0 2px 6px;padding:4px 11px;border-radius:999px;background:#3274B0;color:#fff!important;font:800 .78rem/1.3 Nunito,'Segoe UI',sans-serif;text-decoration:none;vertical-align:middle;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.2)}.sm-link:hover{background:#235B92}.sm-link svg{width:14px;height:14px}"+
 ".sm-back{position:fixed;left:16px;bottom:16px;z-index:9998;display:inline-flex;align-items:center;gap:8px;background:#296272;color:#fff!important;text-decoration:none;font:900 .92rem Nunito,'Segoe UI',sans-serif;padding:11px 17px;border-radius:999px;box-shadow:0 0 0 3px #fff,0 6px 18px rgba(0,0,0,.3);max-width:calc(100vw - 110px)}.sm-back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sm-back:hover{background:#1D4E5C}@media print{.sm-link,.sm-back{display:none!important}}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var LUPA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>';
@@ -2740,7 +2740,7 @@ var RNOM={5:"Cambio de etapa · El puente de bloques",1:"Ruta 1 · Primeros paso
 var R1X={"b1-guia-doc-adaptacion-septiembre":1};
 function pasitos(){
  if(!RUTA1[SELF]&&!R1X[SELF])return;document.documentElement.classList.add("smr-r1");
- var NS="http://www.w3.org/2000/svg",COL=["#2A8B8D","#D9822B","#7563B0"];
+ var NS="http://www.w3.org/2000/svg",COL=["#217B7D","#B5601A","#7563B0"];
  [].forEach.call(document.querySelectorAll("svg.road"),function(svg){
   var a=svg.querySelector("path.a");if(!a)return;var r=svg.getBoundingClientRect();if(!r.width||!r.height)return;
   svg.classList.add("smr-sendero");
@@ -2813,14 +2813,14 @@ new MutationObserver(function(){go()}).observe(document.documentElement,{childLi
 <style id="entrev-ampliar">
 /* «Ampliar para cumplimentar» (10-12-2026): el formulario pasa a ocupar casi toda la pantalla,
    con barra superior (apartado, A− A+, salir) y navegación de apartados abajo. */
-.eq-fbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#2A8B8D;color:#fff;font:800 .95rem var(--f-display,"Nunito",sans-serif);box-shadow:0 3px 0 #1D6466;margin-inline-start:auto}
+.eq-fbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#217B7D;color:#fff;font:800 .95rem var(--f-display,"Nunito",sans-serif);box-shadow:0 3px 0 #1D6466;margin-inline-start:auto}
 .eq-fbtn:hover{filter:brightness(1.06)}.eq-fbtn:focus-visible{outline:3px solid #F4BE1A;outline-offset:2px}
 .eq-fbtn svg{width:18px;height:18px}
 .eq-fbg,.eq-fbar{display:none}
 @media (max-width:900px){.eq-fbtn{display:none!important}}
 html.eq-full body{overflow:hidden!important}
 html.eq-full .eq-fbg{display:block;position:fixed;inset:0;background:rgba(11,37,69,.5);z-index:2147480000}
-html.eq-full .eq-fbar{display:flex;position:fixed;top:1.2vh;left:1.2vw;right:1.2vw;height:58px;box-sizing:border-box;z-index:2147480003;background:#2A8B8D;color:#fff;border-radius:18px 18px 0 0;align-items:center;gap:10px;padding:0 16px}
+html.eq-full .eq-fbar{display:flex;position:fixed;top:1.2vh;left:1.2vw;right:1.2vw;height:58px;box-sizing:border-box;z-index:2147480003;background:#217B7D;color:#fff;border-radius:18px 18px 0 0;align-items:center;gap:10px;padding:0 16px}
 .eq-fbar .tx{flex:1;min-width:0}
 .eq-fbar small{display:block;font:800 .75rem var(--f-display,"Nunito",sans-serif);letter-spacing:.08em;text-transform:uppercase;opacity:.9}
 .eq-fbar b{display:block;font:900 1.15rem/1.2 var(--f-display,"Nunito",sans-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2830,8 +2830,8 @@ html.eq-full #content{position:fixed!important;top:calc(1.2vh + 58px)!important;
 html.eq-full #content>*{zoom:var(--eqz,1.1)}
 html.eq-full .pq-nav{position:fixed!important;bottom:1.2vh!important;left:1.2vw!important;right:1.2vw!important;top:auto!important;z-index:2147480003!important;height:60px;box-sizing:border-box;margin:0!important;border-radius:0 0 18px 18px!important;background:#fff!important;border-top:1px solid #D6E6E6!important;padding:0 16px!important;display:flex!important;align-items:center!important}
 /* lo que se va cumplimentando se distingue a simple vista */
-#content .eq-lleno{background:#E8F6F6!important;border-color:#2A8B8D!important;color:#0B2545!important;font-weight:600!important}
-#content label:has(input:checked){background:#D4F0EF!important;border-color:#2A8B8D!important;color:#0B2545!important;font-weight:700!important;box-shadow:inset 0 0 0 2px #2A8B8D}
+#content .eq-lleno{background:#E8F6F6!important;border-color:#217B7D!important;color:#0B2545!important;font-weight:600!important}
+#content label:has(input:checked){background:#D4F0EF!important;border-color:#217B7D!important;color:#0B2545!important;font-weight:700!important;box-shadow:inset 0 0 0 2px #217B7D}
 @media print{.eq-fbtn,.eq-fbar,.eq-fbg{display:none!important}}
 </style>
 <script id="entrev-ampliar-js">(function(){
@@ -2862,5 +2862,188 @@ addEventListener("keydown",function(e){if(e.key==="Escape"&&document.documentEle
 if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go);addEventListener("load",go);
 var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;go()})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 })();</script>
+<style id="sumamos-pantallas">/* SUMAMOS · capa común "pantallas" (dic. 2026) — pantallas interactivas y táctiles */
+
+/* ---- Modo pantalla baja: la página se desplaza y nada se recorta ---- */
+html.sm-baja{scroll-behavior:auto}
+html.sm-baja body{overflow-x:hidden}
+
+/* ---- Táctil: zonas de pulsación cómodas (pantallas interactivas, tabletas) ---- */
+@media (pointer:coarse){
+  .v8-m-x button,.v8-m-x a{width:40px!important;height:40px!important}
+  .v8-m-x{transform:none!important}
+}
+
+/* ---- PANEL PRINCIPAL (index.html) ---- */
+/* Bloques: el título nunca pasa por debajo de la ilustración */
+@media (min-width:700px){
+  .v8-bk b,.v8-bk small{position:relative;z-index:1;text-wrap:balance;
+    padding-right:calc(clamp(48px,10.5vh,124px) + 14px)!important}
+}
+/* Camino de cabecera: etiquetas en dos líneas como máximo, sin salirse */
+.v8-st{min-width:0}
+.v8-st .l{max-width:calc(100% + 22px)!important;text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none}
+.v8-stops{padding-inline:4px}
+/* Fichas de material: copiar y WhatsApp no tapan el texto */
+.v9r-ini .v9-b{padding-right:76px}
+.v9-m .v9-b>.v9-t{padding-right:4px}
+/* "ABRIR" siempre en horizontal */
+.v9r-ini .v9-go{writing-mode:horizontal-tb!important;padding:8px 14px!important;white-space:nowrap}
+/* Cabecera compacta con camino: en anchos medios, el camino pasa a su propia fila */
+@media (max-width:1100px) and (min-width:700px){
+  body.m8-aud .v8-hin,body.m8-blk .v8-hin{grid-template-columns:1fr!important;gap:6px!important}
+}
+/* GUÍAS: el lema manuscrito de la cabecera no tapa el título en anchos medios */
+@media (max-width:1100px){ header .lema{display:none!important} }
+/* Pantallas anchas y bajas: textos del panel con tamaño mínimo legible */
+@media (min-width:900px) and (max-height:760px){
+  .v8-st .l{font-size:.68rem!important;padding:2px 6px!important}
+  .v8-bk b{font-size:clamp(1.05rem,1.35vw,1.4rem)!important}
+  .v8-bk small{font-size:.7rem!important}
+}
+</style>
+<script id="sumamos-pantallas-js">/* SUMAMOS · capa común "pantallas" (dic. 2026)
+   1) Modo PANTALLA BAJA: en pantallas anchas pero bajas (pantallas interactivas
+      de aula con Chrome, favoritos y barra de Windows), las guías dejan de
+      recortar paneles y pasan a desplazarse como una página normal.
+   2) Etiquetas de formularios: asocia cada <label> visible con su campo.
+   No modifica el contenido. En pantallas normales y en móvil no cambia nada. */
+(function () {
+  if (window.__smPantallas) return; window.__smPantallas = 1;
+  var H = document.documentElement;
+  var UMBRAL = 760;            // alto útil por debajo del cual se activa
+  var SKIP = /^(IMG|SVG|CANVAS|VIDEO|AUDIO|IFRAME|INPUT|SELECT|TEXTAREA|BUTTON|OPTION|PICTURE|svg)$/;
+
+  function esBaja() {
+    try { if (localStorage.getItem('sm-pantalla') === 'normal') return false;
+          if (localStorage.getItem('sm-pantalla') === 'baja') return true; } catch (e) {}
+    return innerWidth >= 700 && innerHeight < UMBRAL;
+  }
+  function guarda(el) { if (!el.hasAttribute('data-smb')) el.setAttribute('data-smb', el.style.cssText); }
+  function pon(el, p, v) { el.style.setProperty(p, v, 'important'); }
+
+  function dentroDeCapa(el) {        /* ventanas emergentes: se dejan como están */
+    for (var n = el; n && n !== document.body; n = n.parentElement) {
+      var cs = getComputedStyle(n);
+      if (cs.position === 'fixed') return true;
+      if (n.getAttribute && (n.getAttribute('role') === 'dialog' || n.tagName === 'DIALOG')) return true;
+    }
+    return false;
+  }
+
+  function libera(el) {
+    guarda(el);
+    pon(el, 'height', 'auto'); pon(el, 'max-height', 'none');
+    pon(el, 'overflow-y', 'visible');
+    var cs = getComputedStyle(el);
+    if (cs.overflowX === 'hidden' || cs.overflowX === 'auto') pon(el, 'overflow-x', 'clip');
+    if (cs.position === 'sticky') pon(el, 'position', 'static');
+  }
+
+  function pasada() {
+    var cambios = 0, todos = document.body.querySelectorAll('*');
+    for (var i = 0; i < todos.length; i++) {
+      var el = todos[i];
+      if (SKIP.test(el.tagName) || el.hasAttribute('data-smb')) continue;
+      if (el.closest('svg')) continue;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.position === 'absolute' || cs.position === 'fixed') continue;
+      var oy = cs.overflowY;
+      /* solo lo que está RECORTADO (oculto sin poder desplazarse) */
+      if (oy !== 'hidden' && oy !== 'clip') continue;
+      if (cs.whiteSpace === 'nowrap' || (cs.webkitLineClamp && cs.webkitLineClamp !== 'none')) continue;
+      if (el.clientHeight < 40 || el.scrollHeight <= el.clientHeight + 4) continue;
+      if (dentroDeCapa(el)) continue;
+      var antes = el.clientHeight;
+      libera(el);
+      /* si al liberarlo se encoge (dibujos montados por capas), se deja como estaba */
+      if (el.offsetHeight < antes) { el.style.cssText = el.getAttribute('data-smb'); el.setAttribute('data-smb-no', ''); continue; }
+      cambios++;
+      for (var p = el.parentElement; p && p !== H; p = p.parentElement) {
+        if (p.hasAttribute('data-smb')) continue;
+        var pc = getComputedStyle(p);
+        if (pc.overflowY !== 'visible' || /px/.test(p.style.height) || pc.height === innerHeight + 'px' ||
+            parseFloat(pc.height) >= innerHeight - 2 || pc.position === 'sticky') { libera(p); cambios++; }
+      }
+    }
+    /* barras pegajosas altas: que se vayan al desplazar */
+    var st = document.body.querySelectorAll('*');
+    for (var j = 0; j < st.length; j++) {
+      var s = st[j]; if (s.hasAttribute('data-smb') || SKIP.test(s.tagName)) continue;
+      var c = getComputedStyle(s);
+      if (c.position === 'sticky' && s.offsetHeight > innerHeight * 0.3) { guarda(s); pon(s, 'position', 'static'); cambios++; }
+    }
+    return cambios;
+  }
+
+  function restaura() {
+    var l = document.querySelectorAll('[data-smb]');
+    for (var i = 0; i < l.length; i++) { l[i].style.cssText = l[i].getAttribute('data-smb'); l[i].removeAttribute('data-smb'); }
+  }
+
+  var trabajando = false;
+  function aplica() {
+    if (trabajando || !document.body) return; trabajando = true;
+    try {
+      if (!esBaja()) { if (H.classList.contains('sm-baja')) restaura(); H.classList.remove('sm-baja'); }
+      else {
+        H.classList.add('sm-baja');
+        guarda(H); guarda(document.body);
+        pon(H, 'height', 'auto'); pon(H, 'overflow-y', 'auto');
+        pon(document.body, 'height', 'auto'); pon(document.body, 'overflow-y', 'visible');
+        for (var k = 0; k < 4 && pasada(); k++) {}
+      }
+    } finally { setTimeout(function () { trabajando = false; }, 30); }
+  }
+
+  var t; function pronto(ms) { clearTimeout(t); t = setTimeout(aplica, ms || 180); }
+
+  /* ---------- etiquetas de formulario ---------- */
+  var nid = 0;
+  function etiquetas(raiz) {
+    var ls = (raiz || document).querySelectorAll('label:not([for])');
+    for (var i = 0; i < ls.length; i++) {
+      var lb = ls[i];
+      if (lb.querySelector('input,select,textarea')) continue;
+      var c = lb.nextElementSibling;
+      while (c && c.tagName === 'BR') c = c.nextElementSibling;
+      if (c && !/^(INPUT|SELECT|TEXTAREA)$/.test(c.tagName)) c = c.querySelector && c.querySelector(':scope > input,:scope > select,:scope > textarea');
+      if (!c || !/^(INPUT|SELECT|TEXTAREA)$/.test(c.tagName) || /hidden|checkbox|radio/.test(c.type)) continue;
+      if (!c.id) c.id = 'sm-campo-' + (++nid);
+      lb.htmlFor = c.id;
+    }
+    var cs = (raiz || document).querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea');
+    for (var j = 0; j < cs.length; j++) {
+      var f = cs[j];
+      if (f.labels && f.labels.length) continue;
+      if (f.getAttribute('aria-label') || f.getAttribute('aria-labelledby') || f.title || f.placeholder) continue;
+      var txt = '', celda = f.closest('td,th,.form-group,.field-group,.campo-linea,li,p');
+      if (celda) {
+        var tr = f.closest('tr');
+        if (tr && tr.cells && tr.cells[0] && tr.cells[0] !== celda) txt = tr.cells[0].textContent;
+        if (!txt) txt = celda.textContent;
+      }
+      txt = (txt || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+      f.setAttribute('aria-label', txt || 'Campo de texto');
+    }
+  }
+
+  function inicio() {
+    etiquetas(); aplica();
+    addEventListener('resize', function () { pronto(250); });
+    addEventListener('hashchange', function () { pronto(120); });
+    document.addEventListener('click', function () { pronto(350); }, true);
+    addEventListener('load', function () { pronto(300); etiquetas(); });
+    try {
+      new MutationObserver(function (m) {
+        if (trabajando) return;
+        for (var i = 0; i < m.length; i++) if (m[i].type === 'childList' && m[i].addedNodes.length) { etiquetas(); break; }
+        if (H.classList.contains('sm-baja')) pronto(220);
+      }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'open'] });
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicio); else inicio();
+})();
+</script>
 </body>
 </html>
