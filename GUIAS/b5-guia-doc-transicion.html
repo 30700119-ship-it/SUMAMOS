@@ -4380,10 +4380,12 @@ var MAT={
 };
 var ME=MAT[SELF];
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
-var PANEL;try{PANEL=new URL("../index.html",location.href)}catch(e){return}
+var PANEL,PFAM;try{PANEL=new URL("../index.html",location.href);PFAM=new URL("../familias/index.html",location.href)}catch(e){return}
+/* SM-2P: panel de vuelta = el panel desde el que se entró; con enlace directo, el de familias si el material es de familias */
+function famPanel(){var p=ss("sumamos-panel");if(p)return p==="familias";return !!(ME&&ME[1]==="familias")}
 function stem(u){return (u.pathname.split("/").pop()||"").replace(/\.html?$/i,"")}
 function sameSite(u){return u.origin===location.origin&&u.pathname.replace(/[^/]*$/,"").indexOf(PANEL.pathname.replace(/[^/]*$/,""))===0}
-function isPanel(u){return u.origin===PANEL.origin&&(u.pathname===PANEL.pathname||u.pathname===PANEL.pathname.replace(/index\.html$/,""))}
+function isPanel(u){function eq(P){return u.origin===P.origin&&(u.pathname===P.pathname||u.pathname===P.pathname.replace(/index\.html$/,""))}return eq(PANEL)||eq(PFAM)}
 
 /* ---------- 1. Origen ---------- */
 var KEY="sumamos-origen:"+SELF,origin=null;
@@ -4401,8 +4403,9 @@ function aud(){var a=ss("sumamos-aud");if(!ME)return a&&AU[a]?a:"docentes";
 function dest(){
  if(origin){var o;try{o=new URL(origin)}catch(e){}
   if(o&&MAT[stem(o)])return{href:origin,label:MAT[stem(o)][2],kind:"mat",stem:stem(o)}}
- if(ME){var a=aud();return{href:PANEL.href.split("#")[0]+"#"+a+"/"+ME[0],label:BL[ME[0]]+" · "+AU[a],kind:"panel"}}
- return{href:PANEL.href.split("#")[0],label:"el panel de materiales",kind:"panel"}
+ var pf=famPanel(),PP=pf?PFAM:PANEL;
+ if(ME){var a=pf?"familias":aud();return{href:PP.href.split("#")[0]+"#"+a+"/"+ME[0],label:BL[ME[0]]+" · "+AU[a],kind:"panel"}}
+ return{href:PP.href.split("#")[0],label:pf?"el panel para familias":"el panel de materiales",kind:"panel"}
 }
 var D=dest();
 

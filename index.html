@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><!-- SM-2P: panel de centros fuera de buscadores -->
 <title>Panel de Materiales | Proyecto SUMAMOS</title>
 <meta name="description" content="Panel de materiales del Proyecto SUMAMOS (Escuela+Familia+EOEP) · EOEP General Cehegín · Consejería de Educación, Región de Murcia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1199,7 +1200,7 @@ function vHome(){
 }
 function bar(a,extra){
   const x=A[a],o=A[x.o];
-  return `<div class="v8-bar" style="--k:${x.k};--kd:${x.kd};--kl:${x.kl}"><span class="v8-who"><span class="v8-who-i">${x.i}</span><b>${x.t}</b></span>${extra||""}<span class="v8-acts">
+  return `<div class="v8-bar" style="--k:${x.k};--kd:${x.kd};--kl:${x.kl}"><span class="v8-who"><span class="v8-who-i">${x.i}</span><b>${x.t}</b></span>${extra||""}<span class="v8-acts">${a==="familias"&&!document.documentElement.getAttribute("data-solo")?`<button type="button" class="v8-b sm2p-fam" data-copy="${BASE}familias/" data-msg="Enlace del Panel para familias copiado. Pégalo en el mensaje a las familias.">${ICO.copy}ENLACE PARA FAMILIAS</button>`:""}
    <button type="button" class="v8-b qx-b" data-v8qx>${ICO.info}¿QUÉ ES SUMAMOS?</button>
    <button type="button" class="v8-b" data-go="${x.o}">${ICO.swap}VER ${o.n}</button>
    <button type="button" class="v8-b home" data-go="">${ICO.home}PANEL PRINCIPAL</button></span></div>`;
@@ -1293,6 +1294,11 @@ let MODE="home";
 function refMat(){let r="";try{r=decodeURI(document.referrer||"")}catch(e){r=document.referrer||""}if(!r)return null;r=r.split("#")[0].split("?")[0];return MATERIALES.find(m=>{const u=String(m.url||"").replace(BASE,"");return u&&r.endsWith("/"+u)})||null}
 function audFor(b){const rm=refMat();if(rm&&rm.b===b)return rm.a;let a=null;try{a=sessionStorage.getItem("sumamos-aud")}catch(e){}if(!A[a])a="docentes";if(!ms(a,b).length){const o=a==="docentes"?"familias":"docentes";if(ms(o,b).length)a=o}return a}
 function route8(){
+  /* SM-2P (16-12-2026): panel solo para un destinatario (familias/index.html) */
+  const SOLO=document.documentElement.getAttribute("data-solo");
+  try{sessionStorage.setItem("sumamos-panel",SOLO||"centros")}catch(e){}
+  if(SOLO){const q=decodeURIComponent(location.hash.slice(1)).split("/");const b=A[q[0]]?q[1]:q[0];
+   if(q[0]!==SOLO||(q[1]&&!byId[q[1]]))history.replaceState(null,"","#"+SOLO+(b&&byId[b]&&ms(SOLO,b).length?"/"+b:""))}
   const [p0,p1]=decodeURIComponent(location.hash.slice(1)).split("/");
   const cl=document.body.classList;cl.remove("m8-home","m8-aud","m8-blk","v8-on");closeQx();
   if(byId[p0]&&!A[p0]){history.replaceState(null,"","#"+audFor(p0)+"/"+p0);return route8()}         /* enlaces antiguos (#acogida…): ahora abren la pantalla nueva del bloque */
@@ -1914,5 +1920,11 @@ html.sm-baja body{overflow-x:hidden}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicio); else inicio();
 })();
 </script>
+<style id="sm2p-css">/* SM-2P · panel solo familias */
+html[data-solo] .v8-bar [data-go="docentes"],html[data-solo] .v8-bar [data-go=""].home,html[data-solo] .v8-bar .home{display:none!important}
+.v8-bar .sm2p-fam{background:#fff!important;color:#93391A!important;border:2px solid #fff!important}
+.v8-bar .sm2p-fam svg{color:#93391A}
+@media(max-width:900px){.v8-bar .v8-acts{flex-wrap:wrap!important}.v8-bar .sm2p-fam{flex:1 1 100%!important;order:9;justify-content:center}}
+</style>
 </body>
 </html>
