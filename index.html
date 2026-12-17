@@ -1200,7 +1200,7 @@ function vHome(){
 }
 function bar(a,extra){
   const x=A[a],o=A[x.o];
-  return `<div class="v8-bar" style="--k:${x.k};--kd:${x.kd};--kl:${x.kl}"><span class="v8-who"><span class="v8-who-i">${x.i}</span><b>${x.t}</b></span>${extra||""}<span class="v8-acts">${a==="familias"&&!document.documentElement.getAttribute("data-solo")?`<button type="button" class="v8-b sm2p-fam" data-copy="${BASE}familias/" data-msg="Enlace del Panel para familias copiado. Pégalo en el mensaje a las familias.">${ICO.copy}ENLACE PARA FAMILIAS</button>`:""}
+  return `<div class="v8-bar" style="--k:${x.k};--kd:${x.kd};--kl:${x.kl}"><span class="v8-who"><span class="v8-who-i">${x.i}</span><b>${x.t}</b></span>${extra||""}<span class="v8-acts">${a==="docentes"&&!document.documentElement.getAttribute("data-solo")?`<a class="v8-b sm-cdt" href="CUADERNO/cuaderno-tutor.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/><path d="M8 7h8M8 11h6"/></svg>CUADERNO DEL TUTOR</a>`:""}${a==="familias"&&!document.documentElement.getAttribute("data-solo")?`<button type="button" class="v8-b sm2p-fam" data-copy="${BASE}familias/" data-msg="Enlace del Panel para familias copiado. Pégalo en el mensaje a las familias.">${ICO.copy}ENLACE PARA FAMILIAS</button>`:""}
    <button type="button" class="v8-b qx-b" data-v8qx>${ICO.info}¿QUÉ ES SUMAMOS?</button>
    <button type="button" class="v8-b" data-go="${x.o}">${ICO.swap}VER ${o.n}</button>
    <button type="button" class="v8-b home" data-go="">${ICO.home}PANEL PRINCIPAL</button></span></div>`;
@@ -1925,6 +1925,12 @@ html[data-solo] .v8-bar [data-go="docentes"],html[data-solo] .v8-bar [data-go=""
 .v8-bar .sm2p-fam{background:#fff!important;color:#93391A!important;border:2px solid #fff!important}
 .v8-bar .sm2p-fam svg{color:#93391A}
 @media(max-width:900px){.v8-bar .v8-acts{flex-wrap:wrap!important}.v8-bar .sm2p-fam{flex:1 1 100%!important;order:9;justify-content:center}}
+</style>
+<style id="sm-cdt-css">/* Cuaderno del tutor en el panel de docentes (17-12-2026) */
+.v8-bar .sm-cdt{background:#FFF4CC!important;color:#5C3D00!important;border:2px solid #fff!important;text-decoration:none;font-weight:900}
+.v8-bar .sm-cdt svg{color:#8A5A00}
+.v8-bar .sm-cdt:hover,.v8-bar .sm-cdt:focus-visible{background:#fff!important}
+@media(max-width:900px){.v8-bar .v8-acts{flex-wrap:wrap!important}.v8-bar .sm-cdt{flex:1 1 100%!important;order:8;justify-content:center;font-size:.85rem!important;padding:8px 12px!important}}
 </style>
 </body>
 </html>

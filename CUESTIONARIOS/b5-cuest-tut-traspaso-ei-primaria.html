@@ -25,7 +25,118 @@
  window.__SMC_SES=SES;
 })();
 </script>
-<meta charset="utf-8">
+<meta charset="utf-8"><script id="sumamos-cuaderno-modo">/* SUMAMOS · Modo cuaderno (capa añadida, inactiva fuera del Cuaderno del tutor).
+   Solo actúa si el instrumento se abre dentro del Cuaderno del tutor (?cuaderno=1, mismo origen).
+   Entonces: guarda el trabajo en memoria (no en el navegador), pone el código del caso en lugar del nombre,
+   no recoge datos de identidad y entrega las respuestas al cuaderno, que las guarda cifradas. */
+(function () {
+  var B = null;
+  try { if (window.parent !== window && /[?&]cuaderno=1/.test(location.search)) B = window.parent.SM_CUADERNO || null; } catch (e) { B = null; }
+  if (!B) return;
+  /* 1 · almacenamiento en memoria: los borradores no quedan en el navegador */
+  function Mem() {
+    var d = {}, ls = null; try { ls = window.localStorage; } catch (e) { ls = null; }
+    var real = ls ? function (k) { return ls.getItem(k); } : null;
+    var o = {
+      getItem: function (k) { k = String(k); if (Object.prototype.hasOwnProperty.call(d, k)) return d[k]; if (/^sm-|^sumamos-acc|^acc/.test(k) && real) { try { return real(k); } catch (e) { } } return null; },
+      setItem: function (k, v) { d[String(k)] = String(v); }, removeItem: function (k) { delete d[String(k)]; },
+      clear: function () { d = {}; }, key: function (i) { return Object.keys(d)[i] || null; }
+    };
+    Object.defineProperty(o, "length", { get: function () { return Object.keys(d).length; } });
+    return o;
+  }
+  try { var mem = Mem(); Object.defineProperty(window, "localStorage", { configurable: true, get: function () { return mem; } }); } catch (e) { }
+  document.documentElement.classList.add("sm-modo-cuaderno");
+  /* 2 · captura de la exportación JSON del instrumento (no se descarga) */
+  var capture = null, oc = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    if (capture && /\.json$/i.test(this.download || "")) { var f = capture; capture = null; f(this.href); return; }
+    return oc.apply(this, arguments);
+  };
+  /* 3 · campos de identidad: no se guardan en el cuaderno */
+  var IDRE = /nombre|apellido|nacimiento|\bnre\b|\bdni\b|\bnie\b|tel[eé]fono|m[oó]vil|correo|e-?mail|domicilio|direcci[oó]n|firma/i;
+  var IDID = /^(f-)?(nombre|alumno|apellidos?)$|nombre|apellid|(^|[_-])nom$|fnac|fec_?nac|nacim|^nre$|dni|^nie$|telef|^tel|movil|email|correo|direcc|domicil|firma/i;
+  function lab(el) {
+    var t = ""; try { if (el.id) { var l = document.querySelector('label[for="' + CSS.escape(el.id) + '"]'); if (l) t = l.textContent; } } catch (e) { }
+    if (!t && el.closest("label")) t = el.closest("label").textContent;
+    return t + " " + (el.getAttribute("aria-label") || "") + " " + (el.getAttribute("placeholder") || "");
+  }
+  function isId(el) { return IDID.test(el.id || el.name || "") || IDRE.test(lab(el)); }
+  function fields() { return Array.prototype.filter.call(document.querySelectorAll("input,select,textarea"), function (el) { return !/^(file|button|submit|reset|image|hidden|password)$/.test(el.type) && !el.closest("#sumamos-acc,.sm-skip,.v8-modal"); }); }
+  function key(el, i) { return el.id ? "#" + el.id : el.name ? "n:" + el.name + (/radio|checkbox/.test(el.type) ? ":" + el.value : "") : "i:" + i; }
+  function snapshot() {
+    var s = {}; fields().forEach(function (el, i) {
+      if (isId(el)) return; var k = key(el, i);
+      if (/radio|checkbox/.test(el.type)) { if (el.checked) s[k] = { c: 1 }; }
+      else if (el.tagName === "SELECT" && el.multiple) { var v = Array.prototype.filter.call(el.options, function (o) { return o.selected; }).map(function (o) { return o.value; }); if (v.length) s[k] = { m: v }; }
+      else if (el.value !== "" && el.value != null) s[k] = { v: el.value };
+    }); return s;
+  }
+  function fire(el) { ["input", "change"].forEach(function (t) { try { el.dispatchEvent(new Event(t, { bubbles: true })); } catch (e) { } }); }
+  function restore(s) {
+    if (!s) return; fields().forEach(function (el, i) {
+      var r = s[key(el, i)]; if (!r) return;
+      if (/radio|checkbox/.test(el.type)) { if (r.c && !el.checked) { el.checked = true; fire(el); } }
+      else if (r.m) { Array.prototype.forEach.call(el.options, function (o) { o.selected = r.m.indexOf(o.value) >= 0; }); fire(el); }
+      else if (r.v != null) { el.value = r.v; fire(el); }
+    });
+  }
+  function markIds() {
+    fields().forEach(function (el) {
+      if (!isId(el)) return;
+      var main = /^(f-)?(nombre|alumno)$/i.test(el.id || "");
+      if (main) { el.value = B.code; fire(el); el.readOnly = true; el.title = "Código del caso en el cuaderno"; }
+      else { el.placeholder = "No se guarda en el cuaderno"; el.style.background = "#F3F4F4"; }
+    });
+  }
+  function scrub(o) {
+    if (Array.isArray(o)) return o.map(scrub);
+    if (!o || typeof o !== "object") return o;
+    var r = {}; Object.keys(o).forEach(function (k) {
+      var v = o[k];
+      if (typeof v === "string" && /^(nombre|alumno|apellidos?|nombre_?alumno)$/i.test(k)) r[k] = B.code;
+      else if (typeof v === "string" && /fnac|fec_?nac|nacim|^nre$|dni|^nie$|telef|^tel|tel\d*$|movil|m[oó]vil|email|correo|direcc|domicil|firma|(^|_)nom$|_nom_|progenitor/i.test(k)) r[k] = "";
+      else r[k] = scrub(v);
+    }); return r;
+  }
+  /* 4 · adaptadores por instrumento */
+  var AD = {
+    form: function (fn) {
+      return {
+        start: function (s) { if (s && s.f) restore(s.f); markIds(); },
+        collect: function () {
+          return new Promise(function (ok) {
+            var snap = { f: snapshot() }, done = false;
+            var end = function (json) { if (done) return; done = true; ok({ snap: snap, json: json ? scrub(json) : null }); };
+            capture = function (href) { fetch(href).then(function (r) { return r.text(); }).then(function (t) { try { end(JSON.parse(t)); } catch (e) { end(null); } }).catch(function () { end(null); }); };
+            try { if (typeof window[fn] === "function") window[fn](); else end(null); } catch (e) { end(null); }
+            setTimeout(function () { capture = null; end(null); }, 2500);
+          });
+        }
+      };
+    },
+    trasp: {
+      start: function (s) {
+        try {
+          var a = s && s.alumno ? JSON.parse(JSON.stringify(s.alumno)) : { nombre: B.code };
+          a.nombre = B.code; window.alumnos = [a]; if (typeof editarAlumno === "function") editarAlumno(0);
+          var n = document.getElementById("f-nombre"); if (n) { n.value = B.code; n.readOnly = true; }
+        } catch (e) { }
+        markIds();
+      },
+      collect: function () {
+        var d = scrub(recogerDatos()); d.nombre = B.code;
+        try { window.alumnos[0] = d; } catch (e) { }
+        return Promise.resolve({ snap: { alumno: d }, json: { meta: { proyecto: "PROYECTO SUMAMOS", fecha: new Date().toISOString() }, config: {}, alumno: d } });
+      }
+    }
+  };
+  var ad = B.k === "trasp" ? AD.trasp : AD.form(B.fn);
+  window.SM_MODO = { collect: function () { return ad.collect(); } };
+  function go() { setTimeout(function () { try { ad.start(B.snap); } catch (e) { } try { B.ready(window.SM_MODO); } catch (e) { } }, 350); }
+  if (document.readyState === "complete") go(); else window.addEventListener("load", go);
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SUMAMOS: Traspaso de Infantil a Primaria · Cuestionario docente</title>
 <meta name="description" content="Ficha de traspaso de Infantil 5 años a 1.º de Primaria con panel de aula, medidas de prevención e intervención, DETECTA 1.º, seguimiento RTI e informes en Word. Proyecto SUMAMOS · EOEP General Cehegín.">
