@@ -1510,5 +1510,6 @@ var run=function(){document.querySelectorAll(SEL).forEach(function(h){if(h.getAt
 var tm=0;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,120)}).observe(document.body,{childList:true,subtree:true});setTimeout(run,300);setTimeout(run,1500);
 }catch(e){}})();
 </script>
+<script id="sumamos-contador" src="sumamos-contador.js" defer></script>
 </body>
 </html>
