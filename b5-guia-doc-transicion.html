@@ -3749,5 +3749,8 @@ var tm=0;var mo=new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(s
 }catch(e){}})
 ({nombre:"Cambio de etapa · guía docente",chips:[{re:/DETECTA/,href:"b3-guia-doc-detecta-lectoescritura.html#p4",txt:"DETECTA 1.º y 2.º",max:2},{re:/conciencia fonol/i,href:"b3-guia-doc-detecta-lectoescritura.html#p3",txt:"Indicadores de 5 años en DETECTA",max:1}]});
 </script>
+<style id="sumamos-marca">/* marca de agua ligera: solo al imprimir o guardar en PDF */
+@media print{html::after{content:"SUMAMOS · EOEP General Cehegín"!important;display:block!important;position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%) rotate(-45deg)!important;font:700 15pt Arial,sans-serif!important;color:#296272!important;opacity:.09!important;white-space:nowrap!important;pointer-events:none!important;z-index:2147483647!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
 </body>
 </html>

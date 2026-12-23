@@ -3253,5 +3253,8 @@ var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,60)}).o
 document.addEventListener("click",function(){setTimeout(run,120);setTimeout(run,500)},true);setTimeout(run,300);setTimeout(run,1200);
 }catch(e){}})();
 </script>
+<style id="sumamos-marca">/* marca de agua ligera: solo al imprimir o guardar en PDF */
+@media print{html::after{content:"SUMAMOS · EOEP General Cehegín"!important;display:block!important;position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%) rotate(-45deg)!important;font:700 15pt Arial,sans-serif!important;color:#296272!important;opacity:.09!important;white-space:nowrap!important;pointer-events:none!important;z-index:2147483647!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
 </body>
 </html>
