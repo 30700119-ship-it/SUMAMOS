@@ -3,7 +3,7 @@
    NUNCA envía datos escritos en formularios, nombres de archivos generados, ni la parte ? o # de la dirección. */
 (function(){
 "use strict";
-var CUENTA="";                       /* nombre de la cuenta de GoatCounter; vacío = no cuenta nada */
+var CUENTA="sumamos-eoep";                       /* nombre de la cuenta de GoatCounter; vacío = no cuenta nada */
 try{
  if(!CUENTA||window.__sumamosContador)return;window.__sumamosContador=1;
  if(location.hostname!=="30700119-ship-it.github.io")return;   /* copias descargadas o en otras webs: nada */
