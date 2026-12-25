@@ -498,6 +498,7 @@ input[type=search]{display:block;width:100%;min-height:44px;margin-top:4px;paddi
 .vztxt{font:900 clamp(1.4rem,4vw,2.2rem) Nunito,Arial,sans-serif;text-align:center;margin:0;color:var(--ink)}
 .vzr.big .vzb{font-size:1.05rem;padding:12px}.vpim{width:80px;height:80px}
 @media print{.vzov{display:none}}
+.mzprots{display:grid;grid-template-columns:1fr;gap:14px}
 </style>
 </head>
 <body>
@@ -3017,7 +3018,7 @@ const MPROT = [
 ];
 function vProt() {
   return secHead("prot", "Lo que hay que hacer hoy, a quién avisar y qué documento se usa, según la normativa de la Región de Murcia. Ante un riesgo inmediato, llama al 112.", "prot", "Protocolos en tres pasos") +
-    '<div class="grid g2">' + MPROT.map(p => '<section class="card mzprot" style="--c:' + p.c + '"><h2>' + esc(p.t) + '</h2><div class="mz3"><div><h3><span>1</span> Hoy</h3><ul>' + p.hoy.map(x => "<li>" + esc(x) + "</li>").join("") + '</ul></div><div><h3><span>2</span> A quién</h3><ul>' + p.quien.map(x => "<li>" + esc(x) + "</li>").join("") + '</ul></div><div><h3><span>3</span> Con qué documento</h3><ul>' + p.doc.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></div></div>" + (p.extra || "") + (p.link ? ' <a class="btn sm" href="' + p.link + '">Ir a la herramienta</a>' : "") + '<p class="small muted" style="margin:.6em 0 0">' + esc(p.n) + "</p></section>").join("") + "</div>" +
+    '<div class="mzprots">' + MPROT.map(p => '<section class="card mzprot" style="--c:' + p.c + '"><h2>' + esc(p.t) + '</h2><div class="mz3"><div><h3><span>1</span> Hoy</h3><ul>' + p.hoy.map(x => "<li>" + esc(x) + "</li>").join("") + '</ul></div><div><h3><span>2</span> A quién</h3><ul>' + p.quien.map(x => "<li>" + esc(x) + "</li>").join("") + '</ul></div><div><h3><span>3</span> Con qué documento</h3><ul>' + p.doc.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></div></div>" + (p.extra || "") + (p.link ? ' <a class="btn sm" href="' + p.link + '">Ir a la herramienta</a>' : "") + '<p class="small muted" style="margin:.6em 0 0">' + esc(p.n) + "</p></section>").join("") + "</div>" +
     '<p class="note small">El cuaderno no guarda información de protocolos de protección: esos registros son confidenciales y se custodian en el centro.</p>';
 }
 { const h0 = vSitIdx; vSitIdx = function () { return '<a class="twbanner" href="#prot" style="border-color:#B3261E;background:linear-gradient(100deg,#FDECEA,#fff 70%)"><span class="dico" style="background:#B3261E">' + ICO("bell") + '</span><span><small style="color:#7A1F1F">Situaciones urgentes</small><b style="color:#7A1F1F">Protocolos en tres pasos</b><span>Acoso, ideación suicida, desprotección, absentismo, conducta grave y solicitud al EOEP: qué hago hoy, a quién aviso y con qué anexo.</span></span><span class="dgo" style="background:#B3261E">Entrar ›</span></a>' + h0.apply(this, arguments); }; }
