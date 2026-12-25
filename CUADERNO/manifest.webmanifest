@@ -1,0 +1,25 @@
+{
+ "name": "Mi tutoría: Suma y sigue · SUMAMOS",
+ "short_name": "Suma y sigue",
+ "description": "Cuaderno del tutor y la tutora · Proyecto SUMAMOS (Escuela+Familia+EOEP)",
+ "start_url": "cuaderno-tutor.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F0FAFA",
+ "theme_color": "#2A8B8D",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
