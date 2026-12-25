@@ -21173,7 +21173,7 @@ p1:{
  cuando:"Tras el período de adaptación, dentro de la evaluación inicial (como referencia, 2.º trimestre). Observación de al menos 3 semanas.",
  alertas:[
   "No responde de forma consistente cuando se le llama por su nombre.",
-  "No tiene control diurno de esfínteres: es prerrequisito para la incorporación a 3 años y su ausencia se comunica al EOEP. Se comunica para planificar apoyos; nunca condiciona la incorporación.",
+  "No tiene control diurno de esfínteres: es prerrequisito evolutivo a los 3 años, no una condición para incorporarse, y su ausencia se comunica al EOEP. Se comunica para planificar apoyos; nunca condiciona la incorporación.",
   "Ausencia total de lenguaje oral funcional (no dice palabras o frases según la edad esperada).",
   "No establece contacto visual con adultos conocidos.",
   "Ha perdido palabras o habilidades de comunicación que ya tenía.",
@@ -22230,7 +22230,7 @@ ${CL("clave","Medidas ordinarias","Estos ajustes son medidas ordinarias: las dec
 }
 
 
-function alertasHtml(p){return `<p>Si se observa cualquiera de estas señales, se comunica al EOEP sin esperar a completar el registro:</p><ul class="alert-list">${REG[p.id].alertas.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>${CL("key","Regla esencial","El control diurno de esfínteres es un prerrequisito para la incorporación a 3 años, no un objetivo. Su ausencia es un indicador de riesgo que se comunica al EOEP.<span data-nota='T2-docentes-nov2026' style='display:block;margin-top:.55em;padding-top:.5em;border-top:1px solid currentColor'><b>Aclaración.</b> La ausencia de control diurno de esfínteres nunca es una condición para incorporarse. Es una necesidad de apoyo que se comunica al EOEP para planificar los apoyos desde el primer día (modalidad ordinaria como referencia; LOE, art. 74; Decreto 359/2009).</span>")}`}
+function alertasHtml(p){return `<p>Si se observa cualquiera de estas señales, se comunica al EOEP sin esperar a completar el registro:</p><ul class="alert-list">${REG[p.id].alertas.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>${CL("key","Regla esencial","El control diurno de esfínteres es un prerrequisito evolutivo a los 3 años, no una condición para incorporarse,, no un objetivo. Su ausencia es un indicador de riesgo que se comunica al EOEP.<span data-nota='T2-docentes-nov2026' style='display:block;margin-top:.55em;padding-top:.5em;border-top:1px solid currentColor'><b>Aclaración.</b> La ausencia de control diurno de esfínteres nunca es una condición para incorporarse. Es una necesidad de apoyo que se comunica al EOEP para planificar los apoyos desde el primer día (modalidad ordinaria como referencia; LOE, art. 74; Decreto 359/2009).</span>")}`}
 
 function apBody(v,ap){
  if(ap.barr)return barrHtml();
