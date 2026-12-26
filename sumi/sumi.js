@@ -143,8 +143,8 @@ function tarjeta(){
 /* =============== 3 · ¿Dudas? Pregúntame =============== */
 var Q=[
  {c:"#48C5C7",q:"¿Qué es SUMAMOS?",qa:"ما هو مشروع سوماموس؟",
-  a:"Es un proyecto del EOEP General Cehegín con cinco centros del Noroeste de Murcia. Escuela, familia y equipo de orientación trabajamos juntos en Infantil y Primaria para prevenir, acompañar y crecer.",
-  aa:"هو مشروع من فريق التوجيه العام في سيهيخين مع خمس مدارس في شمال غرب مورسيا. المدرسة والأسرة وفريق التوجيه يعملون معًا في مرحلتي الروضة والابتدائي للوقاية والمرافقة والنمو.",
+  a:"Es un proyecto del EOEP General Cehegín con los centros del Noroeste de Murcia. Escuela, familia y equipo de orientación trabajamos juntos en Infantil y Primaria para prevenir, acompañar y crecer.",
+  aa:"هو مشروع من فريق التوجيه العام في سيهيخين مع مدارس شمال غرب مورسيا. المدرسة والأسرة وفريق التوجيه يعملون معًا في مرحلتي الروضة والابتدائي للوقاية والمرافقة والنمو.",
   b:'<button type="button" class="pri" data-v8qx>Ver más</button>'},
  {c:"#F4BE1A",q:"Soy docente: ¿por dónde empiezo?",qa:"أنا معلم: من أين أبدأ؟",doc:1,
   a:"Entra en DOCENTES y elige un bloque del camino. Cada bloque tiene guías, protocolos, programas y registros listos para usar. Si eres tutor o tutora, abre Mi tutoría: Suma y sigue.",
