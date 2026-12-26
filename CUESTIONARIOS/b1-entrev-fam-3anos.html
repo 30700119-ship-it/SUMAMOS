@@ -3160,5 +3160,23 @@ html.sm-baja body{overflow-x:hidden}
 })();
 </script>
 <script id="sumamos-contador" src="../sumamos-contador.js" defer></script>
+<style id="sumamos-acabado">/* SUMAMOS · capa de acabado de las guías (26-12-2026).
+   Misma línea visual que «Mi tutoría: Suma y sigue» (diseno6): cinta de los seis bloques,
+   relieve, sombras y movimiento suave. NO cambia tamaños, márgenes ni posiciones:
+   las guías siguen cabiendo en la misma pantalla que antes. */
+header.top{border-image:linear-gradient(90deg,#F4BE1A 0 16.66%,#D9822B 16.66% 33.33%,#3A7FC1 33.33% 50%,#4C9A5A 50% 66.66%,#7563B0 66.66% 83.33%,#C9536A 83.33%) 1}
+aside.idx,aside.sh{box-shadow:0 1px 2px rgba(22,53,61,.06),0 6px 18px rgba(22,53,61,.10)!important}
+aside.idx a.it,aside.idx button,aside.sh a{transition:background-color .15s,box-shadow .15s}
+li.hr-card,section.card,div.card,.pe-keep,.door,.tarjeta{box-shadow:0 1px 2px rgba(22,53,61,.06),0 6px 18px rgba(22,53,61,.11)!important;transition:transform .16s ease,box-shadow .16s ease}
+li.hr-card:hover,.door:hover,.tarjeta:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(22,53,61,.08),0 16px 34px rgba(22,53,61,.18)!important}
+a.hr-go,a.pe-btn,button.pe-btn,a.pg-btn,a.btn,button.btn,button.ft-b,.hr-pin{transition:transform .12s ease,box-shadow .12s ease}
+a.hr-go:hover,a.pe-btn:hover,button.pe-btn:hover,a.pg-btn:hover,a.btn:hover,button.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(22,53,61,.18)}
+a.hr-go,a.pe-btn,a.pg-btn{box-shadow:0 3px 8px rgba(22,53,61,.16)}
+.hr-pin{filter:drop-shadow(0 4px 6px rgba(22,53,61,.18))}
+.hr-pin:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){li.hr-card,.door,.tarjeta,a.hr-go,a.pe-btn,button.pe-btn,a.pg-btn,a.btn,button.btn,.hr-pin{transition:none!important}li.hr-card:hover,.door:hover,.tarjeta:hover,a.hr-go:hover,a.pe-btn:hover,a.pg-btn:hover,a.btn:hover,button.btn:hover,.hr-pin:hover{transform:none!important}}
+@media print{li.hr-card,section.card,div.card,aside.idx,.pe-keep{box-shadow:none!important}}
+header.top.sm-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;pointer-events:none;background:linear-gradient(90deg,#F4BE1A 0 16.66%,#D9822B 16.66% 33.33%,#3A7FC1 33.33% 50%,#4C9A5A 50% 66.66%,#7563B0 66.66% 83.33%,#C9536A 83.33%)}
+</style>
 </body>
 </html>
