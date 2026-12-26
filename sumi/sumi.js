@@ -146,17 +146,15 @@ var Q=[
   a:"Es un proyecto del EOEP General Cehegín con los centros del Noroeste de Murcia. Escuela, familia y equipo de orientación trabajamos juntos en Infantil y Primaria para prevenir, acompañar y crecer.",
   aa:"هو مشروع من فريق التوجيه العام في سيهيخين مع مدارس شمال غرب مورسيا. المدرسة والأسرة وفريق التوجيه يعملون معًا في مرحلتي الروضة والابتدائي للوقاية والمرافقة والنمو.",
   b:'<button type="button" class="pri" data-v8qx>Ver más</button>'},
- {c:"#F4BE1A",q:"Soy docente: ¿por dónde empiezo?",qa:"أنا معلم: من أين أبدأ؟",doc:1,
+ {c:"#F4BE1A",q:"Soy docente: ¿por dónde empiezo?",doc:1,
   a:"Entra en DOCENTES y elige un bloque del camino. Cada bloque tiene guías, protocolos, programas y registros listos para usar. Si eres tutor o tutora, abre Mi tutoría: Suma y sigue.",
-  aa:"ادخل إلى قسم المعلمين واختر مرحلة من الطريق. في كل مرحلة أدلة وبروتوكولات وبرامج وسجلات جاهزة للاستعمال.",
   b:'<button type="button" class="pri" data-go="docentes">Entrar en Docentes ›</button><a href="'+CUAD+'">Mi tutoría ›</a>'},
  {c:"#D9822B",q:"Soy familia: ¿qué puedo encontrar?",qa:"أنا من الأسرة: ماذا أجد هنا؟",
   a:"En FAMILIAS tienes guías fáciles, hojas para casa e infografías. Muchas están también en árabe.",
   aa:"في قسم الأسر تجدون أدلة سهلة وأوراقًا للبيت ورسومًا توضيحية، وكثير منها باللغة العربية أيضًا.",
   b:SOLO?'':'<button type="button" class="pri" data-go="familias">Entrar en Familias ›</button>'},
- {c:"#3D7CC9",q:"¿Cómo uso Mi tutoría?",qa:"كيف أستعمل دفتر المعلم المرشد؟",doc:1,
+ {c:"#3D7CC9",q:"¿Cómo uso Mi tutoría?",doc:1,
   a:"Es el cuaderno del tutor y la tutora. Organiza el curso mes a mes con los seis bloques: tu clase, el PAP y las pruebas y exámenes adaptados. Funciona en tu navegador y los datos del alumnado se quedan en tu equipo.",
-  aa:"هو دفتر المعلم المرشد. ينظم السنة الدراسية شهرًا بشهر مع المراحل الست. يعمل في المتصفح وتبقى بيانات التلاميذ في جهازك.",
   b:'<a class="pri" href="'+CUAD+'">Abrir el cuaderno ›</a>'},
  {c:"#7563B0",q:"Busco un material concreto",qa:"أبحث عن مادة معينة",
   a:"Usa el buscador: escribe una palabra como entrevista, faltas, PAP o lectura.",
@@ -189,10 +187,11 @@ function ayuda(){
 }
 function abre(si){para();PAN.hidden=!si;FAB.setAttribute("aria-expanded",si?"true":"false");if(si){var b=PAN.querySelector(".smi-q");if(b)b.focus()}else if("speechSynthesis" in window)speechSynthesis.cancel()}
 function pintar(){
-  var lista=Q.filter(function(x){return !(SOLO&&x.doc)});
+  /* el árabe es solo para familias: en árabe no salen las preguntas de docentes */
+  var lista=Q.filter(function(x){return !((SOLO||AR)&&x.doc)});
   var busca=!!document.querySelector("[data-smq]");
   PAN.setAttribute("dir",AR?"rtl":"ltr");PAN.setAttribute("lang",AR?"ar":"es");
-  PAN.innerHTML='<div class="smi-ph"><img src="'+img("cara")+'" alt=""><div class="smi-tx"><h2 id="smi-pt">'+(AR?"مرحبًا، أنا سومي+":"Hola, soy SUMI+")+'</h2><p>'+(AR?"كيف أساعدك؟":"¿En qué te ayudo?")+'</p></div><button type="button" data-smi-ar lang="'+(AR?"es":"ar")+'">'+(AR?"Español":"العربية")+'</button><button type="button" data-smi-cierra aria-label="'+(AR?"إغلاق":"Cerrar")+'">×</button></div><ul>'+
+  PAN.innerHTML='<div class="smi-ph"><img src="'+img("cara")+'" alt=""><div class="smi-tx"><h2 id="smi-pt">'+(AR?"مرحبًا، أنا سومي+":"Hola, soy SUMI+")+'</h2><p>'+(AR?"للأسر · كيف أساعدكم؟":"¿En qué te ayudo?")+'</p></div><button type="button" data-smi-ar lang="'+(AR?"es":"ar")+'">'+(AR?"Español":"العربية")+'</button><button type="button" data-smi-cierra aria-label="'+(AR?"إغلاق":"Cerrar")+'">×</button></div><ul>'+
    lista.map(function(x){var i=Q.indexOf(x);var bt=(x.b&&!(x.b.indexOf("data-smi-busca")>0&&!busca))?x.b:"";if(i===4&&!busca)return "";
      return '<li style="--c:'+x.c+'"><button type="button" class="smi-q" aria-expanded="false" aria-controls="smi-a'+i+'">'+(AR?x.qa:x.q)+'</button><div class="smi-a" id="smi-a'+i+'" hidden><p>'+(AR?x.aa:x.a)+'</p><div class="smi-bt" dir="ltr" lang="es">'+bt+((!AR||"speechSynthesis" in window)?'<button type="button" data-smi-voz="'+i+'" aria-pressed="false">'+(AR?"استمع":"Escuchar")+'</button>':'')+'</div></div></li>'}).join("")+
    '</ul><p class="smi-pf">'+(AR?"إجابات قصيرة. لا يحفظ أي بيانات.":"Respuestas cortas. SUMI+ no guarda ningún dato.")+'</p>';
