@@ -506,6 +506,7 @@ input[type=search]{display:block;width:100%;min-height:44px;margin-top:4px;paddi
 .exbank .todo li{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
 
 .iacard{border-left:6px solid #6A4FB3}.iatipos{border:1px solid #CFE3E4;border-radius:10px;padding:6px 10px;margin:8px 0;display:flex;flex-wrap:wrap;gap:4px 14px}.iatipos legend{padding:0 4px}.iapill{background:#EFE9FA;color:#4A2F8F;border:1px solid #6A4FB3}#iaprompt{font-family:monospace;font-size:.85em}
+.qnav .wrap{grid-template-columns:repeat(8,minmax(0,1fr))}@media (max-width:1180px) and (min-width:821px){.qnav .wrap{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (max-width:820px){.qnav .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1181px){.qn{padding:6px 8px;gap:6px}.qn .qi{width:32px;height:32px}.qn .qt b{font-size:.92rem}.qn .qt small{font-size:.74rem}}
 </style>
 </head>
 <body>
@@ -2439,14 +2440,17 @@ Object.assign(ICP, {
   scan: '<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M8 9h8M8 12h8M8 15h5"/>',
   ruler: '<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>'
 });
-SEC.taller = { n: "PAP y pruebas", sub: "A la medida de cada alumno", c: "#2F7D32", l: "#E8F5E9", i: "ruler" };
+SEC.taller = { n: "PAP a su medida", sub: "Del informe a las medidas", c: "#2F7D32", l: "#E8F5E9", i: "ruler" };
+SEC.pruebas = { n: "Pruebas y exámenes", sub: "Elaborar y adaptar", c: "#1F5FA8", l: "#E4EEFA", i: "pen" };
 
 const TW = {};
 let TL = null, TA = null, TCROP = null;
 const TNIV = [["inf", "3 años"], ["inf", "4 años"], ["inf", "5 años"], ["pri", "1.º"], ["pri", "2.º"], ["pri", "3.º"], ["pri", "4.º"], ["pri", "5.º"], ["pri", "6.º"]];
 const TCIC = { "1.º": "Primer ciclo", "2.º": "Primer ciclo", "3.º": "Segundo ciclo", "4.º": "Segundo ciclo", "5.º": "Tercer ciclo", "6.º": "Tercer ciclo" };
 const TCICS = ["Primer ciclo", "Segundo ciclo", "Tercer ciclo"];
-const TST = [["", "Empiezo", "home"], ["informe", "Leo el informe", "read"], ["mapa", "Fortalezas y dificultades", "puzzle"], ["medidas", "Barreras y medidas", "list"], ["evaluar", "Cómo evaluar", "check"], ["prueba", "Preparo la prueba", "pen"], ["adaptar", "Adapto un examen", "scan"], ["resultados", "Resultados", "star"]];
+const TST_ALL = [["", "Empiezo", "home"], ["informe", "Leo el informe", "read"], ["mapa", "Fortalezas y dificultades", "puzzle"], ["medidas", "Barreras y medidas", "list"], ["evaluar", "Cómo evaluar", "check"], ["prueba", "Preparo la prueba", "pen"], ["adaptar", "Adapto un examen", "scan"], ["resultados", "Resultados", "star"]];
+const TST = TST_ALL.slice(0, 5);
+const TSTP = [["", "Inicio", "home"], ["prueba", "Preparo la prueba", "pen"], ["adaptar", "Adapto un examen", "scan"], ["resultados", "Resultados", "star"]];
 const TQT = ["Respuesta corta", "Desarrollo o explicación", "Opción múltiple", "Verdadero o falso", "Unir o relacionar", "Completar", "Problema", "Producción de un texto", "Pregunta oral", "Tarea práctica o manipulativa"];
 const TSIT = ["Asamblea", "Rutinas (entrada, aseo, almuerzo)", "Rincones", "Juego libre", "Patio", "Psicomotricidad", "Talleres", "Cuentos y biblioteca de aula", "Proyecto o situación de aprendizaje"];
 const TROL = ["Tutor/a", "Todo el equipo docente", "Docente de área", "PT", "AL", "Familia", "Orientación (EOEP)", "Compañero tutor"];
@@ -2518,28 +2522,33 @@ function tKC(p) { const a = tArea(p.area); if (!a) return {}; const ces = new Se
 const TKCN = { CCL: "Comunicación lingüística", CP: "Plurilingüe", STEM: "Matemática y en ciencia, tecnología e ingeniería", CD: "Digital", CPSAA: "Personal, social y de aprender a aprender", CC: "Ciudadana", CE: "Emprendedora", CCEC: "Conciencia y expresión culturales" };
 
 /* ---------------- vista principal ---------------- */
-function vTaller(h) {
+function vTaller(h) { return tZona("taller", h); }
+function vPruebas(h) { return tZona("pruebas", h); }
+function tZona(z, h) {
   if (!CURR) return '<p class="warn">No se ha podido cargar el currículo.</p>';
   const T = tl(), st = h[1] || "", k = tKid();
-  if (T.kid && !k) { TL = null; return vTaller(["taller"]); }
-  const i = Math.max(0, TST.findIndex(s => s[0] === st));
-  const lead = "Del informe psicopedagógico a la prueba adaptada: conozco sus fortalezas y sus dificultades para eliminar barreras (DUA), decido las medidas del PAP y preparo pruebas que evalúan lo que marca el currículo, con adaptaciones de acceso o con ACS según lo necesite.";
+  if (T.kid && !k) { TL = null; return tZona(z, [z]); }
+  const PR = z === "pruebas", ST = PR ? TSTP : TST;
+  const i = Math.max(0, ST.findIndex(s => s[0] === st));
+  const lead = PR ? "Pruebas para el grupo o para un alumno: desde los criterios y saberes del currículo de Murcia, adaptando el examen que ya tienes o con ayuda de la IA. Las condiciones de evaluación se deciden en el PAP." : "Del informe psicopedagógico a la prueba adaptada: conozco sus fortalezas y sus dificultades para eliminar barreras (DUA), decido las medidas del PAP y preparo pruebas que evalúan lo que marca el currículo, con adaptaciones de acceso o con ACS según lo necesite.";
   const ctx = '<div class="twctx card soft"><div class="row spread"><div><span class="eyeb">Trabajando con</span><b class="twwho">' + (k ? ICO("lock") + " " + esc(k.code) + " · " + esc(k.nivel) + " · Mi clase (cifrado)" : T.code ? esc(T.code) + " · sin guardar en Mi clase" : "Plantilla sin datos personales") + "</b>" +
     '<span class="small muted"> · ' + (tInf() ? "Infantil, " + esc(T.nivel) : "Primaria, " + esc(T.nivel) + " (" + tCiclo().toLowerCase() + ")") + " · " + (T.ruta === "acs" ? "con ACS" : "sin ACS") + " · " + tDifs().length + " dificultades · " + T.pruebas.length + " pruebas</span></div>" +
     '<div class="row">' + (k ? "" : '<button class="btn sm" onclick="' + tA("fileSave") + '">' + ICO("file") + ' Guardar en un archivo</button>') + '<label class="btn sm twfile">' + ICO("file") + ' Abrir archivo<input type="file" accept=".json,application/json" onchange="TW.fileOpen(this)"></label><button class="btn sm" onclick="' + tA("reset") + '">Empezar de nuevo</button></div></div>' +
     (!k && T.dirty ? '<p class="small warn" style="margin:8px 0 0">Sin alumno de Mi clase, el trabajo no se guarda al cerrar. Guárdalo en un archivo o ábrelo desde la ficha del alumno en Mi clase.</p>' : "") + "</div>";
-  const nav = '<nav class="twsteps" aria-label="Pasos del taller"><ol>' + TST.map((s, j) => '<li><a href="#taller' + (s[0] ? "/" + s[0] : "") + '" class="twstep' + (j === i ? " sel" : "") + (j < i ? " done" : "") + '"' + (j === i ? ' aria-current="step"' : "") + "><i>" + (j ? j : ICO("home")) + "</i><span>" + s[1] + "</span></a></li>").join("") + "</ol></nav>";
-  const V = { "": tInicio, informe: tInforme, mapa: tMapa, medidas: tMedidas, evaluar: tEvaluar, prueba: tPrueba, adaptar: tAdaptar, resultados: tResultados }[TST[i][0]] || tInicio;
-  const nx = TST[i + 1], pv = TST[i - 1];
-  return secHead("taller", lead, "taller", "PAP y pruebas a su medida") + ctx + nav + V(h) +
-    '<div class="row spread twnext">' + (pv ? '<a class="btn" href="#taller' + (pv[0] ? "/" + pv[0] : "") + '">‹ ' + pv[1] + "</a>" : "<span></span>") + (nx ? '<a class="btn pri" href="#taller/' + nx[0] + '">' + nx[1] + " ›</a>" : "") + "</div>";
+  const nav = '<nav class="twsteps" aria-label="' + (PR ? "Pasos de las pruebas" : "Pasos del PAP") + '"><ol>' + ST.map((s, j) => '<li><a href="#' + z + (s[0] ? "/" + s[0] : "") + '" class="twstep' + (j === i ? " sel" : "") + (j < i ? " done" : "") + '"' + (j === i ? ' aria-current="step"' : "") + "><i>" + (j ? j : ICO("home")) + "</i><span>" + s[1] + "</span></a></li>").join("") + "</ol></nav>";
+  const V = { "": tInicio, informe: tInforme, mapa: tMapa, medidas: tMedidas, evaluar: tEvaluar, prueba: tPrueba, adaptar: tAdaptar, resultados: tResultados }[ST[i][0]] || tInicio;
+  const V2 = PR && !ST[i][0] ? tPrInicio : V;
+  const nx = ST[i + 1] || (PR ? null : ["@pruebas", "Pruebas y exámenes"]), pv = ST[i - 1];
+  return secHead(z, lead, z, PR ? "Pruebas y exámenes" : "PAP a su medida") + ctx + nav + V2(h) +
+    '<div class="row spread twnext">' + (pv ? '<a class="btn" href="#' + z + (pv[0] ? "/" + pv[0] : "") + '">‹ ' + pv[1] + "</a>" : "<span></span>") + (nx ? '<a class="btn pri" href="' + (nx[0] === "@pruebas" ? "#pruebas" : "#" + z + "/" + nx[0]) + '">' + nx[1] + " ›</a>" : "") + "</div>";
 }
 
 /* ---------------- 0 · Empiezo ---------------- */
 function tInicio() {
   const T = tl(), ks = typeof DB !== "undefined" && DB ? units().filter(u => u.tipo === "caso" && u.grupoId) : [];
   const nee = ks.filter(k => (k.neae || []).length);
-  const pasos = [["1", "Leo el informe", "Compruebo que he leído la evaluación psicopedagógica y traduzco sus términos al aula."], ["2", "Fortalezas y dificultades", "Marco lo que hace bien y lo que le cuesta, por perfil o dificultad a dificultad. Elijo tres prioridades."], ["3", "Barreras y medidas", "Para cada dificultad, la barrera del aula y las medidas DUA. Van al PAP o al plan de aula."], ["4", "Cómo evaluar", "Sin ACS (mismos criterios, otras condiciones) o con ACS (solo NEE). Condiciones e instrumentos."], ["5", "Preparo la prueba", "Área, ciclo, criterios y saberes del currículo; cada pregunta unida a un criterio; avisos si una adaptación cambia lo que se evalúa."], ["6", "Adapto un examen", "Subo una foto, un PDF o un Word del examen del grupo y lo convierto en la prueba adaptada."], ["7", "Resultados", "Registro por criterio con SÍ / EN PROCESO / NO y plan de acción; al seguimiento del PAP y a la familia."]];
+  const pasos = [["1", "Leo el informe", "Compruebo que he leído la evaluación psicopedagógica y traduzco sus términos al aula."], ["2", "Fortalezas y dificultades", "Marco lo que hace bien y lo que le cuesta, por perfil o dificultad a dificultad. Elijo tres prioridades."], ["3", "Barreras y medidas", "Para cada dificultad, la barrera del aula y las medidas DUA. Van al PAP o al plan de aula."], ["4", "Cómo evaluar", "Sin ACS (mismos criterios, otras condiciones) o con ACS (solo NEE). Condiciones e instrumentos."], ];
+  const pasosPR = [["1", "Preparo la prueba", "Área, ciclo, criterios y saberes del currículo; cada pregunta unida a un criterio; avisos si una adaptación cambia lo que se evalúa."], ["2", "Adapto un examen", "Subo una foto, un PDF o un Word del examen del grupo y lo convierto en la prueba adaptada."], ["3", "Resultados", "Registro por criterio con SÍ / EN PROCESO / NO y plan de acción; al seguimiento del PAP y a la familia."]];
   return '<section class="card"><h2>Para qué sirve</h2><p>Para que el PAP y las pruebas sean <b>reales y aplicables</b>: partir de la evaluación psicopedagógica, decidir pocas medidas bien elegidas y <b>evaluar lo que se tiene que evaluar</b> (competencias específicas, criterios y saberes del currículo) con las adaptaciones que el alumno necesita. Una adaptación de acceso nunca debe cambiar lo que se evalúa: el taller te avisa cuando ocurre.</p><div class="grid g3 twpasos">' + pasos.map(p => '<div class="med" style="--c:#2F7D32"><b class="twn">' + p[0] + "</b> <b>" + p[1] + '</b><p class="small" style="margin:.3em 0 0">' + p[2] + "</p></div>").join("") + "</div></section>" +
     '<section class="card"><h2>¿Con quién vas a trabajar?</h2>' +
     (typeof DB !== "undefined" && DB ? (ks.length ? '<p class="small muted">Se guarda cifrado con su ficha de Mi clase y puedes llevarlo a su PAP y a su seguimiento.</p><div class="chips">' + (nee.length ? nee : ks).map(k => '<button type="button" class="chip" aria-pressed="' + (T.kid === k.id) + '" onclick="' + tA("useKid", k.id) + '">' + esc(k.code) + " · " + esc(k.nivel) + ((k.neae || []).length ? " · ACNEAE" : "") + "</button>").join("") + "</div>" + (nee.length && nee.length < ks.length ? '<details><summary class="small">Ver todo el alumnado</summary><div class="chips">' + ks.filter(k => !nee.includes(k)).map(k => '<button type="button" class="chip" onclick="' + tA("useKid", k.id) + '">' + esc(k.code) + " · " + esc(k.nivel) + "</button>").join("") + "</div></details>" : "") : '<p class="small">Aún no hay alumnado en Mi clase. <a href="#clase">Crea tu grupo</a>.</p>') :
@@ -2621,7 +2630,7 @@ function tInstHTML() {
 function tCurP() { const T = tl(); return T.pruebas.find(p => p.id === T.cur) || null; }
 function tPrueba() {
   const T = tl(), p = tCurP();
-  const list = '<section class="card"><div class="row spread"><h2 style="margin:0">' + (tInf() ? "Mis registros de observación" : "Mis pruebas") + '</h2><button class="btn pri" onclick="' + tA("pNew") + '">+ ' + (tInf() ? "Nuevo registro" : "Nueva prueba") + "</button></div>" + (T.pruebas.length ? '<div class="chips" style="margin-top:8px">' + T.pruebas.map(x => '<button type="button" class="chip" aria-pressed="' + (x.id === T.cur) + '" onclick="' + tA("pSel", x.id) + '">' + esc(x.tit || "Sin título") + " · " + esc(x.area.split(" ")[0]) + "</button>").join("") + "</div>" : '<p class="small muted">Aún no hay ninguna. También puedes empezar subiendo el examen del grupo en el paso 6.</p>') + "</section>";
+  const list = '<section class="card"><div class="row spread"><h2 style="margin:0">' + (tInf() ? "Mis registros de observación" : "Mis pruebas") + '</h2><button class="btn pri" onclick="' + tA("pNew") + '">+ ' + (tInf() ? "Nuevo registro" : "Nueva prueba") + "</button></div>" + (T.pruebas.length ? '<div class="chips" style="margin-top:8px">' + T.pruebas.map(x => '<button type="button" class="chip" aria-pressed="' + (x.id === T.cur) + '" onclick="' + tA("pSel", x.id) + '">' + esc(x.tit || "Sin título") + " · " + esc(x.area.split(" ")[0]) + "</button>").join("") + "</div>" : '<p class="small muted">Aún no hay ninguna. También puedes empezar en «Adapto un examen», subiendo el examen del grupo.</p>') + "</section>";
   if (!p) return list;
   const a = tArea(p.area), C = tCyc(a, p.ciclo), acs = !tInf() && T.ruta === "acs" && T.refc[p.area];
   const cov = tCover(p), kc = tKC(p);
@@ -2693,7 +2702,7 @@ function tResultados() {
 TW.rr = () => rr();
 TW.set = (k, v) => { tl()[k] = v; twSave(); if (k === "nee") rr(); };
 TW.setNivel = v => { const T = tl(); T.nivel = v; T.etapa = TNIV.find(x => x[1] === v)[0]; twSave(); rr(); };
-TW.useKid = id => { const k = U(id); if (!k) return; fillA(k); TL = k.taller || Object.assign(tNew(), { fort: (k.fort || []).slice() }); TL.kid = id; TL.code = k.code; TL.nivel = k.nivel; TL.etapa = k.etapa || (TNIV.find(x => x[1] === k.nivel) || ["pri"])[0]; k.taller = TL; save(); toast("Trabajando con " + k.code); location.hash = "#taller/informe"; };
+TW.useKid = (id, dest) => { const k = U(id); if (!k) return; fillA(k); TL = k.taller || Object.assign(tNew(), { fort: (k.fort || []).slice() }); TL.kid = id; TL.code = k.code; TL.nivel = k.nivel; TL.etapa = k.etapa || (TNIV.find(x => x[1] === k.nivel) || ["pri"])[0]; k.taller = TL; save(); toast("Trabajando con " + k.code); location.hash = dest || "#taller/informe"; };
 TW.unlink = () => { const T = tl(); if (!confirm("Seguir sin alumno: el trabajo hecho se queda guardado en su ficha y empiezas una plantilla nueva sin datos.")) return; TL = tNew(); TL.nivel = T.nivel; TL.etapa = T.etapa; rr(); };
 TW.reset = () => { if (!confirm("¿Empezar de nuevo? " + (tKid() ? "Se borra el trabajo del taller de este alumno (su PAP no cambia)." : "Se pierde lo que no hayas guardado en un archivo."))) return; const k = tKid(); TL = tNew(); if (k) { TL.kid = k.id; TL.code = k.code; TL.nivel = k.nivel; TL.etapa = k.etapa; k.taller = TL; save(); } location.hash = "#taller"; rr(); };
 TW.fileSave = () => { const T = tl(); download(new Blob([JSON.stringify(Object.assign({}, T, { kid: null, sumamos: "taller-pap-pruebas" }))], { type: "application/json" }), "SUMAMOS-taller-" + (T.code || "plantilla").replace(/[^\w-]+/g, "_") + "-" + today() + ".json"); T.dirty = false; toast("Guardado en un archivo"); rr(); };
@@ -2818,7 +2827,7 @@ TW.aToPrueba = add => {
   const T = tl(); let p = add ? tCurP() : null;
   if (!p) { p = { id: tId(), tit: ($("twatit") || {}).value || "Prueba adaptada", area: TA.area, ciclo: tRefCiclo(TA.area), tri: String(Math.min(3, Math.max(1, triNow() || 1))), tema: "", crit: [], sab: [], qs: [], fmt: tFmtDef(), modo: "prueba", sit: [] }; if (!tCrit(p).length) p.ciclo = Object.keys(tArea(p.area).ciclos)[0]; T.pruebas.push(p); T.cur = p.id; }
   TA.qs.forEach(q => p.qs.push({ id: tId(), txt: q.txt, tipo: /^\s*(rodea|elige|marca la)/i.test(q.txt) ? "Opción múltiple" : /verdadero|falso/i.test(q.txt) ? "Verdadero o falso" : /une|relaciona/i.test(q.txt) ? "Unir o relacionar" : /completa/i.test(q.txt) ? "Completar" : /problema|calcula|resuelve/i.test(q.txt) ? "Problema" : "Respuesta corta", pts: "", crit: [], lines: 3, img: q.img }));
-  TA.qs = []; twSave(); toast("Preguntas en la prueba: únelas ahora a sus criterios"); location.hash = "#taller/prueba";
+  TA.qs = []; twSave(); toast("Preguntas en la prueba: únelas ahora a sus criterios"); location.hash = "#pruebas/prueba";
 };
 TW.crop = i => { TCROP = { q: i, pg: 0, r: null }; $("twcrop").hidden = false; TW.cropPage(0); };
 TW.cropPage = n => {
@@ -2938,10 +2947,10 @@ TW.docRegInf = () => {
 };
 
 /* ================================================================ accesos al taller desde el resto del cuaderno (sin reescribir sus pantallas) */
-const TCARD = () => '<a class="twbanner" href="#taller"><span class="dico">' + ICO("ruler") + '</span><span><small>Nuevo en Mi tutoría</small><b>PAP y pruebas a su medida</b><span>Del informe psicopedagógico a la prueba adaptada por criterios y saberes del currículo, con adaptaciones de acceso o con ACS. Incluye un adaptador de exámenes desde una foto, un PDF o un Word.</span></span><span class="dgo">Entrar ›</span></a>';
+const TCARD = () => '<a class="twbanner" href="#taller"><span class="dico">' + ICO("ruler") + '</span><span><small>Nuevo en Mi tutoría</small><b>PAP a su medida</b><span>Del informe psicopedagógico a las medidas del PAP: fortalezas y dificultades, barreras y medidas DUA, y cómo evaluar (condiciones de acceso o ACS).</span></span><span class="dgo">Entrar ›</span></a>';
 { const h0 = vHerr; vHerr = function () { return h0().replace('<div class="search">', TCARD() + '<div class="search">'); }; }
 { const h0 = vHome; vHome = function () { const s = h0(); return s.includes('<section class="card nowcard">') ? s.replace('<section class="card nowcard">', TCARD() + '<section class="card nowcard">') : s; }; }
-{ const h0 = papC; papC = function (u, P) { return '<p class="note small">' + ICO("ruler") + ' ¿Quieres elegir y priorizar las medidas a partir de su evaluación psicopedagógica? Usa <a href="#taller" onclick="TW.useKid(\'' + u.id + '\');return false">PAP y pruebas a su medida</a>: mapa de fortalezas y dificultades, barreras y medidas DUA, y se traen aquí sin borrar lo escrito.</p>' + h0(u, P); }; }
+{ const h0 = papC; papC = function (u, P) { return '<p class="note small">' + ICO("ruler") + ' ¿Quieres elegir y priorizar las medidas a partir de su evaluación psicopedagógica? Usa <a href="#taller" onclick="TW.useKid(\'' + u.id + '\');return false">PAP a su medida</a>: mapa de fortalezas y dificultades, barreras y medidas DUA, y se traen aquí sin borrar lo escrito.</p>' + h0(u, P); }; }
 { const h0 = vGuia; vGuia = function (anc) { const s = h0(anc); const add = '<section class="card gsec" id="gu-taller"><h2><span class="gn">11</span>PAP y pruebas a su medida</h2><p>Un taller en siete pasos para que el PAP y las pruebas sean reales y aplicables:</p><ol><li><b>Leo el informe:</b> compruebo los siete apartados de la evaluación psicopedagógica y traduzco sus términos al aula (no se guarda el texto).</li><li><b>Fortalezas y dificultades:</b> por perfil (Resolución de 30 de julio de 2019 y fichas del Bloque 6) o dificultad a dificultad, aunque no haya diagnóstico. Tres prioridades como máximo.</li><li><b>Barreras y medidas:</b> la barrera del aula y medidas DUA (representación, acción y expresión, implicación) con quién, cuándo e indicador. Se llevan al PAP sin borrar lo escrito.</li><li><b>Cómo evaluar:</b> sin ACS (mismos criterios, otras condiciones) o con ACS (solo NEE). Condiciones de evaluación e instrumentos.</li><li><b>Preparo la prueba:</b> área, ciclo, criterios, saberes y competencias clave del currículo; cada pregunta unida a sus criterios, mapa de cobertura y avisos cuando una adaptación cambiaría lo que se evalúa. En Infantil, registro de observación.</li><li><b>Adapto un examen:</b> foto, PDF o Word del examen del grupo; reconocimiento del texto en el navegador y recorte de figuras.</li><li><b>Resultados:</b> SÍ / EN PROCESO / NO por criterio con plan de acción, al seguimiento trimestral y a la familia.</li></ol><p class="small muted">Con un alumno de Mi clase se guarda cifrado en su ficha. Sin alumno, no se guarda al cerrar: usa «Guardar en un archivo».</p><a class="btn pri" href="#taller">Abrir el taller ›</a></section>'; const i = s.lastIndexOf('<section class="card gsec" id="gu-glos"'); return i > 0 ? s.slice(0, i) + add + s.slice(i) : s + add; }; }
 
 /* =====================================================================
@@ -3295,6 +3304,54 @@ function iaCard(p) {
 TW.iaOk = qi => { const p = tCurP(); if (p && p.qs[qi]) { delete p.qs[qi].ia; twSave(); rr(); } };
 { const g1 = vGuia; vGuia = function (anc) { return g1(anc).replace("<li><b>¿Te ha servido?</b>", "<li><b>Preparar con IA</b> (PAP y pruebas, paso 5): copia una petición con el curso, el área, los criterios y las condiciones, pégala en tu IA y trae la respuesta a la prueba. Nunca lleva datos del alumno; la IA propone y tú revisas cada pregunta.</li><li><b>¿Te ha servido?</b>"); }; }
 
+/* ================= Zona «Pruebas y exámenes» (26-12-2026) =================
+   Sale del PAP a una zona propia del menú principal. Comparte los datos del taller
+   (alumno o plantilla, condiciones de evaluación, pruebas y banco); solo cambia dónde se encuentra. */
+const prZona = () => (location.hash || "").startsWith("#pruebas");
+const prIr = sub => { if (prZona() && (location.hash.split("/")[1] || "") !== sub) location.hash = "#pruebas/" + sub; };
+TW.useKidPr = id => TW.useKid(id, "#pruebas");
+{ const n0 = TW.pNew; TW.pNew = function () { n0.apply(this, arguments); prIr("prueba"); }; }
+{ const s0 = TW.pSel; TW.pSel = function () { s0.apply(this, arguments); prIr("prueba"); }; }
+{ const b0 = TW.bankUse; TW.bankUse = function () { b0.apply(this, arguments); prIr("prueba"); }; }
+TW.prIA = () => { TW.pNew(); IAS.modo = "nuevas"; location.hash = "#pruebas/prueba"; setTimeout(() => { const c = document.querySelector(".iacard"); if (c) { c.scrollIntoView({ behavior: "smooth", block: "start" }); const b = c.querySelector("button.pri"); if (b) b.focus({ preventScroll: true }); } }, 250); };
+function prVias() {
+  const V = [["pen", "Nueva prueba desde el currículo", "Eliges área, criterios y saberes de Murcia y escribes las preguntas; cada una unida a su criterio.", "TW.pNew()", "Crear una prueba"],
+    ["scan", "Adaptar un examen que ya tengo", "Foto, PDF o Word del examen del grupo: el cuaderno separa las preguntas y lo convierte en prueba adaptada.", "location.hash='#pruebas/adaptar'", "Subir el examen"],
+    ["star", "Preparar con IA", "Copia una petición con tus criterios, pégala en tu IA y trae las preguntas. Sin datos del alumno; tú revisas cada una.", "TW.prIA()", "Empezar con IA"],
+    ["file", "Usar una prueba de mi banco", "Las que has guardado o las que te pasa el equipo docente (.json), listas para reutilizar.", "document.getElementById('prbanco').scrollIntoView({behavior:'smooth'})", "Ver el banco"]];
+  return '<section class="card"><h2>¿Cómo quieres empezar?</h2><div class="grid g2 prvias">' + V.map(v => '<div class="med" style="--c:#1F5FA8"><h3 style="margin:.1em 0 .3em">' + ICO(v[0]) + " " + v[1] + '</h3><p class="small" style="margin:0 0 8px">' + v[2] + '</p><button class="btn pri" onclick="' + esc(v[3]) + '">' + v[4] + "</button></div>").join("") + "</div></section>";
+}
+function prCond() {
+  const T = tl(), on = tConds(), k = tKid();
+  const quien = k ? "<b>" + esc(k.code) + "</b> (" + esc(k.nivel) + ")" : T.code ? "<b>" + esc(T.code) + "</b>" : "el <b>grupo</b>, sin alumno";
+  return '<section class="card soft"><h2>Condiciones de evaluación</h2><p class="small">Trabajando con ' + quien + ". " + (on.length ? "Se aplicarán " + on.length + " condiciones de acceso en la versión adaptada:" : "No hay condiciones individuales: usa la <b>versión accesible para todo el grupo</b> o decide las condiciones en el PAP.") + "</p>" +
+    (on.length ? '<ul class="small">' + on.slice(0, 8).map(c => "<li>" + esc(TCOND[c].t) + "</li>").join("") + (on.length > 8 ? "<li>… y " + (on.length - 8) + " más</li>" : "") + "</ul>" : "") +
+    '<p class="small"><a href="#taller/evaluar">Cambiar las condiciones en el PAP › Cómo evaluar</a>' + (T.ruta === "acs" ? " · Con ACS: los criterios del ciclo de referencia de cada área." : "") + "</p></section>";
+}
+function prQuien() {
+  const s = tInicio(), a = s.indexOf('<section class="card"><h2>¿Con quién vas a trabajar?</h2>'); if (a < 0) return "";
+  const b = s.indexOf("</section>", a) + 10;
+  return s.slice(a, b).replace("¿Con quién vas a trabajar?", "¿Para quién es la prueba?").split("TW.useKid(").join("TW.useKidPr(");
+}
+function tPrInicio() {
+  const T = tl(), cur = T.cur; T.cur = null; let lista; try { lista = tPrueba(); } finally { T.cur = cur; }
+  lista = lista.replace('<section class="card exbank">', '<section class="card exbank" id="prbanco">');
+  const pasos = '<section class="card"><h2>Para qué sirve</h2><p>Preparar pruebas que <b>evalúan lo que marca el currículo</b> (criterios y saberes del Decreto n.º 209/2022) con las adaptaciones que el alumnado necesita, o una <b>versión accesible para todo el grupo</b>. Si una adaptación cambia lo que se evalúa, el cuaderno te avisa.</p><div class="grid g3 twpasos">' +
+    [["1", "Preparo la prueba", "Área, ciclo, criterios y saberes; preguntas unidas a su criterio; revisor de enunciados; con IA si quieres."], ["2", "Adapto un examen", "Subo una foto, un PDF o un Word del examen del grupo y lo convierto en la prueba adaptada."], ["3", "Resultados", "Registro por criterio con SÍ / EN PROCESO / NO y plan de acción; al seguimiento del PAP y a la familia."]].map(p => '<div class="med" style="--c:#1F5FA8"><b class="twn">' + p[0] + "</b> <b>" + p[1] + '</b><p class="small" style="margin:.3em 0 0">' + p[2] + "</p></div>").join("") + "</div></section>";
+  return prVias() + lista + prCond() + prQuien() + pasos;
+}
+/* aviso en el inicio del PAP: las pruebas tienen ahora su propia zona */
+{ const i0 = tInicio; tInicio = function () { const s = i0.apply(this, arguments); return prZona() ? s : s.replace('</div></section>', '</div><p class="note small">' + ICO("pen") + ' Las pruebas y los exámenes tienen ahora su propia zona en el menú: <a href="#pruebas"><b>Pruebas y exámenes</b></a>. Las condiciones que decidas aquí, en «Cómo evaluar», se aplican allí solas.</p></section>'); }; }
+/* accesos desde el inicio del cuaderno y desde Guías y herramientas */
+const PRCARD = () => '<a class="twbanner prbanner" href="#pruebas"><span class="dico">' + ICO("pen") + '</span><span><small>Nuevo en Mi tutoría</small><b>Pruebas y exámenes</b><span>Crear una prueba desde el currículo de Murcia, adaptar el examen del grupo desde una foto, un PDF o un Word, o prepararla con IA.</span></span><span class="dgo">Entrar ›</span></a>';
+{ const h0 = vHerr; vHerr = function () { const s = h0(); const k = '<a class="twbanner" href="#taller">'; return s.includes(k) ? s.replace(k, PRCARD() + k) : s; }; }
+{ const h0 = vHome; vHome = function () { const s = h0(); const k = '<a class="twbanner" href="#taller">'; return s.includes(k) ? s.replace(k, PRCARD() + k) : s; }; }
+{ const g0 = vGuia; vGuia = function (anc) {
+  let s = g0(anc);
+  s = s.replace("PAP y pruebas a su medida</h2>", "PAP a su medida y Pruebas y exámenes</h2>").replace("(PAP y pruebas, paso 5)", "(Pruebas y exámenes › Preparo la prueba)");
+  return s.replace('<section class="card gsec" id="gu-taller">', '<section class="card gsec" id="gu-taller"><p class="note small">Desde el 26 de diciembre de 2026, el menú tiene dos zonas: <b>PAP a su medida</b> (pasos 1 a 4: informe, fortalezas y dificultades, barreras y medidas, cómo evaluar) y <b>Pruebas y exámenes</b> (preparar la prueba, adaptar un examen y resultados). Comparten el mismo alumno y las mismas condiciones.</p>');
+}; }
+
 /* SUMAMOS · Mi tutoría: Suma y sigue · Adecuación a la normativa de la Región de Murcia y siete mejoras (25-12-2026)
    Fuentes: Decreto n.º 209/2022 (Primaria) y Decreto n.º 196/2022 (Infantil) de la Región de Murcia; Instrucciones de comienzo
    del curso 2026-2027 para Infantil y Primaria (Resolución de 29 de julio de 2026, modificada por la de 19 de octubre de 2026);
@@ -3575,7 +3632,7 @@ function docMapa(gid) { const g = U(gid), ks = kids(g); out([["eyebrow", g.nivel
 const AT = [["resumen", "Conozco"], ["semaforos", "Semáforos"], ["asistencia", "Asistencia"], ["medidas", "Medidas"], ["pap", "PAP"], ["seguimiento", "Seguimiento"], ["traspaso", "Traspaso"]];
 function vAlumno(k, tab, sub) {
   fillA(k); const g = U(k.grupoId); tab = tab || "resumen"; DB.cur = k.id;
-  const head = '<span class="small muted"><a href="#clase">Mi clase</a> › <a href="#g/' + g.id + '/mapa">' + esc(g.code) + '</a></span><div class="row spread"><h1 style="margin:0">' + esc(k.code) + " " + (k.neae.length ? '<span class="pill">ACNEAE</span>' : "") + " " + semChip(semAll(k), "Semáforo: " + SEMN[semAll(k)]) + '</h1><div class="row"><button class="btn sm twgo" onclick="TW.useKid(\'' + k.id + '\')">' + ICO("ruler") + ' PAP y pruebas a su medida</button></div><div class="row" role="tablist">' + AT.map(([t, n]) => '<a class="btn sm ' + (tab === t ? "pri" : "") + '" role="tab" aria-selected="' + (tab === t) + '" href="#a/' + k.id + "/" + t + '">' + n + "</a>").join("") + "</div></div>";
+  const head = '<span class="small muted"><a href="#clase">Mi clase</a> › <a href="#g/' + g.id + '/mapa">' + esc(g.code) + '</a></span><div class="row spread"><h1 style="margin:0">' + esc(k.code) + " " + (k.neae.length ? '<span class="pill">ACNEAE</span>' : "") + " " + semChip(semAll(k), "Semáforo: " + SEMN[semAll(k)]) + '</h1><div class="row"><button class="btn sm twgo" onclick="TW.useKid(\'' + k.id + '\')">' + ICO("ruler") + ' PAP a su medida</button><button class="btn sm twgo" onclick="TW.useKid(\'' + k.id + '\', \'#pruebas\')">' + ICO("pen") + ' Pruebas y exámenes</button></div><div class="row" role="tablist">' + AT.map(([t, n]) => '<a class="btn sm ' + (tab === t ? "pri" : "") + '" role="tab" aria-selected="' + (tab === t) + '" href="#a/' + k.id + "/" + t + '">' + n + "</a>").join("") + "</div></div>";
   const B = { resumen: aResumen, semaforos: aSem, asistencia: k => vB2(k), medidas: aMedidas, pap: k => (k.pap && !k.pap.n.length && k.neae.length ? (k.pap.n = k.neae.slice(), "") : "") + vPAP(k, +sub || 0), seguimiento: aSeg, traspaso: aTras }[tab] || aResumen;
   return head + B(k) + '<p class="small" style="margin-top:20px"><button class="btn sm bad" onclick="delKid(\'' + k.id + '\')">Quitar del grupo</button></p>';
 }
@@ -3661,19 +3718,22 @@ function startDemo() {
 }
 
 /* ================================================================ RUTEADOR ÚNICO */
-const NAV = ["inicio", "t", "s", "clase", "taller", "h", "guia"];
+const NAV = ["inicio", "t", "s", "clase", "taller", "pruebas", "h", "guia"];
 function render() {
-  const h = (location.hash || "#inicio").slice(1).split("/"), sec = h[0] || "inicio";
+  const h = (location.hash || "#inicio").slice(1).split("/");
+  if (h[0] === "taller" && ["prueba", "adaptar", "resultados"].includes(h[1])) { h[0] = "pruebas"; try { history.replaceState(null, "", "#" + h.join("/")); } catch (e) { } }
+  const sec = h[0] || "inicio";
   const cls = ["clase", "g", "a", "u"].includes(sec);
   $("qnav").innerHTML = '<nav class="wrap" aria-label="Zonas del cuaderno">' + NAV.map(k => { const z = SEC[k]; return '<a class="qn qn-' + k + '" style="--sc:' + z.c + ";--sl:" + z.l + '" href="#' + (k === "t" ? "t/" + triNow() : k) + '" ' + (sec === k || (k === "clase" && cls) ? 'aria-current="page"' : "") + '><span class="qi">' + ICO(z.i) + '</span><span class="qt"><b>' + z.n + "</b><small>" + z.sub + "</small></span></a>"; }).join("") + "</nav>";
   $("tools").innerHTML = '<a class="btn sm" href="#guia">' + ICO("help") + " Cómo se usa</a>" + (DB ? '<span id="estado" class="small muted" role="status">' + (DEMO ? "Ejemplo · no se guarda" : "Mi clase · cifrado en este equipo") + '</span><button class="btn sm" onclick="backup()">Copia</button><button class="btn sm" onclick="lock()">Bloquear</button><button class="btn sm bad" onclick="wipe()">Borrar los datos de este equipo</button>' : '<span class="small muted">Guías sin contraseña · Mi clase, cifrada</span>');
   let V;
-  if (sec === "t") V = vTri(h); else if (sec === "taller") V = vTaller(h); else if (sec === "prot") V = vProt(h); else if (sec === "fin") V = vFin(h); else if (sec === "s") V = h[1] ? vSit(h) : vSitIdx(); else if (sec === "h") V = vHerr(); else if (sec === "guia") V = vGuia(h[1]);
+  if (sec === "t") V = vTri(h); else if (sec === "taller") V = vTaller(h); else if (sec === "pruebas") V = vPruebas(h); else if (sec === "prot") V = vProt(h); else if (sec === "fin") V = vFin(h); else if (sec === "s") V = h[1] ? vSit(h) : vSitIdx(); else if (sec === "h") V = vHerr(); else if (sec === "guia") V = vGuia(h[1]);
   else if (cls) {
     if (!DB) V = vClase();
     else if (sec === "clase") V = vClase();
     else { const x = U(h[1]); if (!x) V = vClase(); else if (x.tipo === "grupo") V = vGrupo(x, sec === "u" ? ({ docs: "traspaso" }[h[2]] || "mapa") : h[2]); else V = vAlumno(x, sec === "u" ? ({ pap: "pap", asistencia: "asistencia", camino: "medidas", docs: "traspaso" }[h[2]] || "resumen") : h[2], h[3]); }
   } else V = vHome();
+  V = V.replace(/#taller\/(prueba|adaptar|resultados)\b/g, "#pruebas/$1");
   $("main").innerHTML = '<div class="wrap">' + V + "</div>";
   if (!DB && cls) bindLock();
   if (sec === "h") hFil("");
