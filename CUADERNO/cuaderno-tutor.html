@@ -512,6 +512,22 @@ input[type=search]{display:block;width:100%;min-height:44px;margin-top:4px;paddi
 .prmas{padding:0}.prmas>summary{cursor:pointer;padding:14px 18px;list-style-position:inside}.prmas[open]>summary{border-bottom:1px solid var(--line)}.prmas>section,.prmas>.iacard{margin:12px;box-shadow:none}.prmas>.iacard{padding:0 6px 6px}
 .prlisto{border:3px solid #1F5FA8;background:#F3F7FD}.prmodo{justify-content:flex-end;margin:0 0 8px}.prmodo [aria-pressed=true]{background:#1F5FA8;color:#fff;border-color:#1F5FA8}
 .prqmas{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}.prqmas>summary{cursor:pointer;font-weight:700;font-size:.92rem;padding:4px 0}.prres .row{flex-wrap:wrap}
+.prprog{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 12px;flex-wrap:wrap}.prprog li{flex:1 1 180px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff;border:2px solid #CFDCEB;font-weight:700;font-size:.92rem;color:#40556B}.prprog li b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#CFDCEB;color:#1F3B5A;flex:none}.prprog li[aria-current]{border-color:#1F5FA8;color:#1F5FA8;background:#F3F7FD}.prprog li[aria-current] b{background:#1F5FA8;color:#fff}.prprog li.ok b{background:#1E7A46;color:#fff}
+.prok{background:#EAF6EE;border-left:4px solid #1E7A46;padding:8px 12px;border-radius:8px}.prver>summary{cursor:pointer;font-weight:700;margin:6px 0}
+.prh3{font-size:1rem;margin:.4em 0;color:#1F5FA8}.prch{background:#FFF7E0;border-radius:6px}.prsolo{font-style:normal;font-size:.78rem;background:#8A5A00;color:#fff;border-radius:999px;padding:1px 8px;margin-left:4px}
+.pravisos{border-left:6px solid #C98A00;background:#FFFBEF}.pravisos h2{font-size:1.05rem}
+.prtabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.prtabs [aria-selected=true]{box-shadow:0 0 0 3px #CFE0F5}
+.prpv{background:#E9EEF3;padding:16px}.prcmp{gap:12px}.prcmp .pvpaper{padding:28px 26px}
+.pvpaper{background:#fff;max-width:794px;margin:0 auto;padding:48px 56px;box-shadow:0 2px 10px rgba(0,0,0,.15);font-family:Arial,Helvetica,sans-serif;color:#111;font-size:12pt;line-height:1.3;overflow-wrap:anywhere}
+.pvpaper p{margin:0 0 6pt}.pvh1{font-size:16pt;font-weight:700;margin:0 0 6pt}.pvh2{font-size:13pt;font-weight:700;margin:12pt 0 4pt}.pvh3{font-weight:700}.pvnote{font-style:italic;font-size:9pt;color:#404040}
+.pvbox{border:2px solid #48C5C7;padding:6pt 8pt;margin:6pt 0;white-space:normal}.pvlines{margin:4pt 0 10pt}.pvlines i{display:block;height:26pt;border-bottom:1px solid #7F7F7F}
+.pvtab,.pvgrid{width:100%;border-collapse:collapse;margin:4pt 0 8pt;table-layout:fixed}.pvtab th,.pvtab td{border:1px solid #999;padding:3pt 5pt;font-size:10pt;text-align:left}.pvgrid td{padding:3pt 4pt;vertical-align:middle}
+.prsq{display:inline-block;width:18pt;height:18pt;border:2px solid #222;border-radius:2px;vertical-align:middle}.pvimg{max-width:70%;display:block;margin:6pt 0}
+.pvbreak{border-top:2px dashed #9FB3B5;margin:18pt -20px;text-align:center;height:0}.pvbreak span{position:relative;top:-.75em;background:#fff;padding:0 8px;font-size:9pt;color:#3F4F53}
+.prbar{position:sticky;bottom:8px;z-index:5;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,.96);border:2px solid #1F5FA8;border-radius:14px;padding:10px;margin:12px 0;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.prlisto3{border:3px solid #1E7A46;background:#F2FAF4}.prlisto3:focus{outline:3px solid #1E7A46;outline-offset:2px}
+.prres2 .lab{font-weight:700;font-size:.9rem}
+@media (max-width:600px){.pvpaper{padding:22px 18px}.prpv{padding:8px}}
 </style>
 </head>
 <body>
@@ -2485,7 +2501,7 @@ addEventListener("beforeunload", e => { if (TL && !TL.kid && TL.dirty) { e.preve
 /* condiciones sugeridas por las dificultades marcadas; la elección del docente manda */
 function tSug() { const s = {}; tDifs().forEach(id => TDIF[id].ev.forEach(c => (s[c] = s[c] || []).push(id))); return s; }
 function tCondOn(id) { const T = tl(), v = T.cond[id]; return v === undefined ? !!tSug()[id] : v; }
-const tConds = () => Object.keys(TCOND).filter(tCondOn);
+let tConds = () => Object.keys(TCOND).filter(tCondOn);
 
 /* currículo */
 /* Áreas de Primaria por curso: Decreto n.º 209/2022, art. 11 y anexo I (horario lectivo semanal) */
@@ -2650,7 +2666,7 @@ function tPrueba() {
   if (p.modo === "registro") return list + datos + crits + tRegistroInf(p);
   const qs = '<section class="card"><div class="row spread"><h2 style="margin:0">4 · Preguntas</h2><div class="row"><button class="btn" onclick="' + tA("qAdd") + '">+ Pregunta</button><a class="btn" href="#taller/adaptar">' + ICO("scan") + " Importar de un examen</a></div></div>" +
     (p.qs.length ? p.qs.map((q, qi) => tQCard(p, q, qi)).join("") : '<p class="small muted">Añade preguntas o impórtalas del examen del grupo (paso 6).</p>') + "</section>";
-  const covH = '<section class="card twcov"><h2>5 · Mapa de cobertura</h2>' + (p.crit.length ? '<div class="tw"><table class="t"><thead><tr><th>Criterio</th><th>Preguntas</th><th>Puntos</th><th>Estado</th></tr></thead><tbody>' + p.crit.map(id => { const c = tCritBy(p, id), n = cov[id] || 0, pt = p.qs.filter(q => (q.crit || []).includes(id)).reduce((a, q) => a + (+q.pts || 0) / Math.max(1, (q.crit || []).length), 0); return "<tr><td><b>" + id + "</b> " + esc(c ? c.t.slice(0, 120) + (c.t.length > 120 ? "…" : "") : "") + "</td><td>" + n + "</td><td>" + (pt ? Math.round(pt * 100) / 100 : "—") + "</td><td>" + (n ? '<span class="sem v">Evaluado</span>' : '<span class="sem r">Sin pregunta</span>') + "</td></tr>"; }).join("") + "</tbody></table></div>" + (p.qs.some(q => +q.pts) ? '<p class="small"><b>Puntuación total:</b> ' + Math.round(p.qs.reduce((a, q) => a + (+q.pts || 0), 0) * 100) / 100 + '. La puntuación se reparte entre los criterios de cada pregunta. Comprueba que el peso de cada criterio es coherente con la programación y que la conducta, la ortografía o la letra no restan puntos en criterios que no las evalúan.</p>' : "") : '<p class="small muted">Elige criterios en el apartado 2.</p>') +
+  const covH = '<section class="card twcov"><h2>5 · ¿Qué aprendizajes evalúa este examen?</h2>' + (p.crit.length ? '<div class="tw"><table class="t"><thead><tr><th>Criterio</th><th>Preguntas</th><th>Estado</th></tr></thead><tbody>' + p.crit.map(id => { const c = tCritBy(p, id), n = cov[id] || 0, pt = p.qs.filter(q => (q.crit || []).includes(id)).reduce((a, q) => a + (+q.pts || 0) / Math.max(1, (q.crit || []).length), 0); return "<tr><td><b>" + id + "</b> " + esc(c ? c.t.slice(0, 120) + (c.t.length > 120 ? "…" : "") : "") + "</td><td>" + n + "</td><td>" + (n ? '<span class="sem v">Evaluado</span>' : '<span class="sem r">Sin pregunta</span>') + "</td></tr>"; }).join("") + "</tbody></table></div>" + "" : '<p class="small muted">Elige criterios en el apartado 2.</p>') +
     (p.qs.filter(q => !(q.crit || []).length).length ? '<p class="warn small">' + p.qs.filter(q => !(q.crit || []).length).length + " pregunta(s) sin criterio: ¿qué evalúan?</p>" : "") + (p.crit.length && Object.values(cov).every(n => n) && p.qs.length && p.qs.every(q => (q.crit || []).length) ? '<p class="ok small">Todos los criterios elegidos están evaluados y todas las preguntas evalúan algún criterio.</p>' : "") +
     (p.qs.length && p.qs.every(q => /^(Respuesta corta|Desarrollo|Opción|Verdadero|Unir|Completar|Problema|Producción)/.test(q.tipo || "")) ? '<p class="small note">Todo descansa en preguntas escritas. Valora completar con otro instrumento (prueba oral, observación, tarea) para algún criterio (paso 4).</p>' : "") + "</section>";
   const fm = p.fmt, cn = tConds();
@@ -2663,7 +2679,7 @@ function tQCard(p, q, qi) {
   const tags = tTagsQ(p, q), w = tWarnQ(p, q);
   return '<div class="med twq" style="--c:#2F7D32"><div class="row spread"><b>Pregunta ' + (qi + 1) + '</b><div class="row"><button class="btn sm" aria-label="Subir la pregunta ' + (qi + 1) + '" onclick="' + tA("qMove", qi, -1) + '">↑</button><button class="btn sm" aria-label="Bajar la pregunta ' + (qi + 1) + '" onclick="' + tA("qMove", qi, 1) + '">↓</button><button class="btn sm bad" onclick="' + tA("qDel", qi) + '">Quitar</button></div></div>' +
     '<label>Enunciado<textarea rows="3" oninput="' + tV("qSet", qi, "txt") + '" onchange="TW.rr()">' + esc(q.txt) + "</textarea></label>" +
-    '<div class="grid g4"><label>Tipo<select onchange="' + tV("qSet", qi, "tipo") + '">' + TQT.map(t => "<option " + (q.tipo === t ? "selected" : "") + ">" + t + "</option>").join("") + '</select></label><label>Puntuación<input type="number" min="0" step="0.25" value="' + esc(q.pts || "") + '" oninput="' + tV("qSet", qi, "pts") + '"></label><label>Líneas para responder<input type="number" min="0" max="20" value="' + esc(q.lines ?? 3) + '" oninput="' + tV("qSet", qi, "lines") + '"></label><label>Ejemplo resuelto (opcional)<input type="text" value="' + esc(q.ej || "") + '" oninput="' + tV("qSet", qi, "ej") + '"></label></div>' +
+    '<div class="grid g3"><label>Tipo<select onchange="' + tV("qSet", qi, "tipo") + '">' + TQT.map(t => "<option " + (q.tipo === t ? "selected" : "") + ">" + t + "</option>").join("") + '</select></label><label>Líneas para responder<input type="number" min="0" max="20" value="' + esc(q.lines ?? 3) + '" oninput="' + tV("qSet", qi, "lines") + '"></label><label>Ejemplo resuelto (opcional)<input type="text" value="' + esc(q.ej || "") + '" oninput="' + tV("qSet", qi, "ej") + '"></label></div>' +
     (/Opción|Unir/.test(q.tipo) ? '<label>Opciones (una por línea)<textarea rows="3" oninput="' + tV("qSet", qi, "ops") + '">' + esc(q.ops || "") + "</textarea></label>" : "") +
     '<div class="small"><b>Criterios que evalúa:</b> ' + (p.crit.length ? '<span class="chips">' + p.crit.map(id => '<button type="button" class="chip sm" aria-pressed="' + (q.crit || []).includes(id) + '" onclick="' + tA("qCrit", qi, id) + '">' + id + "</button>").join("") + "</span>" : '<span class="muted">elige antes los criterios (apartado 2)</span>') + "</div>" +
     '<div class="small"><b>Esta pregunta evalúa:</b> <span class="chips">' + ["lectura", "escritura", "ortografia", "calculo", "calculo_mental", "expr_oral", "produccion", "grafia", "vocabulario"].map(t => '<button type="button" class="chip sm" aria-pressed="' + tags.includes(t) + '" title="' + esc(TTAG[t]) + '" onclick="' + tA("qTag", qi, t) + '">' + esc(TTAG[t].replace(/^(la|el|los|las) /, "").split(" (")[0]) + "</button>").join("") + "</span></div>" +
@@ -2697,8 +2713,8 @@ function tResultados() {
   if (!p) return sel;
   const R = T.res[p.id] = T.res[p.id] || {}, cs = p.crit.map(id => tCritBy(p, id)).filter(Boolean);
   const cnt = v => cs.filter(c => (R[c.id] || {}).v === v).length;
-  return sel + '<section class="card"><h2>¿Cómo le ha ido en cada criterio?</h2><p class="small">Valora con evidencias de la prueba y de la observación. Escala SÍ / EN PROCESO / NO con plan de acción.</p>' + (cs.length ? cs.map(c => { const r = R[c.id] || {}; return '<div class="med twres" style="--c:' + ({ si: "#1E7A46", ep: "#C98A00", no: "#B4501F" }[r.v] || "#9FB3B5") + '"><p style="margin:0 0 6px"><b>' + c.id + "</b> " + esc(c.t) + '</p><div class="row"><span class="sc">' + [["si", "SÍ"], ["ep", "EN PROCESO"], ["no", "NO"]].map(([v, n]) => '<button type="button" class="' + v + '" aria-pressed="' + (r.v === v) + '" onclick="' + tA("res", c.id, v) + '">' + n + "</button>").join("") + '</span><input type="text" style="flex:1 1 260px" placeholder="Plan de acción" aria-label="Plan de acción para el criterio ' + c.id + '" value="' + esc(r.plan || "") + '" oninput="' + tV("resPlan", c.id) + '"></div></div>'; }).join("") : '<p class="small muted">La prueba no tiene criterios.</p>') +
-    '<p class="pill">SÍ ' + cnt("si") + " · EN PROCESO " + cnt("ep") + " · NO " + cnt("no") + "</p></section>" +
+  return sel + '<section class="card"><h2>¿Cómo le ha ido en cada criterio?</h2><p class="small">Valora con evidencias de la prueba y de la observación. Escala SÍ / EN PROCESO / NO con plan de acción.</p>' + (cs.length ? cs.map(c => { const r = R[c.id] || {}; return '<div class="med twres" style="--c:' + ({ si: "#1E7A46", ep: "#C98A00", no: "#B4501F", se: "#6B7C80" }[r.v] || "#9FB3B5") + '"><p style="margin:0 0 6px"><b>' + c.id + "</b> " + esc(c.t) + '</p><div class="row"><span class="sc">' + [["si", "SÍ"], ["ep", "EN PROCESO"], ["no", "NO"], ["se", "Sin evidencia"]].map(([v, n]) => '<button type="button" class="' + v + '" aria-pressed="' + (r.v === v) + '" onclick="' + tA("res", c.id, v) + '">' + n + "</button>").join("") + '</span><input type="text" style="flex:1 1 260px" placeholder="Evidencia observada" aria-label="Evidencia observada para el criterio ' + c.id + '" value="' + esc(r.evi || "") + '" oninput="' + tV("resEvi", c.id) + '"><input type="text" style="flex:1 1 260px" placeholder="Plan de acción" aria-label="Plan de acción para el criterio ' + c.id + '" value="' + esc(r.plan || "") + '" oninput="' + tV("resPlan", c.id) + '"></div></div>'; }).join("") : '<p class="small muted">La prueba no tiene criterios.</p>') +
+    '<p class="pill">SÍ ' + cnt("si") + " · EN PROCESO " + cnt("ep") + " · NO " + cnt("no") + " · Sin evidencia " + cnt("se") + " · Sin valorar " + (cs.length - cnt("si") - cnt("ep") - cnt("no") - cnt("se")) + '</p><p class="small muted">«Sin evidencia» no es «NO»: indica que esta prueba no ha dado información sobre el criterio y hace falta otra forma de evaluarlo (observación, tarea, prueba oral). Registro de seguimiento de SUMAMOS: no sustituye a las calificaciones oficiales.</p></section>' +
     '<section class="card"><h2>Llevar al seguimiento</h2>' + (k ? '<p class="small">Se añade al seguimiento del ' + p.tri + '.º trimestre de ' + esc(k.code) + ' en Mi clase (logros y dificultades), sin borrar lo escrito. Desde allí pasa al apartado F del PAP con un botón.</p><button class="btn pri" onclick="' + tA("toSeg") + '">Llevar al seguimiento del ' + p.tri + ".º trimestre</button> <a class=\"btn\" href=\"#a/" + k.id + '/seguimiento">Abrir su seguimiento</a>' : '<p class="small muted">Con un alumno de Mi clase se puede llevar a su seguimiento trimestral y al PAP.</p>') +
     '<div class="row" style="margin-top:8px"><button class="btn" onclick="' + tA("docReg") + '">' + ICO("file") + ' Registro de resultados (Word)</button><button class="btn" onclick="' + tA("docResFam") + '">' + ICO("file") + " Para la familia (Word)</button></div></section>";
 }
@@ -2750,6 +2766,7 @@ TW.qImg = (i, inp) => { const f = inp.files[0]; if (!f) return; tImgFile(f, 1000
 TW.qImgDel = i => { delete tCurP().qs[i].img; twSave(); rr(); };
 TW.fmt = (k, v) => { const p = tCurP(); p.fmt[k] = k === "kw" ? (v ? 1 : 0) : v; twSave(); };
 TW.res = (id, v) => { const T = tl(), R = T.res[T.cur] = T.res[T.cur] || {}; R[id] = Object.assign(R[id] || {}, { v }); twSave(); rr(); };
+TW.resEvi = (id, v) => { const T = tl(), R = T.res[T.cur] = T.res[T.cur] || {}; R[id] = Object.assign(R[id] || {}, { evi: v }); twSave(); };
 TW.resPlan = (id, v) => { const T = tl(), R = T.res[T.cur] = T.res[T.cur] || {}; R[id] = Object.assign(R[id] || {}, { plan: v }); twSave(); };
 
 /* --- al PAP, al anexo III y al seguimiento de Mi clase (sin borrar lo escrito) --- */
@@ -2832,7 +2849,7 @@ TW.aToPrueba = add => {
   const T = tl(); let p = add ? tCurP() : null;
   if (!p) { p = { id: tId(), tit: ($("twatit") || {}).value || "Prueba adaptada", area: TA.area, ciclo: tRefCiclo(TA.area), tri: String(Math.min(3, Math.max(1, triNow() || 1))), tema: "", crit: [], sab: [], qs: [], fmt: tFmtDef(), modo: "prueba", sit: [] }; if (!tCrit(p).length) p.ciclo = Object.keys(tArea(p.area).ciclos)[0]; T.pruebas.push(p); T.cur = p.id; }
   TA.qs.forEach(q => p.qs.push({ id: tId(), txt: q.txt, tipo: /^\s*(rodea|elige|marca la)/i.test(q.txt) ? "Opción múltiple" : /verdadero|falso/i.test(q.txt) ? "Verdadero o falso" : /une|relaciona/i.test(q.txt) ? "Unir o relacionar" : /completa/i.test(q.txt) ? "Completar" : /problema|calcula|resuelve/i.test(q.txt) ? "Problema" : "Respuesta corta", pts: "", crit: [], lines: 3, img: q.img }));
-  TA.qs = []; twSave(); toast("Preguntas en la prueba: únelas ahora a sus criterios"); location.hash = "#pruebas/prueba";
+  TA.qs = []; twSave(); toast("Tu examen está preparado: revísalo y descárgalo"); location.hash = "#pruebas/prueba";
 };
 TW.crop = i => { TCROP = { q: i, pg: 0, r: null }; $("twcrop").hidden = false; TW.cropPage(0); };
 TW.cropPage = n => {
@@ -2918,18 +2935,19 @@ TW.docDocente = () => {
     ["h3", "Saberes básicos"], ["p", tSabTxt(p).map(s => "· " + s).join("\n") || "—"],
     ["h3", "Competencias clave (descriptores del Perfil de salida)"], ["p", Object.entries(kc).map(([k_, s]) => k_ + ": " + [...s].sort().join(", ")).join(" · ") || "—"],
     ["note", (tInf() ? CURR.inf.norma : CURR.pri.norma) + "."],
-    ["h2", "Preguntas"], ["table", ["N.º", "Criterios", "Evalúa", "Puntos", "No se aplica aquí"], p.qs.map((q, i) => [String(i + 1), (q.crit || []).join(", ") || "Sin criterio", tTagsQ(p, q).map(t => TTAG[t].split(" (")[0]).join(", ") || "Contenido del área", q.pts || "", tWarnQ(p, q).map(w => TCOND[w.c].t).join("; ") || "—"]), [600, 1300, 3000, 900, 3838]],
+    ["h2", "Preguntas"], ["table", ["N.º", "Criterios", "Evalúa", "No se aplica aquí"], p.qs.map((q, i) => [String(i + 1), (q.crit || []).join(", ") || "Sin criterio", tTagsQ(p, q).map(t => TTAG[t].split(" (")[0]).join(", ") || "Contenido del área", tWarnQ(p, q).map(w => TCOND[w.c].t).join("; ") || "—"]), [600, 1300, 3400, 4338]],
     ["h2", "Condiciones de aplicación"], ["p", on.filter(c => TCOND[c].g !== "Corrección").map(c => "· " + TCOND[c].t).join("\n") || "· Las del grupo."],
     ["h2", "Criterios de corrección"], ["p", on.filter(c => TCOND[c].g === "Corrección").map(c => "· " + TCOND[c].t).concat(["· Lo que no se puede compensar con las condiciones se valora con el criterio, no se penaliza en otros."]).join("\n")],
     ["h2", "Rúbrica por criterio"], ["p", "SÍ: lo demuestra de forma autónoma · EN PROCESO: lo demuestra con ayuda o solo en parte · NO: aún no lo demuestra."],
     ["table", ["Criterio", "SÍ", "EN PROCESO", "NO", "Plan de acción"], p.crit.map(id => [id + " " + ((tCritBy(p, id) || {}).t || "").slice(0, 140), "", "", "", ""]), [4300, 600, 1200, 600, 2938]],
-    ["h2", "Mapa de cobertura"], ["table", ["Criterio", "Preguntas"], Object.entries(tCover(p)).map(([id, n]) => [id, n ? String(n) : "Sin pregunta"]), [4800, 4838]]
+    ["h2", "¿Qué aprendizajes evalúa este examen?"], ["table", ["Criterio", "Preguntas"], Object.entries(tCover(p)).map(([id, n]) => [id, n ? String(n) : "Sin pregunta"]), [4800, 4838]]
   ]), "SUMAMOS-Hoja-docente-" + (p.tit || p.area).slice(0, 40));
 };
 TW.docReg = () => {
   const T = tl(), p = tCurP(); if (!p) return; const R = T.res[p.id] || {}, X_ = v => (v ? "X" : "");
   out(tHead("Registro de resultados por criterio", (p.tit || "") + " · " + p.area + " · " + p.ciclo + " · " + p.tri + ".º trimestre.").concat([
-    ["table", ["Criterio", "SÍ", "EN PROCESO", "NO", "Plan de acción"], p.crit.map(id => { const r = R[id] || {}; return [id + " " + ((tCritBy(p, id) || {}).t || "").slice(0, 150), X_(r.v === "si"), X_(r.v === "ep"), X_(r.v === "no"), r.plan || ""]; }), [4300, 600, 1200, 600, 2938]],
+    ["table", ["Criterio", "SÍ", "EN PROCESO", "NO", "Evidencia observada", "Plan de acción"], p.crit.map(id => { const r = R[id] || {}; return [id + " " + ((tCritBy(p, id) || {}).t || "").slice(0, 150), X_(r.v === "si"), X_(r.v === "ep"), X_(r.v === "no"), r.v === "se" ? "Sin evidencia en esta prueba" + (r.evi ? ": " + r.evi : "") : r.evi || "", r.plan || ""]; }), [3300, 500, 1000, 500, 2169, 2169]],
+    ["note", "Escala de seguimiento SUMAMOS (SÍ / EN PROCESO / NO). Las casillas vacías indican que el criterio no se ha valorado. No sustituye a las calificaciones oficiales."],
     ["h2", "Instrumentos utilizados"], ["p", "[ ] Prueba escrita adaptada   [ ] Prueba oral   [ ] Observación   [ ] Tarea o producción   [ ] Otros: ________"],
     ["h2", "Decisión"], ["p", "[ ] Mantener medidas   [ ] Ajustar medidas   [ ] Revisar el PAP   [ ] Comentar con el EOEP"]
   ]), "SUMAMOS-Registro-criterios-" + (p.tit || p.area).slice(0, 40));
@@ -3061,7 +3079,7 @@ function exBlocks(p, mode) {
     const cerr = EXCERR.includes(tipo) && (body || tipo === "Completar");
     const nl = cerr ? 0 : (+q.lines || 0) + (has("f_espacio") && q.lines ? 2 : 0);
     if (nl) b.push(["lines", nl, { line: Math.max(520, ln + 160) }]);
-    if (showPts) b.push(["grid", [[{ t: exPts(q.pts), o: { s: Math.max(18, s - 4), c: "404040" } }, { t: "Hecho", o: { s: Math.max(18, s - 4), b: 1 } }, { sq: 1 }]], [W - 1800, 1100, 700], { s, after: 120 }]);
+    if (showPts) b.push(["grid", [["", { t: "Hecho", o: { s: Math.max(18, s - 4), b: 1 } }, { sq: 1 }]], [W - 1800, 1100, 700], { s, after: 120 }]);
   });
   if (has("r_material")) b.push(["pagebreak"], ["h2", "Material de apoyo"], ["p", "Tabla de multiplicar"], ["table", ["×"].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(String)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(r => [String(r)].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(c => String(r * c)))), Array(11).fill(876).map((w, k) => k === 10 ? 878 : w)], ["p", "Recta numérica"], ["pq", Array.from({ length: 21 }, (_, k) => k).join("  ·  "), { s: 22, after: 120 }]);
   if (acs) b.push(["note", "* Prueba de su adaptación curricular significativa (" + p.ciclo.toLowerCase() + "), según el PAP."]);
@@ -3094,7 +3112,7 @@ let EXAPP = null;
 { const o0 = out; out = function (b, n, of) { if (EXAPP) { b = b.concat(EXAPP); EXAPP = null; } return o0(b, n, of); }; }
 { const d0 = TW.docDocente; TW.docDocente = () => {
   const p = tCurP(); if (!p) return; const on = tConds();
-  EXAPP = [["h2", "Clave de corrección"], ["table", ["N.º", "Respuesta esperada (qué demuestra el criterio)", "Criterios", "Puntos"], p.qs.map((q, i) => [String(i + 1), exKey(q) || "—", (q.crit || []).join(", ") || "—", q.pts || ""]), [600, 6138, 1700, 1200]],
+  EXAPP = [["h2", "Clave de corrección"], ["table", ["N.º", "Respuesta esperada (qué demuestra el criterio)", "Criterios"], p.qs.map((q, i) => [String(i + 1), exKey(q) || "—", (q.crit || []).join(", ") || "—"]), [600, 7338, 1700]],
     ["h2", "Qué cambia en la versión adaptada"], ["p", "El criterio de evaluación de cada pregunta es el mismo en las dos versiones; cambian las condiciones (Decreto n.º 209/2022, art. 24.4)."], ["table", ["N.º", "Pregunta original", "Cambios en la adaptada"], p.qs.map((q, i) => [String(i + 1), (q.txt || "").replace(/\n/g, " ").slice(0, 160), exChanges(p, q, on).join("; ") || "Sin cambios"]), [600, 4300, 4738]]];
   d0();
 }; }
@@ -3115,7 +3133,7 @@ function exHTMLText(t, kw) { let h = esc(t || ""); (kw || []).filter(Boolean).so
 TW.exPantalla = () => {
   const p = tCurP(), T = tl(); if (!p || !p.qs.length) return toast("Añade preguntas a la prueba");
   const on = tConds(), fs = Math.max(20, Math.round(+p.fmt.size * 1.45)), al = on.filter(c => TALU[c]).map(c => TALU[c]);
-  const Q = p.qs.map((q, i) => { const tipo = q.tipo || "Respuesta corta", kw = tKw(q).concat(exVerbs(q.txt).map(x => x.v)); let stem = q.txt || "", d = { n: i + 1, tipo, pts: exPts(q.pts) };
+  const Q = p.qs.map((q, i) => { const tipo = q.tipo || "Respuesta corta", kw = tKw(q).concat(exVerbs(q.txt).map(x => x.v)); let stem = q.txt || "", d = { n: i + 1, tipo, pts: "" };
     if (tipo === "Opción múltiple") { const o = exOpts(q); if (o) { stem = o.stem; d.ops = o.ops; } }
     if (tipo === "Verdadero o falso") { const o = exVF(q); stem = o.stem; d.vf = o.st; }
     if (tipo === "Unir o relacionar") { const o = exPairs(q); if (o) { stem = o.stem; d.L = o.L; d.R = o.R; } }
@@ -3196,7 +3214,7 @@ function exCmpHTML(p) {
   let s = p0(); const p = tCurP();
   s = s.replace('<p class="small muted">Aún no hay ninguna. También puedes empezar subiendo el examen del grupo en el paso 6.</p>', '<p class="small muted">Aún no hay ninguna. También puedes empezar subiendo el examen del grupo en el paso 6 o usar una de tu banco.</p>');
   if (!p || p.modo === "registro") return s + (p ? "" : exBankHTML());
-  const opt = '<section class="card"><h2>Opciones de la versión adaptada</h2><label class="chk"><input type="checkbox" ' + (p.fmt.pts === 0 ? "" : "checked") + ' onchange="TW.fmtPts(this.checked)">Mostrar la puntuación de cada pregunta y la casilla «Hecho»</label><p class="small muted">Según las condiciones activas, la prueba adaptada añade sola: opciones en líneas con casilla, casillas V y F, columnas para unir, huecos amplios, enunciados en pasos' + (tConds().includes("f_visual") ? ", pictograma de la consigna" : "") + (tConds().includes("t_dos") ? ", partes 1 y 2" : "") + (tConds().includes("r_material") ? ", material de apoyo al final" : "") + '.</p></section>';
+  const opt = '<section class="card"><h2>Opciones de la versión adaptada</h2><label class="chk"><input type="checkbox" ' + (p.fmt.pts === 0 ? "" : "checked") + ' onchange="TW.fmtPts(this.checked)">Casilla «Hecho» al final de cada pregunta (para que marque lo que ya ha terminado)</label><p class="small muted">Según las condiciones activas, la prueba adaptada añade sola: opciones en líneas con casilla, casillas V y F, columnas para unir, huecos amplios, enunciados en pasos' + (tConds().includes("f_visual") ? ", pictograma de la consigna" : "") + (tConds().includes("t_dos") ? ", partes 1 y 2" : "") + (tConds().includes("r_material") ? ", material de apoyo al final" : "") + '.</p></section>';
   const btns = '<button class="btn" onclick="' + tA("docPrueba", "dua") + '">' + ICO("file") + ' Versión accesible para todo el grupo (Word)</button><button class="btn" onclick="' + tA("exPantalla") + '">' + ICO("read") + ' Prueba en pantalla con lectura en voz alta</button>';
   s = s.replace('<section class="card"><h2>7 · Descargar</h2>', opt + exCmpHTML(p) + '<section class="card"><h2>7 · Descargar</h2>');
   s = s.replace(ICO("file") + " Registro por criterio (Word)</button></div>", ICO("file") + " Registro por criterio (Word)</button></div><div class=\"row\" style=\"margin-top:8px\">" + btns + '</div><div class="row" style="margin-top:8px"><button class="btn sm" onclick="' + tA("bankSave") + '">Guardar en mi banco</button><button class="btn sm" onclick="' + tA("bankExport") + '">Exportar para el equipo (.json)</button></div>');
@@ -3244,11 +3262,11 @@ function iaPrompt(p) {
   L.push("", "CÓMO DEBEN SER LOS ENUNCIADOS (Diseño Universal para el Aprendizaje)", "- Una sola tarea por enunciado, con el verbo de consigna al principio (lee, escribe, rodea, une, completa, calcula, explica…).", "- Frases cortas: menos de 20 palabras. Sin dobles negaciones ni preguntas trampa.", "- Vocabulario propio del curso. Si hace falta un ejemplo, ponlo en el enunciado.", "- La dificultad tiene que ser la que marca el criterio: no la rebajes.");
   if (IAS.acc && on.length) { L.push("", "CONDICIONES DE ACCESO QUE SE APLICARÁN DESPUÉS (no cambian el criterio; tenlas en cuenta al redactar):"); on.forEach(t => L.push("- " + t)); }
   L.push("", "FORMATO DE LA RESPUESTA", "Responde SOLO con un bloque JSON válido, sin texto antes ni después, con esta estructura (los ejemplos solo muestran el formato; el contenido tiene que ser el de mi área y mis criterios):",
-    '{"preguntas":[', '  {"tipo":"Opción múltiple","enunciado":"Rodea la respuesta correcta: ¿a qué temperatura hierve el agua?","opciones":["50 ºC","100 ºC","0 ºC"],"respuesta":"100 ºC","criterios":["1.1"],"puntos":1},',
-    '  {"tipo":"Verdadero o falso","enunciado":"Marca V si es verdadero y F si es falso.","afirmaciones":["El hielo es agua en estado sólido."],"respuesta":"V","criterios":["1.1"],"puntos":1},',
-    '  {"tipo":"Unir o relacionar","enunciado":"Une cada cambio de estado con su nombre.","pares":[["fusión","de sólido a líquido"],["evaporación","de líquido a gas"]],"criterios":["1.1"],"puntos":1},',
-    '  {"tipo":"Completar","enunciado":"Completa: el agua hierve a ______ grados.","banco":"cien, diez, cero","respuesta":"cien","criterios":["1.1"],"puntos":1},',
-    '  {"tipo":"Respuesta corta","enunciado":"Escribe dos ejemplos de materiales sólidos.","respuesta":"Madera, hierro…","criterios":["1.1"],"puntos":1}', "]}",
+    '{"preguntas":[', '  {"tipo":"Opción múltiple","enunciado":"Rodea la respuesta correcta: ¿a qué temperatura hierve el agua?","opciones":["50 ºC","100 ºC","0 ºC"],"respuesta":"100 ºC","criterios":["1.1"]},',
+    '  {"tipo":"Verdadero o falso","enunciado":"Marca V si es verdadero y F si es falso.","afirmaciones":["El hielo es agua en estado sólido."],"respuesta":"V","criterios":["1.1"]},',
+    '  {"tipo":"Unir o relacionar","enunciado":"Une cada cambio de estado con su nombre.","pares":[["fusión","de sólido a líquido"],["evaporación","de líquido a gas"]],"criterios":["1.1"]},',
+    '  {"tipo":"Completar","enunciado":"Completa: el agua hierve a ______ grados.","banco":"cien, diez, cero","respuesta":"cien","criterios":["1.1"]},',
+    '  {"tipo":"Respuesta corta","enunciado":"Escribe dos ejemplos de materiales sólidos.","respuesta":"Madera, hierro…","criterios":["1.1"]}', "]}",
     "Reglas del JSON: «tipo» tiene que ser uno de estos: " + IA_TIPOS.join(", ") + ". «criterios» solo con los códigos de la lista. En «Unir o relacionar», escribe los pares bien emparejados (la prueba los desordena sola). Usa comillas dobles.");
   L.push("", "No incluyas nombres de alumnos ni datos personales.");
   return L.join("\n");
@@ -3256,8 +3274,8 @@ function iaPrompt(p) {
 function iaParse(raw) {
   let t = (raw || "").trim(); const f = t.match(/```(?:json)?\s*([\s\S]*?)```/i); if (f) t = f[1];
   const a = t.indexOf("{"), b = t.lastIndexOf("}"), a2 = t.indexOf("["); let j;
-  if (a2 >= 0 && (a < 0 || a2 < a)) j = JSON.parse(t.slice(a2, t.lastIndexOf("]") + 1)); else if (a >= 0) j = JSON.parse(t.slice(a, b + 1)); else throw Error("No encuentro el bloque JSON en lo que has pegado.");
-  const arr = Array.isArray(j) ? j : j.preguntas || j.questions || []; if (!arr.length) throw Error("La respuesta no tiene preguntas («preguntas»: […]).");
+  if (a2 >= 0 && (a < 0 || a2 < a)) j = JSON.parse(t.slice(a2, t.lastIndexOf("]") + 1)); else if (a >= 0) j = JSON.parse(t.slice(a, b + 1)); else throw Error("No encuentro las preguntas en lo que has pegado.");
+  const arr = Array.isArray(j) ? j : j.preguntas || j.questions || []; if (!arr.length) throw Error("La respuesta de la IA no trae preguntas.");
   return arr;
 }
 function iaToQ(x, p) {
@@ -3268,7 +3286,7 @@ function iaToQ(x, p) {
   if (tipo === "Verdadero o falso" && Array.isArray(x.afirmaciones) && x.afirmaciones.length) txt = (txt || "Marca V si es verdadero y F si es falso.") + "\n" + x.afirmaciones.join("\n");
   let crit = (Array.isArray(x.criterios) ? x.criterios : [x.criterios]).map(c => String(c || "").trim()).filter(c => ids.includes(c));
   if (!crit.length && p.crit.length === 1) crit = [p.crit[0]];
-  const q = { id: tId(), txt, tipo, pts: x.puntos != null ? String(x.puntos) : "", crit, lines: iaLines(tipo), ia: 1 };
+  const q = { id: tId(), txt, tipo, pts: "", crit, lines: iaLines(tipo), ia: 1 };
   if (ops) q.ops = ops; if (sol) q.sol = sol; if (tipo === "Completar" && x.banco) q.banco = Array.isArray(x.banco) ? x.banco.join(", ") : String(x.banco);
   return q;
 }
@@ -3282,7 +3300,7 @@ TW.iaCopy = () => {
 };
 TW.iaTraer = modo => {
   const p = tCurP(), ta = $("iaresp"); if (!p || !ta) return; let arr;
-  try { arr = iaParse(ta.value); } catch (e) { const m = $("iamsg2"); if (m) m.textContent = "No se ha podido leer: " + (e.message || e) + " Copia toda la respuesta de la IA, con las llaves { }."; return; }
+  try { arr = iaParse(ta.value); } catch (e) { const m = $("iamsg2"); if (m) m.textContent = "No se ha podido leer: " + (e.message || e) + " Vuelve a copiar la respuesta completa de la IA (desde la primera llave hasta la última) y pégala otra vez; lo que ya tenías no se ha perdido."; return; }
   const qs = arr.map(x => iaToQ(x, p)).filter(q => q.txt);
   if (!qs.length) { const m = $("iamsg2"); if (m) m.textContent = "Las preguntas llegan sin enunciado."; return; }
   if (modo === "sust") { if (p.qs.length && !confirm("Se sustituyen las " + p.qs.length + " preguntas actuales por las " + qs.length + " de la IA. ¿Seguimos?")) return; p.qs = qs; } else p.qs = p.qs.concat(qs);
@@ -3300,7 +3318,7 @@ function iaCard(p) {
     (p.crit.length ? "" : '<p class="warn small">Primero marca los criterios de evaluación en el apartado 2.</p>') +
     '<div class="row"><button class="btn pri" onclick="TW.iaCopy()">1 · Copiar la petición</button><span id="iamsg" class="small" aria-live="polite">' + esc(IAS.msg) + "</span></div>" +
     '<label class="sr" for="iaprompt">Petición para la IA</label><textarea id="iaprompt" rows="6" readonly hidden></textarea>' +
-    '<label for="iaresp">2 · Pega aquí la respuesta de la IA</label><textarea id="iaresp" rows="5" placeholder="{&quot;preguntas&quot;:[ … ]}"></textarea>' +
+    '<label for="iaresp">2 · Pega aquí la respuesta de la IA</label><textarea id="iaresp" rows="5" placeholder="Pega aquí todo lo que te ha contestado la IA, tal cual"></textarea>' +
     '<div class="row"><button class="btn pri" onclick="TW.iaTraer(\'add\')">Añadir a la prueba</button><button class="btn" onclick="TW.iaTraer(\'sust\')">Sustituir las preguntas</button><span id="iamsg2" class="small warn" aria-live="polite"></span></div>' +
     '<p class="small muted">La IA propone y tú decides: revisa cada pregunta con el revisor de enunciados, comprueba el criterio y la respuesta esperada. La IA no decide condiciones ni adaptaciones curriculares, ni corrige ni califica (Reglamento (UE) 2024/1689 de inteligencia artificial; Decreto n.º 209/2022, art. 19).</p></section>';
 }
@@ -3368,57 +3386,132 @@ function prPerfSug() { const k = tKid(); if (!k || tDifs().length) return null; 
 TW.prPerfil = i => { const P_ = TPERF[+i], T = tl(); if (!P_) return; P_.d.forEach(d => T.dif[d] = 1); T.perfil = P_.n; twSave(); toast("Adaptaciones de " + P_.n + " aplicadas: quita las que no necesite"); rr(); };
 TW.prGrupo = () => { if (tKid()) { TL = null; } tl().cond = tl().cond || {}; rr(); };
 TW.prSubir = inp => { TA = TA || { pages: [], text: "", qs: [], busy: "", area: tAreas()[0].n }; const f = TW.files(inp); location.hash = "#pruebas/adaptar"; return f; };
+TW.prVer = () => { if (!TA || !TA.qs.length) return toast("Primero separa las preguntas"); PRTAB = "ver"; PRDONE = null; TW.aToPrueba(false); TA.dedu = 0; };
 TW.prRapida = mode => { if (!TA || !TA.qs.length) return toast("Primero separa las preguntas"); const n = TA.qs.length; TW.aToPrueba(false); TW.docPrueba(mode); toast("Prueba de " + n + " preguntas descargada. Puedes revisarla aquí."); };
 function prAdapList() {
   const T = tl(), sug = tSug(), all = Object.keys(TCOND).filter(c => sug[c] || T.cond[c] !== undefined); if (!all.length) return "";
   const G = {}; all.forEach(c => (G[TCOND[c].g] = G[TCOND[c].g] || []).push(c));
-  return '<div class="grid g2 pradap">' + Object.entries(G).map(([g, cs]) => '<div><b class="small">' + esc(g) + "</b>" + cs.map(c => '<label class="chk small"><input type="checkbox"' + (tCondOn(c) ? " checked" : "") + ' onchange="' + tC("cond", c) + '">' + esc(TCOND[c].t) + "</label>").join("") + "</div>").join("") + "</div>";
+  return '<div class="grid g2 pradap">' + Object.entries(G).map(([g, cs]) => '<div><b class="small">' + esc(g) + "</b>" + cs.map(c => '<p class="small" style="margin:2px 0">' + (tCondOn(c) ? "· " : "<s>· ") + esc(TCOND[c].t) + (tCondOn(c) ? "" : "</s>") + "</p>").join("") + "</div>").join("") + "</div>";
 }
+function prACS() { const T = tl(); if (T.ruta !== "acs") return '<p class="small muted">Sin ACS: se evalúan los mismos criterios que al grupo; cambian solo las ayudas para hacer el examen.</p>'; const a = Object.entries(T.refc || {}).filter(([n, c]) => c && c !== tCiclo()); return '<p class="small note">Tiene ACS' + (a.length ? " en: " + a.map(([n, c]) => esc(areaEtiq(n)) + " (" + esc(c.toLowerCase()) + ")").join(", ") + ". En esas áreas se usan los criterios de su ACS; en las demás, los de su curso." : ". Revisa en el PAP en qué áreas.") + "</p>"; }
 function prHub() {
   const T = tl(), k = tKid(), on = tConds(), ks = typeof DB !== "undefined" && DB ? units().filter(u => u.tipo === "caso" && u.grupoId) : [];
   const nee = ks.filter(x => (x.neae || []).length), lista = nee.length ? nee : ks, sug = prPerfSug();
-  const quien = '<section class="card prpaso"><h2><span class="prn">1</span> ¿Para quién es?</h2>' +
+  const quien = '<section class="card prpaso"><h2><span class="prn">A</span> ¿Para quién es?</h2>' +
     (ks.length ? '<div class="chips"><button type="button" class="chip" aria-pressed="' + !k + '" onclick="TW.prGrupo()">Todo el grupo</button>' + lista.map(x => '<button type="button" class="chip" aria-pressed="' + (T.kid === x.id) + '" onclick="' + tA("useKidPr", x.id) + '">' + esc(x.code) + " · " + esc(x.nivel) + "</button>").join("") + "</div>" :
       '<p class="small">Trabajando sin datos personales. Para un alumno concreto, ábrelo en <a href="#clase">Mi clase</a>.</p><label style="max-width:220px">Curso<select onchange="' + tV("setNivel") + '">' + TNIV.map(([e, n]) => "<option " + (T.nivel === n ? "selected" : "") + ">" + n + "</option>").join("") + "</select></label>") + "</section>";
-  const adap = '<section class="card prpaso"><h2><span class="prn">2</span> ' + (k ? "Sus adaptaciones en las pruebas" : on.length ? "Adaptaciones que se aplicarán" : "Adaptaciones") + "</h2>" +
-    (on.length || Object.keys(tl().cond || {}).length ? '<p class="small">Vienen de lo que ya está en el PAP' + (T.perfil ? " (" + esc(T.perfil) + ")" : "") + ". Desmarca lo que no necesite en esta prueba.</p>" + prAdapList() :
-      (sug !== null ? '<p class="small">Su PAP recoge <b>' + esc(NEAE[(k.neae || []).find(n => PRNEAE[n] === sug)]) + "</b>.</p>" + '<button class="btn pri" onclick="TW.prPerfil(' + sug + ')">Aplicar las adaptaciones de ' + esc(TPERF[sug].n) + "</button>" :
+  const adap = '<section class="card prpaso"><h2><span class="prn">B</span> ' + (k ? "Sus adaptaciones en las pruebas" : on.length ? "Adaptaciones que se aplicarán" : "Adaptaciones") + "</h2>" +
+    (on.length ? '<p class="small prok">' + ICO("check") + " Hemos recuperado las adaptaciones de su PAP" + (T.perfil ? " (" + esc(T.perfil) + ")" : "") + ": <b>" + on.length + "</b>. No necesitas volver a seleccionarlas.</p>" + '<details class="prver"><summary>Ver sus adaptaciones</summary>' + prAdapList() + '</details>' + prACS() :
+      (sug !== null ? '<p class="small">Su PAP recoge <b>' + esc(NEAE[(k.neae || []).find(n => PRNEAE[n] === sug)]) + "</b>.</p>" + '<button class="btn pri" onclick="TW.prPerfil(' + sug + ')">Añadir al PAP las adaptaciones de ' + esc(TPERF[sug].n) + "</button>" :
         '<p class="small">' + (k ? "Su PAP aún no tiene dificultades marcadas. Elige su perfil y se proponen las adaptaciones:" : "Sin alumno se prepara la <b>versión accesible para todo el grupo</b>. Si quieres adaptarla a un perfil:") + "</p>") +
-      '<div class="row"><select id="prperf" aria-label="Perfil" style="max-width:320px"><option value="">Elige un perfil…</option>' + TPERF.map((p, i) => '<option value="' + i + '">' + esc(p.n) + "</option>").join("") + '</select><button class="btn" onclick="TW.prPerfil(document.getElementById(\'prperf\').value)">Aplicar</button></div>') +
+      '<div class="row"><select id="prperf" aria-label="Perfil" style="max-width:320px"><option value="">Elige un perfil…</option>' + TPERF.map((p, i) => '<option value="' + i + '">' + esc(p.n) + "</option>").join("") + '</select><button class="btn" onclick="TW.prPerfil(document.getElementById(\'prperf\').value)">' + (k ? "Añadir al PAP" : "Aplicar") + '</button></div>') +
     (T.ruta === "acs" ? '<p class="small note">Tiene ACS: las preguntas se hacen con los criterios de su ciclo de referencia.</p>' : "") +
     '<p class="small"><a href="#taller/evaluar">Ver o cambiar en el PAP</a></p></section>';
-  const que = '<section class="card prpaso"><h2><span class="prn">3</span> ¿Qué examen?</h2><div class="grid g3 prvias">' +
+  const que = '<section class="card prpaso"><h2><span class="prn">C</span> ¿Qué examen?</h2><div class="grid g3 prvias">' +
     '<div class="med" style="--c:#1F5FA8"><h3>' + ICO("scan") + ' El examen del grupo</h3><p class="small">Foto, PDF o Word. Se separan las preguntas y descargas la versión adaptada.</p><label class="btn pri twfile">' + ICO("file") + ' Subir el examen<input type="file" accept="image/*,.pdf,.docx,.txt" multiple onchange="TW.prSubir(this)"></label> <a class="small" href="#pruebas/adaptar">o pegar el texto</a></div>' +
     '<div class="med" style="--c:#1F5FA8"><h3>' + ICO("star") + ' Con IA</h3><p class="small">Copias la petición, la pegas en tu IA y traes las preguntas. Sin datos del alumno.</p><button class="btn pri" onclick="TW.prIA()">Empezar con IA</button></div>' +
     '<div class="med" style="--c:#1F5FA8"><h3>' + ICO("pen") + ' Una prueba nueva</h3><p class="small">Escribes tú las preguntas, con los criterios del currículo de Murcia.</p><button class="btn pri" onclick="TW.pNew()">Crear una prueba</button></div></div></section>';
   const cur = T.cur; T.cur = null; let lista_; try { lista_ = tPrueba(); } finally { T.cur = cur; }
   const bi = lista_.indexOf('<section class="card exbank">'), mis = bi >= 0 ? lista_.slice(0, bi) : lista_, banco = bi >= 0 ? lista_.slice(bi) : "";
-  return quien + adap + que + mis.replace('<section class="card">', '<section class="card soft">') + (banco ? '<details class="card prmas" id="prbanco"><summary><b>Banco de pruebas</b> <span class="small muted">(guardadas e importadas)</span></summary>' + banco + "</details>" : "") +
+  return prProg(1) + quien + adap + que + mis.replace('<section class="card">', '<section class="card soft">') + (banco ? '<details class="card prmas" id="prbanco"><summary><b>Banco de pruebas</b> <span class="small muted">(guardadas e importadas)</span></summary>' + banco + "</details>" : "") +
     (T.pruebas.length ? '<p class="small"><a href="#pruebas/resultados">Registrar resultados de una prueba ›</a></p>' : "");
 }
 { const pi0 = tPrInicio; tPrInicio = function () { return prSen() && !tInf() ? prHub() : pi0.apply(this, arguments); }; }
-/* Preparo la prueba: lo esencial arriba; lo demás, plegado */
+/* ===== Tres niveles: PAP (permanente) · este examen · esta pregunta. Lo de este examen NUNCA cambia el PAP ===== */
+const PRDOC = ["f_letra", "f_pocas", "f_kw", "f_pasos", "f_simple", "f_espacio", "f_visual", "f_modelo", "f_cerrada", "f_grande", "f_noCopiar", "t_dos", "t_pausas", "r_material"];
+const prEnPrueba = () => /^#pruebas\/prueba/.test(location.hash || "");
+const prPAPConds = () => Object.keys(TCOND).filter(tCondOn);
+{ const c0 = tConds; tConds = function () { const on = c0(), p = prEnPrueba() && tCurP(); if (!p || !p.cx) return on; return Object.keys(TCOND).filter(c => p.cx[c] !== undefined ? p.cx[c] : on.includes(c)); }; }
+TW.prCx = (c, v) => { const p = tCurP(); if (!p) return; p.cx = p.cx || {}; const base = prPAPConds().includes(c); if (v === base) delete p.cx[c]; else p.cx[c] = v; if (["f_letra", "f_grande", "f_kw", "f_pocas"].includes(c)) Object.assign(p.fmt, tFmtDef()); twSave(); rr(); };
+TW.prCxReset = () => { const p = tCurP(); if (!p) return; delete p.cx; Object.assign(p.fmt, tFmtDef()); twSave(); rr(); toast("Este examen vuelve a usar las adaptaciones del PAP"); };
+/* --- propuesta de criterios (editable; nunca se da por validada) --- */
+const prTok = t => [...new Set(String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-zñ]{5,}/g) || [])].map(w => w.slice(0, 6));
+const PRSTOP = new Set(["escrib", "respon", "pregun", "seguir", "utiliz", "diferen", "situac", "conoci", "difere", "partir", "trave", "travez", "median", "ejempl", "elemen"]);
+TW.prPropCrit = () => { const p = tCurP(); if (!p) return; const cs = tCrit(p); if (!cs.length) return toast("Esta área no tiene criterios en este ciclo");
+  const C = cs.map(c => ({ id: c.id, w: new Set(prTok(c.t).filter(w => !PRSTOP.has(w))) })); let n = 0;
+  p.qs.forEach(q => { if ((q.crit || []).length) return; const w = prTok(q.txt).filter(x => !PRSTOP.has(x)); let best = null, sc = 0; C.forEach(c => { const k = w.filter(x => c.w.has(x)).length; if (k > sc) { sc = k; best = c.id; } }); if (!best) best = cs[0].id; q.crit = [best]; q.critP = 1; if (!p.crit.includes(best)) p.crit.push(best); n++; });
+  twSave(); rr(); toast(n ? n + " criterios propuestos: confírmalos o cámbialos" : "Todas las preguntas tienen ya criterio"); };
+TW.prConfCrit = () => { const p = tCurP(); if (!p) return; p.qs.forEach(q => delete q.critP); p.critOK = 1; twSave(); rr(); toast("Criterios confirmados"); };
+/* --- vista previa real: el mismo generador que el Word (exBlocks) pintado en HTML --- */
+function prRich(t, o) { let h = esc(String(t == null ? "" : t)).replace(/\n/g, "<br>"); const kw = ((o && o.kw) || []).filter(x => x && x.length > 1).sort((a, b) => b.length - a.length); kw.forEach(k => { h = h.replace(new RegExp("(^|[^\\p{L}])(" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\p{L}])", "giu"), "$1<b>$2</b>"); }); return h; }
+function prSt(o) { o = o || {}; return "font-size:" + ((o.s || 24) / 2) + "pt;" + (o.b ? "font-weight:700;" : "") + (o.c ? "color:#" + o.c + ";" : "") + (o.line ? "line-height:" + Math.max(1.15, o.line / 240) + ";" : ""); }
+function prCell(c, o) { if (c == null || c === "") return ""; if (typeof c === "string") return '<span style="' + prSt(o) + '">' + prRich(c) + "</span>"; if (c.sq) return '<span class="prsq" aria-hidden="true"></span>'; if (c.img) return '<img src="' + c.img + '" alt="' + esc(c.alt || "") + '" style="width:' + ((c.w || 1.5) * 38) + 'px">'; return '<span style="' + prSt(Object.assign({}, o, c.o || {})) + '">' + prRich(c.t, c.o) + "</span>"; }
+function prPreview(blocks) {
+  let pg = 1; const h = blocks.map(([k, a, b, c]) => {
+    if (k === "h1") return '<div class="pvh1">' + esc(a) + "</div>"; if (k === "h2") return '<div class="pvh2">' + esc(a) + "</div>"; if (k === "h3") return '<div class="pvh3">' + esc(a) + "</div>";
+    if (k === "p") return "<p>" + prRich(a) + "</p>"; if (k === "note") return '<p class="pvnote">' + prRich(a) + "</p>";
+    if (k === "pagebreak") { pg++; return '<div class="pvbreak" role="separator"><span>Página ' + pg + "</span></div>"; }
+    if (k === "pq") return '<p style="' + prSt(b) + 'margin:' + (((b || {}).before || 0) / 20) + "pt 0 " + (((b || {}).after || 60) / 20) + 'pt">' + prRich(a, b) + "</p>";
+    if (k === "box") return '<div class="pvbox" style="border-color:#' + ((c && c.c) || (b && b.c) || "48C5C7") + ";" + prSt(Object.assign({}, b, { c: null })) + '">' + prRich(a) + "</div>";
+    if (k === "lines") return '<div class="pvlines">' + Array.from({ length: a || 3 }, () => "<i></i>").join("") + "</div>";
+    if (k === "img") return '<img class="pvimg" src="' + a + '" alt="' + esc((b && b.alt) || "") + '">';
+    if (k === "table") return '<table class="pvtab"><tr>' + a.map(x => "<th>" + esc(x) + "</th>").join("") + "</tr>" + (b || []).map(r => "<tr>" + r.map(x => "<td>" + esc(x) + "</td>").join("") + "</tr>").join("") + "</table>";
+    if (k === "grid") { const W = (b || []).reduce((x, y) => x + y, 0) || 1; return '<table class="pvgrid">' + a.map(r => "<tr>" + r.map((x, i) => '<td style="width:' + ((b[i] || 0) * 100 / W).toFixed(1) + '%">' + prCell(x, c) + "</td>").join("") + "</tr>").join("") + "</table>"; }
+    return "<p>" + prRich(a) + "</p>"; }).join("");
+  return '<div class="pvpaper" aria-label="Vista previa del examen">' + h + "</div>";
+}
+function prOrig(p) { return '<div class="pvpaper pvorig"><div class="pvh1">' + esc(p.tit || "Prueba") + "</div>" + p.qs.map((q, i) => "<p><b>" + (i + 1) + ".</b> " + prRich(q.txt) + (q.ops ? "<br>" + prRich(q.ops) : "") + "</p>" + ((+q.lines || 0) && !EXCERR.includes(q.tipo) ? '<div class="pvlines">' + "<i></i>".repeat(Math.min(+q.lines, 4)) + "</div>" : "")).join("") + "</div>"; }
+TW.prPrint = () => { const p = tCurP(); if (!p || !p.qs.length) return; const w = window.open("", "_blank"); if (!w) return toast("El navegador ha bloqueado la ventana: permite ventanas emergentes para imprimir");
+  const css = [...document.querySelectorAll("style")].map(x => x.textContent).filter(t => /\.pvpaper/.test(t)).join("\n");
+  w.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>' + esc(p.tit || "Prueba") + "</title><style>" + css + "body{margin:0;font-family:Arial,sans-serif}.pvpaper{box-shadow:none;margin:0;max-width:none}.pvbreak{break-after:page;border:0;height:0;margin:0}.pvbreak span{display:none}@page{size:A4;margin:18mm}</style></head><body>" + prPreview(exBlocks(p, tConds().length ? true : "dua")) + "<script>setTimeout(function(){print()},300)<\/script></body></html>"); w.document.close(); };
+/* --- descarga con confirmación y copia de las adaptaciones aplicadas (histórico) --- */
+let PRTAB = null, PRDONE = null, PRCLIP = null;
+TW.prTab = t => { PRTAB = t; rr(); };
+TW.prDesc = mode => { const p = tCurP(); if (!p) return; if (!p.qs.length) return toast("Añade preguntas al examen"); TW.docPrueba(mode);
+  p.hist = (p.hist || []).concat([{ f: today(), m: mode === "dua" ? "grupo" : "adaptada", cond: mode === "dua" ? EXDUA.slice() : tConds() }]).slice(-10); twSave();
+  PRDONE = { id: p.id, m: mode }; rr(); setTimeout(() => { const d = document.querySelector(".prlisto3"); if (d) { d.scrollIntoView({ behavior: "smooth", block: "start" }); d.focus(); } }, 60); };
+TW.prOtro = () => { const p = tCurP(); if (!p) return; PRCLIP = JSON.parse(JSON.stringify(p)); delete PRCLIP.cx; delete PRCLIP.hist; PRDONE = null; location.hash = "#pruebas"; toast("Elige el alumno o alumna: se le preparará este mismo examen con sus adaptaciones"); };
+{ const u0 = TW.useKidPr; TW.useKidPr = function (id) { u0.apply(this, arguments); if (PRCLIP) { const T = tl(), c = Object.assign(PRCLIP, { id: tId() }); c.ciclo = tRefCiclo(c.area); c.fmt = tFmtDef(); T.pruebas.push(c); T.cur = c.id; PRCLIP = null; twSave(); location.hash = "#pruebas/prueba"; toast("Examen copiado con las adaptaciones de " + (tKid() || {}).code); } }; }
+const prProg = n => '<ol class="prprog" aria-label="Progreso">' + ["¿Para quién y qué examen?", "Tu examen está preparado", "Descargar y guardar"].map((t, i) => '<li' + (i + 1 === n ? ' aria-current="step"' : "") + (i + 1 < n ? ' class="ok"' : "") + "><b>" + (i + 1) + "</b> " + t + "</li>").join("") + '</ol><p class="sr">Paso ' + n + " de 3</p>";
+function prAdapExamen(p) {
+  const base = prPAPConds(), on = tConds(), all = [...new Set(base.concat(Object.keys(p.cx || {})))], k = tKid();
+  if (!all.length) return '<section class="card prad"><h2>Ayudas y adaptaciones para realizar el examen</h2><p class="small">' + (k ? "Su PAP no tiene adaptaciones marcadas." : "Para todo el grupo se descarga la versión accesible.") + ' <a href="#pruebas">Elegir perfil</a></p></section>';
+  const row = c => { const v = on.includes(c), ch = p.cx && p.cx[c] !== undefined; return '<label class="chk small' + (ch ? " prch" : "") + '"><input type="checkbox"' + (v ? " checked" : "") + ' onchange="TW.prCx(\'' + c + '\',this.checked)">' + esc(TCOND[c].t) + (ch ? ' <em class="prsolo">solo en este examen</em>' : "") + "</label>"; };
+  const doc = all.filter(c => PRDOC.includes(c)), dur = all.filter(c => !PRDOC.includes(c));
+  return '<section class="card prad"><h2>Ayudas y adaptaciones para realizar el examen</h2><p class="small prok">' + ICO("check") + " Hemos recuperado las adaptaciones de su PAP. No necesitas volver a seleccionarlas. Si quitas o añades alguna aquí, cambia <b>solo para este examen</b>; el PAP no se toca.</p>" +
+    '<div class="grid g2"><div><h3 class="prh3">En el documento <span class="small muted">(ya incluidas)</span></h3>' + (doc.map(row).join("") || '<p class="small muted">Ninguna.</p>') + '</div><div><h3 class="prh3">Durante el examen <span class="small muted">(las aplicas tú)</span></h3>' + (dur.map(row).join("") || '<p class="small muted">Ninguna.</p>') + "</div></div>" +
+    '<div class="row small">' + (p.cx && Object.keys(p.cx).length ? '<button class="btn sm" onclick="TW.prCxReset()">Volver a las del PAP</button>' : "") + '<a href="#taller/evaluar">Revisar las medidas permanentes del PAP</a></div></section>';
+}
+function prAvisos(p) {
+  const L = []; p.qs.forEach((q, i) => tWarnQ(p, q).forEach(w => L.push("Pregunta " + (i + 1) + ": <b>" + esc(TCOND[w.c].t) + "</b> podría cambiar lo que estás evaluando (" + esc(TTAG[w.tag]) + "). En el examen no se aplica.")));
+  p.qs.forEach((q, i) => { if (/(figura|dibujo|imagen|gráfic|tabla|mapa|observa)/i.test(q.txt || "") && !q.img) L.push("Pregunta " + (i + 1) + ": parece necesitar una figura y no tiene ninguna. Añádela en «Editar preguntas»."); });
+  if (tl().ruta === "acs" && tl().refc[p.area] && p.ciclo !== tl().refc[p.area]) L.push("Tiene ACS en esta área: los criterios deberían ser los de su " + esc(tl().refc[p.area].toLowerCase()) + ".");
+  return L.length ? '<section class="card pravisos" role="note"><h2>Revisa antes de descargar</h2><ul class="small">' + L.slice(0, 8).map(x => "<li>" + x + "</li>").join("") + (L.length > 8 ? "<li>… y " + (L.length - 8) + " avisos más en «Editar preguntas».</li>" : "") + "</ul></section>" : "";
+}
 { const tp0 = tPrueba; tPrueba = function () {
   const s = tp0.apply(this, arguments), p = tCurP();
   if (!p || !prZona() || !prSen() || tInf() || p.modo === "registro") return s;
-  const parts = s.split(/(?=<section class="card)/), keep = [], mas = []; let ia = "";
-  parts.forEach(x => { const h = (x.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [, ""])[1].replace(/<[^>]+>/g, "");
-    if (/^Mis pruebas/.test(h) || /^1 ·/.test(h) || /^4 ·/.test(h) || /^7 ·/.test(h)) keep.push(x); else if (/Preparar con IA/.test(h)) ia = x; else mas.push(x); });
-  const on = tConds(), k = tKid();
-  const res = '<section class="card soft prres"><b>' + (k ? esc(k.code) : "Todo el grupo") + ":</b> " + (on.length ? on.length + " adaptaciones del PAP se aplican solas en la versión adaptada." : "versión accesible para el grupo.") + ' <a href="#pruebas">Cambiar</a><div class="row" style="margin-top:8px">' + (on.length ? '<button class="btn pri sm" onclick="TW.docPrueba(true)">' + ICO("file") + ' Descargar la prueba adaptada</button>' : "") + '<button class="btn sm' + (on.length ? "" : " pri") + '" onclick="TW.docPrueba(\'dua\')">' + ICO("file") + ' Versión para todo el grupo</button><a class="btn sm" href="#prdesc" onclick="document.getElementById(\'prdesc\').scrollIntoView({behavior:\'smooth\'});return false">Más descargas</a></div></section>';
-  const iaD = ia ? '<details class="card prmas"' + (p.qs.length && !IAS.usada ? "" : " open") + ' ontoggle="IAS.usada=this.open"><summary><b>Preparar las preguntas con IA</b></summary>' + ia.replace('<section class="card iacard">', '<div class="iacard">').replace(/<\/section>\s*$/, "</div>") + "</details>" : "";
-  const out_ = keep.map(x => (/<h2[^>]*>7 · /.test(x) ? x.replace('<section class="card"', '<section class="card" id="prdesc"') : x).replace(/<h2([^>]*)>1 · /, "<h2$1>").replace(/<h2([^>]*)>4 · /, "<h2$1>").replace(/<h2([^>]*)>7 · /, "<h2$1>"));
-  const iMis = out_.findIndex(x => /<h2[^>]*>Mis pruebas/.test(x));
-  const mis_ = iMis >= 0 ? out_.splice(iMis, 1)[0] : "";
-  return '<p class="small"><a href="#pruebas">‹ Volver a Pruebas y exámenes</a></p>' + res + out_[0] + iaD + out_.slice(1).join("") + (mas.length ? '<details class="card prmas"><summary><b>Más opciones</b> <span class="small muted">(criterios y saberes del currículo, cobertura, formato y comparación con el original)</span></summary>' + mas.join("") + "</details>" : "") + mis_;
+  let datos = "", preg = "", desc = "", ia = "", mis = ""; const mas = [];
+  s.split(/(?=<section class="card)/).forEach(x => { if (!x.trim()) return; const h = (x.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [, ""])[1].replace(/<[^>]+>/g, "");
+    if (/^Mis pruebas/.test(h)) mis = x; else if (/^1 ·/.test(h)) datos = x; else if (/^4 ·/.test(h)) preg = x; else if (/^7 ·/.test(h)) desc = x; else if (/Preparar con IA/.test(h)) ia = x; else mas.push(x); });
+  const T = tl(), k = tKid(), on = tConds(), nq = p.qs.length, sinC = p.qs.filter(q => !(q.crit || []).length).length, prop = p.qs.some(q => q.critP);
+  const tab = PRTAB || (nq ? "ver" : "editar"), modo = on.length ? true : "dua", done = PRDONE && PRDONE.id === p.id;
+  const est = !nq ? "" : sinC ? '<span class="sem a">Criterios pendientes de confirmar (' + sinC + ')</span> <button class="btn sm" onclick="TW.prPropCrit()">Proponer criterios</button>' : prop ? '<span class="sem a">Criterios propuestos</span> <button class="btn sm" onclick="TW.prConfCrit()">Los he revisado: confirmar</button>' : p.critOK ? '<span class="sem v">Prueba revisada curricularmente</span>' : '<span class="sem v">Documento adaptado</span> <button class="btn sm" onclick="TW.prConfCrit()">Confirmar criterios</button>';
+  const res = '<section class="card prres2"><div class="grid g3"><label>Título<input type="text" value="' + esc(p.tit) + '" oninput="' + tV("pSet", "tit") + '" placeholder="Tema 4: las plantas"></label><label>Área<select onchange="' + tV("pArea") + '">' + tAreas().map(a => '<option value="' + esc(a.n) + '"' + (a.n === p.area ? " selected" : "") + ">" + esc(areaEtiq(a.n)) + "</option>").join("") + '</select></label><div><span class="lab">Para</span><p style="margin:.2em 0"><b>' + (k ? esc(k.code) : "Todo el grupo") + "</b> · " + esc(T.nivel) + '</p><p class="small muted" style="margin:0">Criterios que corresponden al alumno: ' + esc(tRefCiclo(p.area).toLowerCase()) + (T.ruta === "acs" && T.refc[p.area] ? " (ACS en esta área)" : "") + "</p></div></div>" +
+    '<p class="small" style="margin:.6em 0 0"><b>' + nq + " " + (nq === 1 ? "pregunta" : "preguntas") + "</b>" + (est ? " · " + est : "") + "</p></section>";
+  const tabs = '<div class="prtabs" role="tablist" aria-label="Ver el examen">' + [["ver", "Ver examen adaptado"], ["comparar", "Comparar con el original"], ["editar", "Editar preguntas"]].map(([v, n]) => '<button role="tab" aria-selected="' + (tab === v) + '" class="btn' + (tab === v ? " pri" : "") + '" onclick="TW.prTab(\'' + v + '\')"' + (!nq && v !== "editar" ? " disabled" : "") + ">" + n + "</button>").join("") + "</div>";
+  const iaD = ia ? '<details class="card prmas"' + (nq && !IAS.usada ? "" : " open") + ' ontoggle="IAS.usada=this.open"><summary><b>Preparar o mejorar las preguntas con IA</b></summary>' + ia.replace('<section class="card iacard">', '<div class="iacard">').replace(/<\/section>\s*$/, "</div>") + "</details>" : "";
+  const cuerpo = !nq ? '<section class="card"><h2>Añade las preguntas</h2><p class="small">Sube el examen que ya tienes, prepáralas con IA o escríbelas tú.</p><div class="row"><a class="btn pri" href="#pruebas/adaptar">' + ICO("scan") + ' Subir mi examen</a><button class="btn" onclick="' + tA("qAdd") + '">+ Escribir una pregunta</button></div></section>' + iaD + preg.replace(/<h2([^>]*)>4 · /, "<h2$1>") :
+    tab === "ver" ? '<section class="card prpv">' + prPreview(exBlocks(p, modo)) + "</section>" :
+    tab === "comparar" ? '<section class="card prpv"><div class="grid g2 prcmp"><div><h3 class="prh3">Original</h3>' + prOrig(p) + '</div><div><h3 class="prh3">Adaptado</h3>' + prPreview(exBlocks(p, modo)) + "</div></div></section>" :
+    preg.replace(/<h2([^>]*)>4 · /, "<h2$1>") + iaD;
+  const bar = nq ? '<div class="prbar" role="region" aria-label="Acción principal"><button class="btn pri" onclick="TW.prDesc(' + (modo === true ? "true" : "'dua'") + ')">' + ICO("file") + (modo === true ? " Descargar examen adaptado en Word" : " Descargar examen del grupo en Word") + '</button><button class="btn" onclick="TW.prPrint()">PDF listo para imprimir</button></div>' : "";
+  const fin = done ? '<section class="card prlisto3" tabindex="-1">' + prProg(3) + '<h2>' + ICO("check") + ' Tu examen está listo</h2><p>Se ha descargado el Word de «' + esc(p.tit || "Prueba") + "»" + (PRDONE.m === "dua" ? " para todo el grupo." : (k ? " para " + esc(k.code) : "") + " con " + on.length + " adaptaciones.") + ' Lo encontrarás en la carpeta de descargas.</p><div class="row"><button class="btn" onclick="TW.prPrint()">Descargar PDF listo para imprimir</button>' + (modo === true ? '<button class="btn" onclick="TW.docPrueba(\'dua\')">Descargar examen del grupo</button>' : "") + '<button class="btn" onclick="' + tA("docDocente") + '">Descargar hoja de orientaciones para el docente</button><button class="btn" onclick="' + tA("docReg") + '">Descargar registro de evaluación</button><button class="btn" onclick="TW.bankSave()">Guardar en mi banco de pruebas</button><button class="btn" onclick="TW.prOtro()">Preparar otra versión para otro alumno</button></div><p class="small"><a href="#pruebas">Empezar otro examen</a> · <a href="#" onclick="PRDONE=null;rr();return false">Seguir revisando este</a></p></section>' : "";
+  const adv = '<details class="card prmas"><summary><b>Revisar criterios de evaluación y otros ajustes</b> <span class="small muted">(criterios y saberes, ¿qué aprendizajes evalúa este examen?, formato, más descargas)</span></summary>' + datos.replace(/<h2([^>]*)>1 · /, "<h2$1>") + mas.join("") + desc.replace(/<h2([^>]*)>7 · /, "<h2$1>") + "</details>";
+  return '<p class="small"><a href="#pruebas">‹ Volver al paso 1</a></p>' + fin + (done ? "" : prProg(2)) + res + prAdapExamen(p) + prAvisos(p) + (nq ? tabs : "") + cuerpo + bar + adv + mis;
 }; }
-/* Adapto un examen: al separar las preguntas, descarga directa */
+/* deducciones del examen subido: propuestas editables, nunca validadas */
+function prTitulo(t) { const l = String(t || "").split(/\n/).map(x => x.trim()).filter(Boolean)[0] || ""; if (!l || /^\s*(1[.)]|a\))/.test(l) || l.length > 90) return ""; const c = l.replace(/^(examen|prueba|control|evaluaci[oó]n)\s*(de|del)?\s*[:.\-–]?\s*/i, "").replace(/\s+/g, " "); const x = (c || l).toLowerCase().replace(/(^|[.:]\s+)(\p{L})/gu, (m, a, b) => a + b.toUpperCase()); return x; }
+const PRAREA = [["Matemáticas", /\b(suma|resta|multiplic|divisi|fracci|decimal|n[uú]mero|calcula|problema|geometr|per[ií]metro|[aá]ngulo|cent[ií]metro|litro|gramo|euros?)\b/gi], ["Lengua Castellana y Literatura", /\b(sustantiv|adjetiv|verbo|s[ií]laba|ortograf|sin[oó]nimo|ant[oó]nimo|texto|poema|cuento|dictado|oraci[oó]n|art[ií]culo|acent)\w*/gi], ["Ciencias de la Naturaleza", /\b(materia|planta|animal|cuerpo|[oó]rgano|energ[ií]a|ser(es)? vivos?|vertebrad|ecosistema|agua|estado|m[aá]quina|luz|sonido|nutrici|respira)\w*/gi], ["Ciencias Sociales", /\b(historia|prehistoria|edad|mapa|r[ií]o|monta[ñn]a|relieve|clima|poblaci[oó]n|municipio|regi[oó]n|murcia|espa[ñn]a|europa|paisaje|constituci)\w*/gi], ["Lengua Extranjera", /\b(the|what|where|colou?r|write|listen|read and|english)\b/gi], ["Música y Danza", /\b(m[uú]sica|nota|pentagrama|instrumento|ritmo|melod)\w*/gi]];
+function prArea(t) { let best = "", n = 0; PRAREA.forEach(([a, r]) => { const k = (String(t || "").match(r) || []).length; if (k > n) { n = k; best = a; } }); return n >= 2 && tAreas().some(x => x.n === best) ? best : ""; }
+/* Adapto un examen: al separar las preguntas, al paso 2 con la vista previa */
 { const ta0 = tAdaptar; tAdaptar = function () {
   const s = ta0.apply(this, arguments); if (!prZona() || !prSen() || !TA || !TA.qs.length) return (prZona() && prSen() ? '<p class="small"><a href="#pruebas">‹ Volver a Pruebas y exámenes</a></p>' : "") + s;
   const k = tKid(), on = tConds();
-  const box = '<section class="card prlisto"><h2>' + ICO("check") + " " + TA.qs.length + ' preguntas listas</h2><p class="small">' + (k ? "Para <b>" + esc(k.code) + "</b> con " + on.length + " adaptaciones del PAP." : "Sin alumno: versión accesible para todo el grupo.") + ' Revisa abajo que las preguntas estén bien separadas.</p>' +
-    '<div class="grid g2"><label>Área<select onchange="TA.area=this.value">' + tAreas().map(a => '<option value="' + esc(a.n) + '"' + (a.n === TA.area ? " selected" : "") + ">" + esc(areaEtiq(a.n)) + "</option>").join("") + '</select></label><label>Título<input type="text" id="twatit" value="' + esc(($("twatit") || {}).value || "") + '" placeholder="Tema 4: la materia"></label></div>' +
-    '<div class="row">' + (k || on.length ? '<button class="btn pri" onclick="TW.prRapida(true)">' + ICO("file") + " Descargar la prueba adaptada</button>" : "") + '<button class="btn' + (k || on.length ? "" : " pri") + '" onclick="TW.prRapida(\'dua\')">' + ICO("file") + ' Versión para todo el grupo</button><button class="btn" onclick="TW.aToPrueba(false)">Revisar antes de descargar</button></div></section>';
+  if (!TA.dedu) { TA.dedu = 1; const a = prArea(TA.text); if (a) { TA.area = a; TA.areaProp = 1; } TA.titProp = prTitulo(TA.text); }
+  const box = prProg(1) + '<section class="card prlisto"><h2>' + ICO("check") + " " + TA.qs.length + ' preguntas listas</h2><p class="small">' + (k ? "Para <b>" + esc(k.code) + "</b> con " + on.length + " adaptaciones del PAP." : "Sin alumno: versión accesible para todo el grupo.") + ' Revisa abajo que las preguntas estén bien separadas.</p>' +
+    '<div class="grid g2"><label>Área<select onchange="TA.area=this.value">' + tAreas().map(a => '<option value="' + esc(a.n) + '"' + (a.n === TA.area ? " selected" : "") + ">" + esc(areaEtiq(a.n)) + "</option>").join("") + '</select></label><label>Título<input type="text" id="twatit" value="' + esc(($("twatit") || {}).value || TA.titProp || "") + '" placeholder="Tema 4: la materia"></label></div>' + (TA.areaProp ? '<p class="small muted" style="margin:0">Área propuesta a partir del texto del examen: compruébala.</p>' : "") +
+    '<div class="row"><button class="btn pri" onclick="TW.prVer()">' + ICO("check") + ' Ver mi examen adaptado</button>' + (k || on.length ? '<button class="btn" onclick="TW.prRapida(true)">' + ICO("file") + " Descargar ya en Word</button>" : '<button class="btn" onclick="TW.prRapida(\'dua\')">' + ICO("file") + ' Descargar ya (versión para el grupo)</button>') + "</div></section>";
   return '<p class="small"><a href="#pruebas">‹ Volver a Pruebas y exámenes</a></p>' + box + s.replace('id="twatit"', 'id="twatit0"');
 }; }
 /* la zona: interruptor sencillo / completo; en sencillo, sin la tira de pasos */
@@ -3445,6 +3538,10 @@ const PRQO = {};
 }; }
 
 { ["iaCopy", "iaSet", "iaTraer"].forEach(f => { const o = TW[f]; TW[f] = function () { IAS.usada = true; return o.apply(this, arguments); }; }); }
+
+{ const sp0 = TW.split; TW.split = function () { if (TA) TA.dedu = 0; return sp0.apply(this, arguments); }; }
+{ const ap0 = TW.aToPrueba; TW.aToPrueba = function () { const r = ap0.apply(this, arguments); const p = tCurP(); if (p && p.fmt) p.fmt.pts = 1; return r; }; }
+{ const it0 = TW.iaTraer; TW.iaTraer = function () { const n = (tCurP() || { qs: [] }).qs.length; const r = it0.apply(this, arguments); const p = tCurP(); if (p && p.qs.length > n) { PRTAB = "ver"; IAS.usada = false; rr(); } return r; }; }
 
 /* SUMAMOS · Mi tutoría: Suma y sigue · Adecuación a la normativa de la Región de Murcia y siete mejoras (25-12-2026)
    Fuentes: Decreto n.º 209/2022 (Primaria) y Decreto n.º 196/2022 (Infantil) de la Región de Murcia; Instrucciones de comienzo
