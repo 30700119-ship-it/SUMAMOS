@@ -6,11 +6,11 @@
    No usa IA, no guarda datos personales: solo recuerda en este navegador si ya saludó. */
 (function(){
 "use strict";
-var me=document.currentScript, BASE=new URL(".", me && me.src || location.href).href;
+var me=document.currentScript, BASE=new URL(".", me && me.src || location.href).href, VER=(me&&me.src.split("?")[1])?"?"+me.src.split("?")[1]:"";
 var SOLO=document.documentElement.getAttribute("data-solo");
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-var img=function(n){return BASE+n+".webp"};
+var img=function(n){return BASE+n+".webp"+VER};
 var CUAD=(SOLO?"../":"")+"CUADERNO/cuaderno-tutor.html";
 var MAIL="30700119@murciaeduca.es";
 var TXT=[
@@ -30,8 +30,8 @@ function suena(clave,btn,texto,lang){var mismo=AUB===btn;para();if(mismo)return;
   AUB=btn;btn.setAttribute("data-l",btn.textContent);btn.textContent=lang==="ar-SA"?"إيقاف":"Parar";btn.setAttribute("aria-pressed","true");if(Y&&!lang)Y.classList.add("habla");
   var fin=function(){if(AUB===btn)para()};
   if(lang||!clave){if(!("speechSynthesis" in window)){fin();return}var u=new SpeechSynthesisUtterance(texto);u.lang=lang||"es-ES";u.rate=.95;u.onend=fin;speechSynthesis.speak(u);return}
-  AU=new Audio(BASE+"voz/"+clave+".mp3");AU.onended=fin;AU.play().catch(function(){AU=null;var u=("speechSynthesis" in window)&&new SpeechSynthesisUtterance(texto);if(u){u.lang="es-ES";u.onend=fin;speechSynthesis.speak(u)}else fin()});}
-function css(){if(document.getElementById("smi-css"))return;var l=el("link");l.id="smi-css";l.rel="stylesheet";l.href=BASE+"sumi.css";document.head.appendChild(l)}
+  AU=new Audio(BASE+"voz/"+clave+".mp3"+VER);AU.onended=fin;AU.play().catch(function(){AU=null;var u=("speechSynthesis" in window)&&new SpeechSynthesisUtterance(texto);if(u){u.lang="es-ES";u.onend=fin;speechSynthesis.speak(u)}else fin()});}
+function css(){if(document.getElementById("smi-css"))return;var l=el("link");l.id="smi-css";l.rel="stylesheet";l.href=BASE+"sumi.css"+VER;document.head.appendChild(l)}
 css();
 /* precarga discreta de las poses */
 function precarga(){["salta","saluda","cuaderno","b1","b2","b3","b4","b5","b6","cara"].forEach(function(n){var i=new Image();i.src=img(n)})}
