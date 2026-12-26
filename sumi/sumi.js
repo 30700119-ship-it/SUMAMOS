@@ -169,7 +169,10 @@ var FAB,PAN,AR=false;
 function ayuda(){
   if(document.querySelector(".smi-fab"))return;
   FAB=el("button","smi-fab");FAB.type="button";FAB.setAttribute("aria-expanded","false");FAB.setAttribute("aria-controls","smi-pan");
-  FAB.innerHTML='<img src="'+img("cara")+'" alt=""><span>¿Dudas? Pregúntame<small>Soy SUMI+, te ayudo</small></span>';
+  FAB.innerHTML='<span class="smi-fb"><img src="'+img("reposo")+'" alt=""></span><span class="smi-fl">¿Dudas? Pregúntame<small>Soy SUMI+, te ayudo</small></span>';
+  /* SUMI+ de cuerpo entero: se balancea y saluda cada pocos segundos */
+  var fi=FAB.querySelector(".smi-fb img");
+  if(!RM)setInterval(function(){if(document.hidden||!PAN.hidden)return;fi.src=img("saluda");setTimeout(function(){fi.src=img("reposo")},1600)},7000);
   PAN=el("div","smi-pan");PAN.id="smi-pan";PAN.hidden=true;PAN.setAttribute("role","dialog");PAN.setAttribute("aria-labelledby","smi-pt");
   document.body.appendChild(PAN);document.body.appendChild(FAB);
   pintar();
@@ -191,7 +194,7 @@ function pintar(){
   var lista=Q.filter(function(x){return !((SOLO||AR)&&x.doc)});
   var busca=!!document.querySelector("[data-smq]");
   PAN.setAttribute("dir",AR?"rtl":"ltr");PAN.setAttribute("lang",AR?"ar":"es");
-  PAN.innerHTML='<div class="smi-ph"><img src="'+img("cara")+'" alt=""><div class="smi-tx"><h2 id="smi-pt">'+(AR?"مرحبًا، أنا سومي+":"Hola, soy SUMI+")+'</h2><p>'+(AR?"للأسر · كيف أساعدكم؟":"¿En qué te ayudo?")+'</p></div><button type="button" data-smi-ar lang="'+(AR?"es":"ar")+'">'+(AR?"Español":"العربية")+'</button><button type="button" data-smi-cierra aria-label="'+(AR?"إغلاق":"Cerrar")+'">×</button></div><ul>'+
+  PAN.innerHTML='<div class="smi-ph"><img src="'+img("saluda")+'" alt=""><div class="smi-tx"><h2 id="smi-pt">'+(AR?"مرحبًا، أنا سومي+":"Hola, soy SUMI+")+'</h2><p>'+(AR?"للأسر · كيف أساعدكم؟":"¿En qué te ayudo?")+'</p></div><button type="button" data-smi-ar lang="'+(AR?"es":"ar")+'">'+(AR?"Español":"العربية")+'</button><button type="button" data-smi-cierra aria-label="'+(AR?"إغلاق":"Cerrar")+'">×</button></div><ul>'+
    lista.map(function(x){var i=Q.indexOf(x);var bt=(x.b&&!(x.b.indexOf("data-smi-busca")>0&&!busca))?x.b:"";if(i===4&&!busca)return "";
      return '<li style="--c:'+x.c+'"><button type="button" class="smi-q" aria-expanded="false" aria-controls="smi-a'+i+'">'+(AR?x.qa:x.q)+'</button><div class="smi-a" id="smi-a'+i+'" hidden><p>'+(AR?x.aa:x.a)+'</p><div class="smi-bt" dir="ltr" lang="es">'+bt+((!AR||"speechSynthesis" in window)?'<button type="button" data-smi-voz="'+i+'" aria-pressed="false">'+(AR?"استمع":"Escuchar")+'</button>':'')+'</div></div></li>'}).join("")+
    '</ul><p class="smi-pf">'+(AR?"إجابات قصيرة. لا يحفظ أي بيانات.":"Respuestas cortas. SUMI+ no guarda ningún dato.")+'</p>';
