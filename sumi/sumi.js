@@ -23,7 +23,14 @@ var TXT=[
 ];
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function hablar(texto,lang){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(texto);u.lang=lang||"es-ES";u.rate=.95;speechSynthesis.speak(u)}
-var VOZ="speechSynthesis" in window;
+var VOZ=true,AU=null,AUB=null;
+/* voz de SUMI+ (Brisa: Supertonic F3, tono 1,27) grabada en sumi/voz/; en árabe, voz del dispositivo */
+function para(){if(AU){AU.pause();AU=null}if("speechSynthesis" in window)speechSynthesis.cancel();if(AUB){AUB.textContent=AUB.getAttribute("data-l")||"Escuchar";AUB.setAttribute("aria-pressed","false");AUB=null}if(Y)Y.classList.remove("habla")}
+function suena(clave,btn,texto,lang){var mismo=AUB===btn;para();if(mismo)return;
+  AUB=btn;btn.setAttribute("data-l",btn.textContent);btn.textContent=lang==="ar-SA"?"إيقاف":"Parar";btn.setAttribute("aria-pressed","true");if(Y&&!lang)Y.classList.add("habla");
+  var fin=function(){if(AUB===btn)para()};
+  if(lang||!clave){if(!("speechSynthesis" in window)){fin();return}var u=new SpeechSynthesisUtterance(texto);u.lang=lang||"es-ES";u.rate=.95;u.onend=fin;speechSynthesis.speak(u);return}
+  AU=new Audio(BASE+"voz/"+clave+".mp3");AU.onended=fin;AU.play().catch(function(){AU=null;var u=("speechSynthesis" in window)&&new SpeechSynthesisUtterance(texto);if(u){u.lang="es-ES";u.onend=fin;speechSynthesis.speak(u)}else fin()});}
 function css(){if(document.getElementById("smi-css"))return;var l=el("link");l.id="smi-css";l.rel="stylesheet";l.href=BASE+"sumi.css";document.head.appendChild(l)}
 css();
 /* precarga discreta de las poses */
@@ -74,7 +81,8 @@ function pose(i){var n=paradas().length-1;IM.src=img(i===n?"cuaderno":(i>=1&&i<=
   paradas().forEach(function(s,k){s.classList.toggle("smi-on",k===i&&i>0)})}
 function ir(i){
   if(i<0||!esInicio()||!GRANDE.matches)return;clearTimeout(ocultaT);
-  if(i===pos&&!andando){bocadillo(i);return}
+  if(i===pos&&!andando){if(!(AUB&&B.contains(AUB)))bocadillo(i);return}
+  if(AUB&&B.contains(AUB))para();
   cola=[];var desde=pos<0?i:pos;
   var paso=i>desde?1:-1;for(var k=desde+paso;paso>0?k<=i:k>=i;k+=paso)cola.push(k);
   if(!cola.length){bocadillo(i);return}
@@ -97,23 +105,23 @@ function anclar(i){
 }
 function bocadillo(i){
   var ps=paradas(),n=ps.length-1,s=ps[i],h="";
-  if(i===n){h='<p class="smi-t">¡Final del camino: Mi tutoría · Suma y sigue!</p><p class="smi-p">Tu clase, el PAP y los exámenes adaptados, trimestre a trimestre.</p><div class="smi-bt"><a class="pri" href="'+CUAD+'">Abrir el cuaderno ›</a>'+(VOZ?'<button type="button" data-smi-voz>Escuchar</button>':'')+'</div>'}
-  else if(i===0){h='<p class="smi-t">Escuela, familia y EOEP</p><p class="smi-p">Aquí empieza el camino de SUMAMOS: juntos para prevenir, acompañar y crecer.</p><div class="smi-bt"><button type="button" class="pri" data-v8qx>¿Qué es SUMAMOS?</button>'+(VOZ?'<button type="button" data-smi-voz>Escuchar</button>':'')+'</div>'}
+  if(i===n){h='<p class="smi-t">¡Final del camino: Mi tutoría · Suma y sigue!</p><p class="smi-p">Tu clase, el PAP y los exámenes adaptados, trimestre a trimestre.</p><div class="smi-bt"><a class="pri" href="'+CUAD+'">Abrir el cuaderno ›</a>'+(VOZ?'<button type="button" data-smi-voz="tutoria" aria-pressed="false">Escuchar</button>':'')+'</div>'}
+  else if(i===0){h='<p class="smi-t">Escuela, familia y EOEP</p><p class="smi-p">Aquí empieza el camino de SUMAMOS: juntos para prevenir, acompañar y crecer.</p><div class="smi-bt"><button type="button" class="pri" data-v8qx>¿Qué es SUMAMOS?</button>'+(VOZ?'<button type="button" data-smi-voz="inicio" aria-pressed="false">Escuchar</button>':'')+'</div>'}
   else{var id=s&&s.getAttribute("data-pick"),x=TXT[i-1]||{t:"",d:""};
-    h='<p class="smi-t">'+i+' · '+x.t+'</p><p class="smi-p">'+x.d+'</p><div class="smi-bt">'+(id?'<button type="button" class="pri" data-go="docentes/'+id+'">Docentes ›</button><button type="button" data-go="familias/'+id+'">Familias ›</button>':'')+(VOZ?'<button type="button" data-smi-voz>Escuchar</button>':'')+'</div>'}
+    h='<p class="smi-t">'+i+' · '+x.t+'</p><p class="smi-p">'+x.d+'</p><div class="smi-bt">'+(id?'<button type="button" class="pri" data-go="docentes/'+id+'">Docentes ›</button><button type="button" data-go="familias/'+id+'">Familias ›</button>':'')+(VOZ?'<button type="button" data-smi-voz="b'+i+'" aria-pressed="false">Escuchar</button>':'')+'</div>'}
   B.innerHTML='<button type="button" class="smi-x0" data-smi-cerrar aria-label="Cerrar">×</button>'+h;
   anclar(i);B.hidden=false;encaja();
 }
 function hola(){
   var n=paradas().length-1;
-  B.innerHTML='<button type="button" class="smi-x0" data-smi-cerrar aria-label="Cerrar">×</button><p class="smi-t">¡Hola! Soy SUMI+</p><p class="smi-p">Pasa por el camino y salto contigo de bloque en bloque.</p><div class="smi-bt"><button type="button" class="pri" data-v8qx>¿Qué es SUMAMOS?</button>'+(VOZ?'<button type="button" data-smi-voz>Escuchar</button>':'')+'</div>';
+  B.innerHTML='<button type="button" class="smi-x0" data-smi-cerrar aria-label="Cerrar">×</button><p class="smi-t">¡Hola! Soy SUMI+</p><p class="smi-p">Pasa por el camino y salto contigo de bloque en bloque.</p><div class="smi-bt"><button type="button" class="pri" data-v8qx>¿Qué es SUMAMOS?</button>'+(VOZ?'<button type="button" data-smi-voz="hola" aria-pressed="false">Escuchar</button>':'')+'</div>';
   anclar(n);B.hidden=false;encaja();IM.src=img("saluda");
 }
 function encaja(){var h=document.querySelector(".v8-hero");if(!h)return;var t=B.getBoundingClientRect().top-h.getBoundingClientRect().top-6;if(t<0)B.style.bottom=(parseFloat(B.style.bottom)+t)+"px"}
-function programaOculta(){clearTimeout(ocultaT);ocultaT=setTimeout(function(){if(B.contains(document.activeElement))return;B.hidden=true},2600)}
+function programaOculta(){clearTimeout(ocultaT);ocultaT=setTimeout(function(){if(B.contains(document.activeElement)||(AUB&&B.contains(AUB)))return;B.hidden=true},2600)}
 function clicBocadillo(e){
-  if(e.target.closest("[data-smi-cerrar]")){B.hidden=true;store.set("smi-hola","1");pose(pos);return}
-  if(e.target.closest("[data-smi-voz]")){var t=[].slice.call(B.querySelectorAll(".smi-t,.smi-p")).map(function(p){return p.textContent}).join(". ");hablar(t,"es-ES");return}
+  if(e.target.closest("[data-smi-cerrar]")){para();B.hidden=true;store.set("smi-hola","1");pose(pos);return}
+  var vb=e.target.closest("[data-smi-voz]");if(vb){var t=[].slice.call(B.querySelectorAll(".smi-t,.smi-p")).map(function(p){return p.textContent}).join(". ");suena(vb.getAttribute("data-smi-voz"),vb,t);return}
   if(e.target.closest("[data-v8qx],[data-go],a"))store.set("smi-hola","1");
 }
 
@@ -172,21 +180,21 @@ function ayuda(){
     var q=e.target.closest(".smi-q");
     if(q){var a=document.getElementById(q.getAttribute("aria-controls")),ab=q.getAttribute("aria-expanded")!=="true";q.setAttribute("aria-expanded",ab?"true":"false");a.hidden=!ab;return}
     if(e.target.closest("[data-smi-cierra]")){abre(false);return}
-    if(e.target.closest("[data-smi-ar]")){AR=!AR;pintar();var f=PAN.querySelector("[data-smi-ar]");if(f)f.focus();return}
-    var v=e.target.closest("[data-smi-voz]");if(v){var x=Q[+v.getAttribute("data-smi-voz")];hablar(AR?x.aa:x.a,AR?"ar-SA":"es-ES");return}
+    if(e.target.closest("[data-smi-ar]")){para();AR=!AR;pintar();var f=PAN.querySelector("[data-smi-ar]");if(f)f.focus();return}
+    var v=e.target.closest("[data-smi-voz]");if(v){var qi=+v.getAttribute("data-smi-voz"),x=Q[qi];suena(AR?null:"q"+qi,v,AR?x.aa:x.a,AR?"ar-SA":null);return}
     if(e.target.closest("[data-smi-busca]")){abre(false);var s=document.querySelector("[data-smq]");if(s)s.click();return}
     if(e.target.closest("[data-v8qx],[data-go],a"))abre(false);
   });
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&PAN&&!PAN.hidden){abre(false);FAB.focus()}});
 }
-function abre(si){PAN.hidden=!si;FAB.setAttribute("aria-expanded",si?"true":"false");if(si){var b=PAN.querySelector(".smi-q");if(b)b.focus()}else if("speechSynthesis" in window)speechSynthesis.cancel()}
+function abre(si){para();PAN.hidden=!si;FAB.setAttribute("aria-expanded",si?"true":"false");if(si){var b=PAN.querySelector(".smi-q");if(b)b.focus()}else if("speechSynthesis" in window)speechSynthesis.cancel()}
 function pintar(){
   var lista=Q.filter(function(x){return !(SOLO&&x.doc)});
   var busca=!!document.querySelector("[data-smq]");
   PAN.setAttribute("dir",AR?"rtl":"ltr");PAN.setAttribute("lang",AR?"ar":"es");
   PAN.innerHTML='<div class="smi-ph"><img src="'+img("cara")+'" alt=""><div class="smi-tx"><h2 id="smi-pt">'+(AR?"مرحبًا، أنا سومي+":"Hola, soy SUMI+")+'</h2><p>'+(AR?"كيف أساعدك؟":"¿En qué te ayudo?")+'</p></div><button type="button" data-smi-ar lang="'+(AR?"es":"ar")+'">'+(AR?"Español":"العربية")+'</button><button type="button" data-smi-cierra aria-label="'+(AR?"إغلاق":"Cerrar")+'">×</button></div><ul>'+
    lista.map(function(x){var i=Q.indexOf(x);var bt=(x.b&&!(x.b.indexOf("data-smi-busca")>0&&!busca))?x.b:"";if(i===4&&!busca)return "";
-     return '<li style="--c:'+x.c+'"><button type="button" class="smi-q" aria-expanded="false" aria-controls="smi-a'+i+'">'+(AR?x.qa:x.q)+'</button><div class="smi-a" id="smi-a'+i+'" hidden><p>'+(AR?x.aa:x.a)+'</p><div class="smi-bt" dir="ltr" lang="es">'+bt+(VOZ?'<button type="button" data-smi-voz="'+i+'">'+(AR?"استمع":"Escuchar")+'</button>':'')+'</div></div></li>'}).join("")+
+     return '<li style="--c:'+x.c+'"><button type="button" class="smi-q" aria-expanded="false" aria-controls="smi-a'+i+'">'+(AR?x.qa:x.q)+'</button><div class="smi-a" id="smi-a'+i+'" hidden><p>'+(AR?x.aa:x.a)+'</p><div class="smi-bt" dir="ltr" lang="es">'+bt+((!AR||"speechSynthesis" in window)?'<button type="button" data-smi-voz="'+i+'" aria-pressed="false">'+(AR?"استمع":"Escuchar")+'</button>':'')+'</div></div></li>'}).join("")+
    '</ul><p class="smi-pf">'+(AR?"إجابات قصيرة. لا يحفظ أي بيانات.":"Respuestas cortas. SUMI+ no guarda ningún dato.")+'</p>';
 }
 

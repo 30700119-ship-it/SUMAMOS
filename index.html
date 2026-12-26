@@ -2034,6 +2034,11 @@ button.v8-st.v8-pick:focus-visible{outline:3px solid #0B2545;outline-offset:4px;
 #smq-pick .opts button small{display:block;font:800 .85rem Nunito,Arial,sans-serif;color:#4F5D68;margin-top:4px}
 #smq-pick .opts button[disabled]{opacity:.45;cursor:default}
 #smq-pick .opts button:focus-visible{outline:3px solid #0B2545;outline-offset:2px}
+#smq-pick .sg{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:12px;padding:10px 14px;border:3px dashed #2A8B8D;border-radius:16px;background:#F0FAFA;font:900 1.05rem Nunito,Arial,sans-serif;color:#145F61;text-align:center}
+#smq-pick .sg span{display:block;font:800 .85rem Nunito,Arial,sans-serif;color:#3B5068;letter-spacing:.02em}
+#smq-pick .sgt{border-style:solid;border-color:#F4BE1A;background:#FFF8DC;color:#0B2545}
+#smq-pick .sg:hover{filter:brightness(.97)}
+#smq-pick .sg:focus-visible{outline:3px solid #0B2545;outline-offset:2px}
 #smq-pick .cl{all:unset;cursor:pointer;display:block;margin:14px auto 0;font:800 .95rem Nunito,Arial,sans-serif;color:#0B2545;text-decoration:underline}
 @media(max-width:900px){.smq-open{padding:6px 14px;font-size:.9rem}.smq-open kbd{display:none}#smq{padding:8px}#smq .smq-head{padding:12px}#smq .smq-res{padding:10px 12px 14px}}
 </style>
@@ -2097,10 +2102,14 @@ button.v8-st.v8-pick:focus-visible{outline:3px solid #0B2545;outline-offset:4px;
  /* ventana «¿Docentes o familias?» al pulsar un bloque del camino en la portada */
  const pk=document.createElement("div");pk.id="smq-pick";pk.hidden=true;pk.setAttribute("role","dialog");pk.setAttribute("aria-modal","true");pk.setAttribute("aria-labelledby","smq-pt");document.body.appendChild(pk);
  function elegir(id){const b=B[id];lastFocus=document.activeElement;const nd=ms("docentes",id).length,nf=ms("familias",id).length;
-  pk.innerHTML=`<div class="smq-box" style="${accStyle(b)}"><h2 id="smq-pt">${b.n} · ${E(b.name)}</h2><p>${E(b.sub||"")}. ¿Para quién buscas?</p><div class="opts">${[["docentes",nd],["familias",nf]].map(([a,n])=>`<button type="button" data-goto="${a}/${id}" style="--k:${A[a].k};--kd:${A[a].kd};--kl:${A[a].kl}" ${n?"":"disabled"}>${A[a].n}<small>${n?n+(n===1?" material":" materiales"):"en preparación"}</small></button>`).join("")}</div><button type="button" class="cl" data-pk-close>Cerrar</button></div>`;
+  pk.innerHTML=`<div class="smq-box" style="${accStyle(b)}"><h2 id="smq-pt">${b.n} · ${E(b.name)}</h2><p>${E(b.sub||"")}. ¿Para quién buscas?</p><div class="opts">${[["docentes",nd],["familias",nf]].map(([a,n])=>`<button type="button" data-goto="${a}/${id}" style="--k:${A[a].k};--kd:${A[a].kd};--kl:${A[a].kl}" ${n?"":"disabled"}>${A[a].n}<small>${n?n+(n===1?" material":" materiales"):"en preparación"}</small></button>`).join("")}</div>${seguir(id)}<button type="button" class="cl" data-pk-close>Cerrar</button></div>`;
   pk.hidden=false;document.body.classList.add("v8-mopen");const f=pk.querySelector("button:not([disabled])");f&&f.focus()}
+ /* «Sigue el camino» (26-12-2026): siguiente bloque o, tras el 6, Mi tutoría: Suma y sigue */
+ function seguir(id){const ids=BLOQUES.map(x=>x.id),nx=ids[ids.indexOf(id)+1];
+  if(nx)return `<button type="button" class="sg" data-pk-next="${nx}"><span>Sigue el camino</span>${B[nx].n} · ${E(B[nx].name)} ›</button>`;
+  return document.documentElement.getAttribute("data-solo")?"":`<a class="sg sgt" href="CUADERNO/cuaderno-tutor.html"><span>Sigue el camino · Para tutores y tutoras</span>Mi tutoría: Suma y sigue ›</a>`}
  function cerrarPk(){pk.hidden=true;document.body.classList.remove("v8-mopen");if(lastFocus&&lastFocus.focus)lastFocus.focus()}
- pk.addEventListener("click",e=>{if(e.target===pk||e.target.closest("[data-pk-close]"))return cerrarPk();const g=e.target.closest("[data-goto]");if(g&&!g.disabled){cerrarPk();location.hash=g.dataset.goto}});
+ pk.addEventListener("click",e=>{if(e.target===pk||e.target.closest("[data-pk-close]"))return cerrarPk();const g=e.target.closest("[data-goto]");if(g&&!g.disabled){cerrarPk();location.hash=g.dataset.goto;return}const nx=e.target.closest("[data-pk-next]");if(nx){const lf=lastFocus;elegir(nx.dataset.pkNext);lastFocus=lf}});
  document.addEventListener("click",e=>{const p=e.target.closest("[data-pick]");if(p){elegir(p.dataset.pick);return}if(e.target.closest("[data-smq]")){abrir()}});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!box.hidden)cerrar();if(!pk.hidden)cerrarPk();return}
   if(e.key==="/"&&box.hidden&&pk.hidden&&!/input|textarea|select/i.test((document.activeElement||{}).tagName||"")){e.preventDefault();abrir()}
