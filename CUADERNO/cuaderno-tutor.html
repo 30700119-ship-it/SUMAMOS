@@ -528,6 +528,9 @@ input[type=search]{display:block;width:100%;min-height:44px;margin-top:4px;paddi
 .prlisto3{border:3px solid #1E7A46;background:#F2FAF4}.prlisto3:focus{outline:3px solid #1E7A46;outline-offset:2px}
 .prres2 .lab{font-weight:700;font-size:.9rem}
 @media (max-width:600px){.pvpaper{padding:22px 18px}.prpv{padding:8px}}
+.pvgrid{table-layout:auto}.pvgrid td{overflow-wrap:normal;word-break:normal;hyphens:none}.pvtdpic{vertical-align:top!important;padding-right:10px!important}.pvpic{display:block;height:auto;max-width:none}
+.pvtdsq{width:1%;white-space:nowrap;text-align:center;padding:4pt 6pt!important}.pvtdc{width:1%;white-space:nowrap}
+@media (max-width:600px){.pvpaper{zoom:.82}.pvgrid td{padding:2pt 3pt}}
 </style>
 </head>
 <body>
@@ -3013,10 +3016,10 @@ function exRev(q) {
   return w;
 }
 function exPasos(t) {
-  const s = (t || "").replace(/\n+/g, " ").replace(/\s+/g, " ").trim(); if (!s) return null;
+  const s = (t || "").replace(/\n+/g, " ").replace(/\s+/g, " ").trim().replace(/«[^»]*»|“[^”]*”|"[^"]*"/g, m => m.replace(/\s/g, "\u0001")); if (!s) return null;
   const vs = Object.keys(EXV).map(v => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
   const out = [];
-  s.split(/(?<=[.;?!])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/).forEach(f => f.split(new RegExp("\\s*,?\\s+y\\s+(?=(?:" + vs + ")(?![\\p{L}]))", "iu")).forEach(x => { x = x.trim(); if (x) out.push(x.charAt(0).toUpperCase() + x.slice(1)); }));
+  s.split(/(?<=[.;?!])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/).forEach(f => f.split(new RegExp("\\s*,?\\s+y\\s+(?=(?:" + vs + ")(?![\\p{L}]))", "iu")).forEach(x => { x = x.trim().replace(/\u0001/g, " "); if (x) out.push(x.charAt(0).toUpperCase() + x.slice(1)); }));
   return out.length > 1 && out.every(x => exWords(x) >= 3) ? out.map(x => /[.?!:]$/.test(x) ? x : x + ".") : null;
 }
 function exOpts(q) {
@@ -3435,7 +3438,7 @@ TW.prConfCrit = () => { const p = tCurP(); if (!p) return; p.qs.forEach(q => del
 /* --- vista previa real: el mismo generador que el Word (exBlocks) pintado en HTML --- */
 function prRich(t, o) { let h = esc(String(t == null ? "" : t)).replace(/\n/g, "<br>"); const kw = ((o && o.kw) || []).filter(x => x && x.length > 1).sort((a, b) => b.length - a.length); kw.forEach(k => { h = h.replace(new RegExp("(^|[^\\p{L}])(" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\p{L}])", "giu"), "$1<b>$2</b>"); }); return h; }
 function prSt(o) { o = o || {}; return "font-size:" + ((o.s || 24) / 2) + "pt;" + (o.b ? "font-weight:700;" : "") + (o.c ? "color:#" + o.c + ";" : "") + (o.line ? "line-height:" + Math.max(1.15, o.line / 240) + ";" : ""); }
-function prCell(c, o) { if (c == null || c === "") return ""; if (typeof c === "string") return '<span style="' + prSt(o) + '">' + prRich(c) + "</span>"; if (c.sq) return '<span class="prsq" aria-hidden="true"></span>'; if (c.img) return '<img src="' + c.img + '" alt="' + esc(c.alt || "") + '" style="width:' + ((c.w || 1.5) * 38) + 'px">'; return '<span style="' + prSt(Object.assign({}, o, c.o || {})) + '">' + prRich(c.t, c.o) + "</span>"; }
+function prCell(c, o) { if (c == null || c === "") return ""; if (typeof c === "string") return '<span style="' + prSt(o) + '">' + prRich(c) + "</span>"; if (c.sq) return '<span class="prsq" aria-hidden="true"></span>'; if (c.img) return '<img class="pvpic" src="' + c.img + '" alt="' + esc(c.alt || "") + '" style="width:' + Math.round((c.w || 1.5) * 34) + 'px">'; return '<span style="' + prSt(Object.assign({}, o, c.o || {})) + '">' + prRich(c.t, c.o) + "</span>"; }
 function prPreview(blocks) {
   let pg = 1; const h = blocks.map(([k, a, b, c]) => {
     if (k === "h1") return '<div class="pvh1">' + esc(a) + "</div>"; if (k === "h2") return '<div class="pvh2">' + esc(a) + "</div>"; if (k === "h3") return '<div class="pvh3">' + esc(a) + "</div>";
@@ -3446,7 +3449,7 @@ function prPreview(blocks) {
     if (k === "lines") return '<div class="pvlines">' + Array.from({ length: a || 3 }, () => "<i></i>").join("") + "</div>";
     if (k === "img") return '<img class="pvimg" src="' + a + '" alt="' + esc((b && b.alt) || "") + '">';
     if (k === "table") return '<table class="pvtab"><tr>' + a.map(x => "<th>" + esc(x) + "</th>").join("") + "</tr>" + (b || []).map(r => "<tr>" + r.map(x => "<td>" + esc(x) + "</td>").join("") + "</tr>").join("") + "</table>";
-    if (k === "grid") { const W = (b || []).reduce((x, y) => x + y, 0) || 1; return '<table class="pvgrid">' + a.map(r => "<tr>" + r.map((x, i) => '<td style="width:' + ((b[i] || 0) * 100 / W).toFixed(1) + '%">' + prCell(x, c) + "</td>").join("") + "</tr>").join("") + "</table>"; }
+    if (k === "grid") { const W = (b || []).reduce((x, y) => x + y, 0) || 1; return '<table class="pvgrid">' + a.map(r => "<tr>" + r.map((x, i) => { const im = x && x.img, sq = x && x.sq, cor = typeof x === "string" ? x.length <= 12 : x && x.t && String(x.t).length <= 12; return '<td' + (im ? ' class="pvtdpic" style="width:' + Math.round((x.w || 1.5) * 34 + 10) + 'px"' : sq ? ' class="pvtdsq"' : cor ? ' class="pvtdc"' : ' style="width:' + ((b[i] || 0) * 100 / W).toFixed(1) + '%"') + ">" + prCell(x, c) + "</td>"; }).join("") + "</tr>").join("") + "</table>"; }
     return "<p>" + prRich(a) + "</p>"; }).join("");
   return '<div class="pvpaper" aria-label="Vista previa del examen">' + h + "</div>";
 }
