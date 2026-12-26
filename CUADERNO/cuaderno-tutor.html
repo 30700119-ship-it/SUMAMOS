@@ -530,7 +530,122 @@ input[type=search]{display:block;width:100%;min-height:44px;margin-top:4px;paddi
 @media (max-width:600px){.pvpaper{padding:22px 18px}.prpv{padding:8px}}
 .pvgrid{table-layout:auto}.pvgrid td{overflow-wrap:normal;word-break:normal;hyphens:none}.pvtdpic{vertical-align:top!important;padding-right:10px!important}.pvpic{display:block;height:auto;max-width:none}
 .pvtdsq{width:1%;white-space:nowrap;text-align:center;padding:4pt 6pt!important}.pvtdc{width:1%;white-space:nowrap}
-@media (max-width:600px){.pvpaper{zoom:.82}.pvgrid td{padding:2pt 3pt}}
+@media (max-width:600px){.pvgrid td{padding:2pt 3pt}}
+
+/* =====================================================================
+   DISEÑO 6 · «Mi tutoría: Suma y sigue» con aspecto de herramienta esencial
+   Capa visual añadida el 26-12-2026. No cambia contenido ni funciones:
+   solo color, profundidad, jerarquía y movimiento suave.
+   Identidad SUMAMOS (turquesa) + colores de los 6 bloques. Contraste >= 4,5:1.
+   ===================================================================== */
+:root{
+  --d6-tq:#48C5C7;--d6-tq2:#1E7374;--d6-tq3:#185E60;--d6-ink:#16353D;--d6-soft:#F2F9F9;
+  --d6-line:#D6E8E9;--d6-sh1:0 1px 2px rgba(22,53,61,.06),0 4px 14px rgba(22,53,61,.07);
+  --d6-sh2:0 2px 4px rgba(22,53,61,.08),0 14px 34px rgba(22,53,61,.13);--d6-r:18px;
+  --b1:#F4BE1A;--b2:#D9822B;--b3:#3A7FC1;--b4:#4C9A5A;--b5:#7563B0;--b6:#C9536A;
+}
+body{background-color:#F4F9FA!important;background-image:radial-gradient(1100px 520px at 0 0,rgba(72,197,199,.10),transparent 70%),radial-gradient(900px 480px at 100% 900px,rgba(117,99,176,.05),transparent 70%)!important;background-repeat:no-repeat!important}
+h1,h2,h3,.sechead h1{font-family:Nunito,"Nunito Sans",Arial,sans-serif;letter-spacing:-.01em}
+
+/* --- Cinta de los seis bloques: firma visual SUMAMOS --- */
+.cbar{position:relative}
+.cbar::after,.foot-sum::before{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;
+  background:linear-gradient(90deg,var(--b1) 0 16.66%,var(--b2) 16.66% 33.33%,var(--b3) 33.33% 50%,var(--b4) 50% 66.66%,var(--b5) 66.66% 83.33%,var(--b6) 83.33%);z-index:2}
+
+/* --- Portada --- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(240px 240px at 92% 18%,rgba(244,190,26,.18),transparent 70%),
+  radial-gradient(260px 260px at 4% 110%,rgba(58,127,193,.14),transparent 70%),
+  radial-gradient(200px 200px at 62% -30%,rgba(201,83,106,.12),transparent 70%),
+  linear-gradient(115deg,#DDF3F3 0%,#EEF9F9 45%,#FFFFFF 100%)!important;border-bottom:0!important}
+.hero::after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;
+  border:28px solid rgba(72,197,199,.13);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero .tag{box-shadow:0 4px 12px rgba(30,115,116,.25)}
+.hero .hand{font-family:Caveat,cursive!important;font-size:2.1rem!important;color:#B3304C!important;transform:rotate(-4deg);text-shadow:0 1px 0 #fff}
+
+/* --- Menú de zonas: fichas con relieve --- */
+.qnav{background:rgba(255,255,255,.92)!important;backdrop-filter:saturate(1.4) blur(6px);box-shadow:0 6px 18px rgba(22,53,61,.08);border-bottom:1px solid var(--d6-line)!important}
+.qn{border:1px solid var(--d6-line);border-radius:16px!important;box-shadow:var(--d6-sh1);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;position:relative;overflow:hidden}
+.qn::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--sc,var(--d6-tq))}
+.qn:hover{transform:translateY(-2px);box-shadow:var(--d6-sh2)}
+.qn .qi{box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),0 2px 6px rgba(22,53,61,.12)}
+.qn[aria-current]{background:linear-gradient(160deg,var(--sc,#1E7374),color-mix(in srgb,var(--sc,#1E7374) 80%,#000))!important;border-color:transparent!important;box-shadow:0 10px 24px color-mix(in srgb,var(--sc,#1E7374) 40%,transparent)!important;transform:translateY(-2px)}
+.qn[aria-current]::before{opacity:0}
+
+/* --- Tarjetas --- */
+.card{border:1px solid var(--d6-line)!important;border-radius:var(--d6-r)!important;box-shadow:var(--d6-sh1)!important;background:#fff}
+main .card h2{position:relative}
+.wrap>section.card>h2:first-child::after,.wrap>section.card>.row.spread:first-child h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;margin-top:6px;
+  background:linear-gradient(90deg,var(--d6-tq),#7563B0)}
+.card.soft{background:linear-gradient(180deg,#FBFEFE,#F3FAFA)!important}
+
+/* --- Cabecera de cada zona --- */
+.sechead{position:relative;overflow:hidden;border:0!important;border-radius:22px!important;padding:20px 24px!important;
+  background:linear-gradient(120deg,var(--sl,#E3F5F5) 0%,#fff 78%)!important;box-shadow:var(--d6-sh1);
+  border-left:10px solid var(--sc,var(--d6-tq))!important}
+.sechead::after{content:"";position:absolute;right:-50px;top:-60px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,var(--sc,var(--d6-tq)) 0,transparent 68%);opacity:.12;pointer-events:none}
+.sechead .sico{width:64px!important;height:64px!important;flex:none;box-shadow:0 8px 18px rgba(22,53,61,.22);border:3px solid #fff}
+.sechead .sico svg{width:32px;height:32px}
+.sechead h1{font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem)!important;font-weight:900!important;margin:0 0 4px!important}
+.sechead .helpbtn{position:relative;z-index:1;background:#fff}
+
+/* --- Bienvenida y cuatro puertas --- */
+.welcome{border:0!important;box-shadow:var(--d6-sh2)!important;background:
+  radial-gradient(300px 180px at 100% 0,rgba(244,190,26,.12),transparent 70%),linear-gradient(135deg,#FFFFFF,#F2FAFA)!important;border-radius:24px!important}
+.welcome .hand{font-family:Caveat,cursive!important;font-size:2.3rem!important}
+.door{border:1px solid var(--d6-line)!important;border-top:0!important;border-radius:22px!important;overflow:hidden;box-shadow:var(--d6-sh1)!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 9%,#fff) 0,#fff 46%)!important;padding-top:24px!important}
+.door::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,var(--sc),color-mix(in srgb,var(--sc) 55%,#fff))}
+.door:hover{transform:translateY(-4px)!important;box-shadow:var(--d6-sh2)!important}
+.door .dico{width:62px!important;height:62px!important;border-radius:18px!important;background:#fff!important;box-shadow:0 6px 16px color-mix(in srgb,var(--sc) 30%,transparent);border:2px solid color-mix(in srgb,var(--sc) 35%,#fff)}
+.door .dico svg{width:30px;height:30px}
+.door .dgo{box-shadow:0 4px 10px color-mix(in srgb,var(--sc) 35%,transparent)}
+
+/* --- Avisos de novedad (PAP / Pruebas) --- */
+.twbanner{border-radius:20px!important;box-shadow:var(--d6-sh1)!important;background:linear-gradient(110deg,#fff 30%,#F1F8F2)!important;transition:transform .16s,box-shadow .16s}
+.twbanner.prbanner{background:linear-gradient(110deg,#fff 30%,#ECF3FC)!important;border-color:#1F5FA8!important}
+.twbanner:hover{transform:translateY(-2px);box-shadow:var(--d6-sh2)!important}
+
+/* --- Tareas del curso y casos --- */
+.tcard,.scase{border-radius:16px!important;box-shadow:var(--d6-sh1);transition:transform .15s,box-shadow .15s}
+.tcard:hover,.scase:hover{transform:translateY(-2px);box-shadow:var(--d6-sh2)}
+details.tk{border-radius:16px!important;box-shadow:var(--d6-sh1);border-top-color:var(--d6-line)!important;border-right-color:var(--d6-line)!important;border-bottom-color:var(--d6-line)!important;border-left-width:8px!important;overflow:hidden;transition:box-shadow .15s,transform .15s}
+details.tk:not([open]):hover{transform:translateX(3px)}
+details.tk>summary{transition:background .15s}
+details.tk>summary:hover{background:#F5FAFA}
+details.tk[open]{box-shadow:var(--d6-sh2)}
+main .wrap>h2:not(.sr){display:flex;align-items:center;gap:12px}
+main .wrap>h2:not(.sr)::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--d6-line),transparent)}
+
+/* --- Camino de trimestres --- */
+.tstep{transition:transform .15s}
+.tstep:hover{transform:translateY(-2px)}
+.tstep.sel{box-shadow:0 10px 24px rgba(58,127,193,.22)!important}
+
+/* --- Botones --- */
+.btn{transition:transform .12s,box-shadow .12s,background .12s;border-radius:999px}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:linear-gradient(180deg,#1E7374,#185E60)!important;border-color:#185E60!important;color:#fff!important;box-shadow:0 4px 12px rgba(24,94,96,.28)}
+.btn.pri:hover{box-shadow:0 8px 18px rgba(24,94,96,.34)}
+.chip{transition:transform .12s,box-shadow .12s}
+.chip:hover{transform:translateY(-1px);box-shadow:var(--d6-sh1)}
+
+/* --- Pruebas: progreso y vista previa --- */
+.prprog li{box-shadow:var(--d6-sh1)}
+.prpv{background:linear-gradient(180deg,#E6EDF3,#DCE5EC)!important}
+.prbar{backdrop-filter:blur(6px)}
+
+/* --- Pie --- */
+.foot-sum{position:relative}
+
+/* --- Movimiento reducido --- */
+@media (prefers-reduced-motion:reduce){.qn,.door,.btn,.tcard,.scase,.tstep,.chip,.twbanner{transition:none!important}.qn:hover,.door:hover,.btn:hover,.tcard:hover,.scase:hover,.tstep:hover,.chip:hover,.twbanner:hover{transform:none!important}}
+@media (max-width:600px){.hero .hand{font-size:1.7rem!important}.sechead{padding:16px!important}.sechead .sico{width:52px!important;height:52px!important}.hero::after{display:none}}
+@media print{body{background:#fff}.card,.door,details.tk{box-shadow:none!important}.cbar::after{display:none}}
+.twbanner.prbanner .dico{background:#1F5FA8!important;color:#fff}
 </style>
 </head>
 <body>
