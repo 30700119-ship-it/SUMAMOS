@@ -166,6 +166,9 @@ var Q=[
   b:'<a class="pri" href="mailto:'+MAIL+'">Escribir un correo</a>'}
 ];
 var FAB,PAN,AR=false;
+/* el árabe solo en la zona de familias: nunca en docentes */
+function zonaDoc(){return !SOLO&&/^#docentes/.test(location.hash)}
+function arPanel(){try{return localStorage.getItem("sumamos-panel-ar")==="1"}catch(e){return false}}
 function ayuda(){
   if(document.querySelector(".smi-fab"))return;
   FAB=el("button","smi-fab");FAB.type="button";FAB.setAttribute("aria-expanded","false");FAB.setAttribute("aria-controls","smi-pan");
@@ -176,6 +179,7 @@ function ayuda(){
   PAN=el("div","smi-pan");PAN.id="smi-pan";PAN.hidden=true;PAN.setAttribute("role","dialog");PAN.setAttribute("aria-labelledby","smi-pt");
   document.body.appendChild(PAN);document.body.appendChild(FAB);
   pintar();
+  window.addEventListener("hashchange",function(){var antes=AR;if(zonaDoc())AR=false;else if(/^#familias/.test(location.hash)&&arPanel())AR=true;pintar();if(antes!==AR)para()});
   FAB.onclick=function(){abre(PAN.hidden)};
   PAN.addEventListener("click",function(e){
     var q=e.target.closest(".smi-q");
@@ -190,11 +194,12 @@ function ayuda(){
 }
 function abre(si){para();PAN.hidden=!si;FAB.setAttribute("aria-expanded",si?"true":"false");if(si){var b=PAN.querySelector(".smi-q");if(b)b.focus()}else if("speechSynthesis" in window)speechSynthesis.cancel()}
 function pintar(){
+  if(zonaDoc())AR=false;
   /* el árabe es solo para familias: en árabe no salen las preguntas de docentes */
   var lista=Q.filter(function(x){return !((SOLO||AR)&&x.doc)});
   var busca=!!document.querySelector("[data-smq]");
   PAN.setAttribute("dir",AR?"rtl":"ltr");PAN.setAttribute("lang",AR?"ar":"es");
-  PAN.innerHTML='<div class="smi-ph"><img src="'+img("saluda")+'" alt=""><div class="smi-tx"><h2 id="smi-pt">'+(AR?"مرحبًا، أنا سومي+":"Hola, soy SUMI+")+'</h2><p>'+(AR?"للأسر · كيف أساعدكم؟":"¿En qué te ayudo?")+'</p></div><button type="button" data-smi-ar lang="'+(AR?"es":"ar")+'">'+(AR?"Español":"العربية")+'</button><button type="button" data-smi-cierra aria-label="'+(AR?"إغلاق":"Cerrar")+'">×</button></div><ul>'+
+  PAN.innerHTML='<div class="smi-ph"><img src="'+img("saluda")+'" alt=""><div class="smi-tx"><h2 id="smi-pt">'+(AR?"مرحبًا، أنا سومي+":"Hola, soy SUMI+")+'</h2><p>'+(AR?"للأسر · كيف أساعدكم؟":"¿En qué te ayudo?")+'</p></div>'+(zonaDoc()?'':'<button type="button" data-smi-ar lang="'+(AR?"es":"ar")+'">'+(AR?"Español":"العربية")+'</button>')+'<button type="button" data-smi-cierra aria-label="'+(AR?"إغلاق":"Cerrar")+'">×</button></div><ul>'+
    lista.map(function(x){var i=Q.indexOf(x);var bt=(x.b&&!(x.b.indexOf("data-smi-busca")>0&&!busca))?x.b:"";if(i===4&&!busca)return "";
      return '<li style="--c:'+x.c+'"><button type="button" class="smi-q" aria-expanded="false" aria-controls="smi-a'+i+'">'+(AR?x.qa:x.q)+'</button><div class="smi-a" id="smi-a'+i+'" hidden><p>'+(AR?x.aa:x.a)+'</p><div class="smi-bt" dir="ltr" lang="es">'+bt+((!AR||"speechSynthesis" in window)?'<button type="button" data-smi-voz="'+i+'" aria-pressed="false">'+(AR?"استمع":"Escuchar")+'</button>':'')+'</div></div></li>'}).join("")+
    '</ul><p class="smi-pf">'+(AR?"إجابات قصيرة. لا يحفظ أي بيانات.":"Respuestas cortas. SUMI+ no guarda ningún dato.")+'</p>';
